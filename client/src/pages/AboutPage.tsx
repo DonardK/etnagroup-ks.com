@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { projects, getLocalizedProject } from '../data/projects'
-import { assetUrl } from '../utils/assetUrl'
+import { responsiveImage } from '../utils/media'
 import { useLanguage } from '../i18n/LanguageContext'
+
+/** Two columns inside max-w-7xl (px-4, gap-8) with 2rem inner padding (md:pr-8 / md:pl-8); full width below md. */
+const PROJECT_IMAGE_SIZES = '(min-width: 1280px) 576px, (min-width: 768px) calc(50vw - 64px), calc(100vw - 32px)'
 
 export const AboutPage = () => {
   const { locale, t } = useLanguage()
@@ -99,10 +102,11 @@ export const AboutPage = () => {
                           <div className="group relative overflow-hidden rounded-2xl bg-[#F8F2DD] shadow-2xl border border-[#657432]/20">
                             <div className="aspect-[4/3] overflow-hidden bg-[#657432]/10">
                               <img
-                                src={encodeURI(assetUrl(project.cardImage || project.heroImage))}
+                                {...responsiveImage(project.cardImage || project.heroImage, PROJECT_IMAGE_SIZES)}
                                 alt=""
                                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
                                 loading="lazy"
+                                decoding="async"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                             </div>

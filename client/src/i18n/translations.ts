@@ -300,6 +300,47 @@ const sq = {
     prefilledMessage: 'Përshëndetje, jam i/e interesuar per një banesë.',
     ariaLabel: 'Na kontaktoni në WhatsApp',
   },
+  tour: {
+    cta: 'Tur virtual 360°',
+    badge: '360°',
+    sectionTitle: 'Ecni brenda banesave',
+    sectionSubtitle: (group: string) =>
+      `${group}: tur virtual 360° në çdo dhomë. Zgjidhni një banesë dhe lëvizni nga dhoma në dhomë.`,
+    roomsIn360: (n: number) => `${n} dhoma në 360°`,
+    title: (name: string) => `Tur virtual 360° — ${name}`,
+    back: 'Kthehu',
+    floorPlan: 'Planimetria',
+    showPlan: 'Shfaq planimetrinë',
+    hidePlan: 'Fshih planimetrinë',
+    rooms: 'Dhomat',
+    hint: 'Tërhiqni për të parë përreth',
+    zoomIn: 'Zmadho',
+    zoomOut: 'Zvogëlo',
+    fullscreen: 'Ekran i plotë',
+    exitFullscreen: 'Dil nga ekrani i plotë',
+    gyro: 'Lëvizni telefonin për të parë përreth',
+    loading: 'Duke ngarkuar…',
+    error: 'Pamja 360° nuk u ngarkua. Kontrolloni lidhjen dhe provoni përsëri.',
+    retry: 'Provo përsëri',
+    disclaimer: 'Vizualizim ilustrues — mobilimi dhe materialet mund të ndryshojnë.',
+    pdf: 'Planimetria PDF',
+    notFound: 'Turi virtual nuk u gjet',
+    seoDescription: (name: string) =>
+      `Ecni në 360° nëpër çdo dhomë të banesës ${name}. Planimetri interaktive, pamje të plota të dhomave dhe kontakt për vizitë.`,
+    roomNames: {
+      living: 'Dhoma e ndenjes',
+      kitchen_dining: 'Kuzhina & ngrënia',
+      corridor: 'Korridori',
+      entry: 'Hyrja',
+      bathroom: 'Banjo',
+      wc: 'WC',
+      bedroom: 'Dhoma e gjumit',
+      bedroom_1: 'Dhoma kryesore e gjumit',
+      bedroom_2: 'Dhoma e gjumit 2',
+      bedroom_3: 'Dhoma e gjumit 3',
+      terrace: 'Terasa',
+    } as Record<string, string>,
+  },
 }
 
 const en = {
@@ -588,6 +629,47 @@ const en = {
   whatsapp: {
     prefilledMessage: 'Hello, I am interested in an apartment.',
     ariaLabel: 'Contact us on WhatsApp',
+  },
+  tour: {
+    cta: '360° virtual tour',
+    badge: '360°',
+    sectionTitle: 'Step inside the apartments',
+    sectionSubtitle: (group: string) =>
+      `A 360° virtual tour of every room in the ${group} apartments. Pick an apartment and move from room to room.`,
+    roomsIn360: (n: number) => `${n} rooms in 360°`,
+    title: (name: string) => `360° virtual tour — ${name}`,
+    back: 'Back',
+    floorPlan: 'Floor plan',
+    showPlan: 'Show floor plan',
+    hidePlan: 'Hide floor plan',
+    rooms: 'Rooms',
+    hint: 'Drag to look around',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    fullscreen: 'Fullscreen',
+    exitFullscreen: 'Exit fullscreen',
+    gyro: 'Move your phone to look around',
+    loading: 'Loading…',
+    error: 'The 360° view could not be loaded. Check your connection and try again.',
+    retry: 'Try again',
+    disclaimer: 'Illustrative visualization — furniture and finishes may differ.',
+    pdf: 'Floor plan PDF',
+    notFound: 'Virtual tour not found',
+    seoDescription: (name: string) =>
+      `Walk through every room of the ${name} apartment in 360°. Interactive floor plan, full room views and contact for a visit.`,
+    roomNames: {
+      living: 'Living room',
+      kitchen_dining: 'Kitchen & dining',
+      corridor: 'Hallway',
+      entry: 'Entrance',
+      bathroom: 'Bathroom',
+      wc: 'WC',
+      bedroom: 'Bedroom',
+      bedroom_1: 'Master bedroom',
+      bedroom_2: 'Bedroom 2',
+      bedroom_3: 'Bedroom 3',
+      terrace: 'Terrace',
+    } as Record<string, string>,
   },
 }
 
@@ -883,6 +965,47 @@ const de = {
     prefilledMessage: 'Hallo, ich interessiere mich für eine Wohnung.',
     ariaLabel: 'Kontaktieren Sie uns auf WhatsApp',
   },
+  tour: {
+    cta: '360°-Rundgang',
+    badge: '360°',
+    sectionTitle: 'Treten Sie ein',
+    sectionSubtitle: (group: string) =>
+      `Ein virtueller 360°-Rundgang durch jeden Raum der Wohnungen in ${group}. Wählen Sie eine Wohnung und gehen Sie von Raum zu Raum.`,
+    roomsIn360: (n: number) => `${n} Räume in 360°`,
+    title: (name: string) => `360°-Rundgang — ${name}`,
+    back: 'Zurück',
+    floorPlan: 'Grundriss',
+    showPlan: 'Grundriss anzeigen',
+    hidePlan: 'Grundriss ausblenden',
+    rooms: 'Räume',
+    hint: 'Ziehen, um sich umzusehen',
+    zoomIn: 'Vergrößern',
+    zoomOut: 'Verkleinern',
+    fullscreen: 'Vollbild',
+    exitFullscreen: 'Vollbild beenden',
+    gyro: 'Handy bewegen, um sich umzusehen',
+    loading: 'Wird geladen…',
+    error: 'Die 360°-Ansicht konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+    retry: 'Erneut versuchen',
+    disclaimer: 'Illustrative Visualisierung — Möblierung und Ausstattung können abweichen.',
+    pdf: 'Grundriss als PDF',
+    notFound: 'Rundgang nicht gefunden',
+    seoDescription: (name: string) =>
+      `Gehen Sie in 360° durch jeden Raum der Wohnung ${name}. Interaktiver Grundriss, vollständige Raumansichten und Kontakt für eine Besichtigung.`,
+    roomNames: {
+      living: 'Wohnzimmer',
+      kitchen_dining: 'Küche & Essbereich',
+      corridor: 'Flur',
+      entry: 'Eingang',
+      bathroom: 'Badezimmer',
+      wc: 'WC',
+      bedroom: 'Schlafzimmer',
+      bedroom_1: 'Hauptschlafzimmer',
+      bedroom_2: 'Schlafzimmer 2',
+      bedroom_3: 'Schlafzimmer 3',
+      terrace: 'Terrasse',
+    } as Record<string, string>,
+  },
 }
 
 export type TranslationTree = {
@@ -1122,6 +1245,33 @@ export type TranslationTree = {
   whatsapp: {
     prefilledMessage: string
     ariaLabel: string
+  }
+  tour: {
+    cta: string
+    badge: string
+    sectionTitle: string
+    sectionSubtitle: (group: string) => string
+    roomsIn360: (n: number) => string
+    title: (name: string) => string
+    back: string
+    floorPlan: string
+    showPlan: string
+    hidePlan: string
+    rooms: string
+    hint: string
+    zoomIn: string
+    zoomOut: string
+    fullscreen: string
+    exitFullscreen: string
+    gyro: string
+    loading: string
+    error: string
+    retry: string
+    disclaimer: string
+    pdf: string
+    notFound: string
+    seoDescription: (name: string) => string
+    roomNames: Record<string, string>
   }
 }
 

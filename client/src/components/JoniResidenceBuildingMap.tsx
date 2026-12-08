@@ -58,6 +58,11 @@ function imageMapCoordsToPolygonPoints(raw: string): string {
   return parts.join(' ')
 }
 
+/** WebP rasters of the SVG (same 2560x1700 frame as the polygon overlay's viewBox); see scripts/optimize_media.py. */
+const mapSrc = (width: number) => encodeURI(assetUrl(`SVG Residences/Joni Residence-${width}.webp`))
+/** Container is w-full max-w-5xl (1024px). */
+const MAP_SIZES = '(min-width: 1024px) 1024px, 100vw'
+
 export const JoniResidenceBuildingMap = () => {
   const navigate = useNavigate()
   const { t } = useLanguage()
@@ -86,7 +91,12 @@ export const JoniResidenceBuildingMap = () => {
   return (
     <div className="relative mx-auto w-full max-w-5xl">
       <img
-        src={encodeURI(assetUrl('SVG Residences/Joni Residence.svg'))}
+        src={mapSrc(1200)}
+        srcSet={`${mapSrc(1200)} 1200w, ${mapSrc(2400)} 2400w`}
+        sizes={MAP_SIZES}
+        width={2560}
+        height={1700}
+        decoding="async"
         alt={t.residence.joniResidenceAlt}
         className="block h-auto w-full"
         draggable={false}

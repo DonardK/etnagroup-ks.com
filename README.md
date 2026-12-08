@@ -72,7 +72,8 @@ etnagroup-ks.com/
 │   │   └── api/chat.ts         # Cloudflare Pages Function — Workers AI backend
 │   ├── scripts/
 │   │   └── extract-apartment-specs.mjs
-│   ├── public/                 # PDFs, CNAME, .htaccess, 404.html
+│   ├── public/                 # PDFs, CNAME, .htaccess, _headers
+│   ├── gh-pages-404.html       # SPA redirect shim, copied to dist/404.html by the GitHub Pages workflows only
 │   ├── wrangler.toml           # Cloudflare Pages config (AI binding, build output)
 │   └── package.json
 ├── .github/workflows/          # GitHub Pages deploy workflows
@@ -270,6 +271,61 @@ The GitHub Pages deployment is **static only** — the Etna chat widget will sho
 
 A second workflow (`.github/workflows/deploy-user-pages.yml`) can deploy to the root of `donardk.github.io`. It requires a `DEPLOY_TO_USER_PAGES_TOKEN` secret (GitHub PAT with write access to `donardk/donardk.github.io`).
 
+### Deploy checklist: 360° tours + media optimization
+
+Run from `client/` in this order. Heavy media goes to R2 **before** the site code that references it is pushed. The Python scripts need **Python 3.10+** with Pillow (`pip install pillow`); the video step also needs `ffmpeg` on PATH.
+
+1. **Build tour assets** (only when tours change). Validates the export first, then writes content-hashed WebPs to `public/tours/`, updates `src/data/tours.generated.json` and the `/360/` entries in `public/sitemap.xml` (commit both; the WebPs are git-ignored):
+   ```bash
+   python scripts/build_tours.py
+   ```
+2. **Optimize maps and visuals** (already run; repeat only if the source images change):
+   ```bash
+   python scripts/optimize_media.py maps
+   python scripts/optimize_media.py visuals
+   ```
+3. **Hero video** — creates `hero-video-1080.mp4`, `hero-video-720.mp4` and `hero-poster.webp` in `public/`:
+   ```bash
+   python scripts/optimize_media.py video --input "<path to the original hero-video.mp4>"
+   ```
+4. **Upload to R2** (needs `npx wrangler login`). Preview first, then upload everything or a subset (`maps | visuals | video | tours`):
+   ```bash
+   node scripts/upload-media.mjs --dry-run
+   node scripts/upload-media.mjs --only tours
+   node scripts/upload-media.mjs
+   ```
+   Uploads run in parallel (6 `wrangler` processes by default; change with `--concurrency N`). Each successful upload is recorded in `client/scripts/.r2-uploaded.json` (git-ignored), so an interrupted run resumes where it stopped and later runs skip files that have not changed. Use `--force` to ignore that log and re-upload everything (e.g. after changing the bucket or the Cache-Control values); `--dry-run` only prints the commands and never touches the log. File names containing `"`, `$`, `` ` `` or `%` are refused.
+
+   Tour files are uploaded with `Cache-Control: public, max-age=31536000, immutable` (their names are content-hashed).
+5. **CORS for the 360° viewer** (one-time; the panoramas are WebGL textures loaded cross-origin with `crossOrigin='anonymous'`). `cors set` **replaces all existing rules** on the bucket, so first run `npx wrangler r2 bucket cors list etnagroup-ks-com` and merge any rules you want to keep into `r2-cors.json`:
+   ```bash
+   npx wrangler r2 bucket cors list etnagroup-ks-com
+   npx wrangler r2 bucket cors set etnagroup-ks-com --file r2-cors.json
+   npx wrangler r2 bucket cors list etnagroup-ks-com
+   ```
+   If `media.etnagroup-ks.com/tours/*` was already requested before CORS existed, purge that hostname's cache (Cloudflare dashboard → Caching → Purge, custom purge by prefix `media.etnagroup-ks.com/tours/`).
+6. **Deploy the site** — push to `main`; Cloudflare Pages builds `client/` and publishes `dist/`:
+   ```bash
+   git push origin main
+   ```
+7. **Verify:**
+   ```bash
+   # deep link serves the SPA with 200 (not 404)
+   curl -s -o /dev/null -w "%{http_code}\n" https://etnagroup-ks.com/projektet/elsa
+   # a tour pano is CORS-enabled and immutable (pick any file from public/tours/)
+   curl -sI -H "Origin: https://etnagroup-ks.com" https://media.etnagroup-ks.com/tours/<tour>/<file>.webp | grep -iE "access-control-allow-origin|cache-control"
+   # hashed build assets are immutable
+   curl -sI https://etnagroup-ks.com/assets/<index-hash>.js | grep -i cache-control
+   ```
+
+**Notes**
+
+- `public/404.html` and `public/_redirects` were removed on purpose: a top-level `404.html` makes Cloudflare Pages answer every unknown path with HTTP 404, and `/* /index.html 200` is ignored by Pages. Without them Pages uses its built-in SPA fallback (`index.html` with 200). The GitHub Pages workflows copy `client/gh-pages-404.html` to `dist/404.html` themselves.
+- `public/_headers` sets long-lived caching on `/assets/*` plus a few safe security headers.
+- `npm run build` copies `public/` into `dist/` itself (see `client/vite.config.ts`) and skips the R2-hosted folders (`visuals`, `SVG Residences`, `brand`, `buildings`, `home page`, `tours`, `3D_Apartments`, Elsa Blloku D PDFs, hero video/poster files).
+- The 3D render working folder (~1.2 GB, also the `360-apartments` Worker project) lives at the repo root in `3D_Apartments/`, outside `client/` so the Vite dev server never watches it. It is git-ignored. `scripts/build_tours.py` reads `3D_Apartments/site` by default; pass `--src <folder>` to read from elsewhere.
+- The Cloudflare login has several accounts. Set `CLOUDFLARE_ACCOUNT_ID=e0095b2db6b0bcd731523745e9f176b4` (the account that owns the `etnagroup-ks-com` bucket) before `upload-media.mjs` or any `wrangler r2` command, or wrangler stops and asks which account to use.
+
 ### Hostinger (manual, static only)
 
 1. Pull latest code and build (no special env vars needed):
@@ -334,7 +390,7 @@ Redeploy to Cloudflare Pages for prompt changes to take effect.
 
 | Problem | Fix |
 |---------|-----|
-| 404 on routes like `/kontakt` | Add/fix `.htaccess` SPA rewrite rules on Apache hosts |
+| 404 on routes like `/kontakt` | Apache hosts: add/fix `.htaccess` SPA rewrite rules. Cloudflare Pages: make sure no top-level `404.html` or `_redirects` is in `dist/` |
 | Images or video not loading | Check R2 CDN is reachable; verify paths in `assetUrl()` |
 | Contact form not sending | Confirm EmailJS env vars are set; check browser console |
 | White screen after deploy | Ensure `index.html` is at the site root, not inside a subfolder |

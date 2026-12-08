@@ -1,0 +1,158 @@
+/* Immersive full-screen layer; 100dvh keeps it exact under mobile browser bars. */
+.etna-tour {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+
+  /* Tallest the open floor plan image may be: the viewport minus the space above it (top bar) and
+     the controls + room strip below it (4 buttons; 2 on touch screens, which have no zoom). */
+  --etna-top: 4rem;
+  --etna-bottom: 18rem;
+  --etna-plan-max-h: calc(100dvh - var(--etna-top) - var(--etna-bottom) - 1.2rem);
+}
+
+@media (pointer: coarse) {
+  .etna-tour {
+    --etna-bottom: 11.5rem;
+  }
+}
+
+/* Phones in portrait: the plan sits below the title card. */
+@media (max-width: 767px) and (min-height: 501px) {
+  .etna-tour {
+    --etna-top: 8.5rem;
+  }
+}
+
+/* Pannellum draws its own loading box, error box and controls; the tour UI replaces them. */
+.etna-tour .pnlm-load-box,
+.etna-tour .pnlm-error-msg,
+.etna-tour .pnlm-about-msg,
+.etna-tour .pnlm-controls-container,
+.etna-tour .pnlm-orientation-button {
+  display: none !important;
+}
+
+.etna-tour .pnlm-container {
+  background: #23271a;
+  font-family: inherit;
+  touch-action: none;
+}
+
+/* Pannellum removes the outline; the pano is keyboard-focusable, so show where focus is. */
+.etna-tour .pnlm-container:focus-visible {
+  outline: 2px solid #f8f2dd;
+  outline-offset: -4px;
+}
+
+/* Top area: title card + plan toggle on one row, floor plan below (phones). */
+.etna-tour-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title toggle' 'plan plan';
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0
+    max(0.75rem, env(safe-area-inset-left));
+}
+
+.etna-tour-aside {
+  display: contents;
+}
+
+.etna-tour-title {
+  grid-area: title;
+}
+
+.etna-tour-plan-toggle {
+  grid-area: toggle;
+}
+
+.etna-tour-plan {
+  grid-area: plan;
+  justify-self: end;
+}
+
+/* Short landscape screens: the plan sits under the toggle, beside the title card. */
+@media (max-width: 767px) and (max-height: 500px) {
+  .etna-tour-top {
+    grid-template-areas: 'title toggle' 'title plan';
+    grid-template-rows: auto 1fr;
+  }
+}
+
+/* Tablet and up: title card left, toggle with the floor plan beneath it right. */
+@media (min-width: 768px) {
+  .etna-tour-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .etna-tour-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+}
+
+.etna-tour-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.etna-tour-inset {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* Touch screens zoom by pinching. */
+@media (pointer: coarse) {
+  .etna-tour .etna-tour-zoom {
+    display: none;
+  }
+}
+
+.etna-tour-strip {
+  scrollbar-width: none;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.etna-tour-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes etna-tour-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+.etna-tour-progress {
+  animation: etna-tour-progress 1.1s ease-in-out infinite;
+}
+
+@keyframes etna-tour-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Skip the bar entirely when the sharp pano arrives from cache within a moment. */
+@media (prefers-reduced-motion: no-preference) {
+  .etna-tour-progress-wrap {
+    animation: etna-tour-fade-in 0.2s ease-out 0.3s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etna-tour-progress {
+    animation: none;
+    transform: none;
+    width: 100%;
+    opacity: 0.6;
+  }
+}

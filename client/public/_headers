@@ -1,0 +1,12 @@
+# Cloudflare Pages response headers: https://developers.cloudflare.com/pages/configuration/headers/
+# index.html is intentionally not listed — Pages revalidates it by default.
+
+# Vite output in /assets is content-hashed, so it can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  # 360° viewer needs device orientation + fullscreen; the footer Google Maps iframe needs fullscreen.
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), accelerometer=(self), gyroscope=(self), fullscreen=*

@@ -92,3 +92,13 @@ client/public/visuals/
 client/public/buildings/
 client/public/SVG Residences/
 client/public/brand/
+
+# Local 3D renders / generated 360° tour assets (tours are uploaded to R2, not committed)
+/3D_Apartments/
+client/public/3D_Apartments/
+client/public/tours/
+client/graphify-out/
+hero-poster.webp
+
+# Resumable R2 upload log (scripts/upload-media.mjs)
+client/scripts/.r2-uploaded.json

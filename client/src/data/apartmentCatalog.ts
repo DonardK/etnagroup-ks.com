@@ -188,7 +188,7 @@ const blockLetter = (group: string): string => {
   return match ? match[1].toUpperCase() : ''
 }
 
-const toApartment = (apt: CatalogApartment): Apartment => {
+export const toApartment = (apt: CatalogApartment): Apartment => {
   const areaLabel = areaLabelFromPath(apt.pdfPath)
   const letter = blockLetter(apt.group)
   return {

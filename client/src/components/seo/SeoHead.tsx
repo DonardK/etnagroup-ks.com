@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getProjectById } from '../../data/projects'
+import { getTour } from '../../data/tours'
 import { useLanguage } from '../../i18n/LanguageContext'
 import type { Locale } from '../../i18n/translations'
 
@@ -45,6 +46,7 @@ export const SeoHead = () => {
   useEffect(() => {
     let title: string = t.seo.defaultTitle
     let description: string = t.seo.defaultDescription
+    let robots = 'index, follow, max-image-preview:large'
 
     if (pathname === '/') {
       title = t.seo.homeTitle
@@ -66,13 +68,26 @@ export const SeoHead = () => {
         const city = project.location.split(',')[0]
         description = t.seo.projectDescription(project.name, city)
       }
+    } else if (pathname === '/360' || pathname.startsWith('/360/')) {
+      // /360/<tourId>/<roomId> is valid; anything else renders the tour not-found page.
+      const [, tourId, ...rest] = pathname.split('/').filter(Boolean)
+      const tour = getTour(tourId)
+      if (tour && rest.length <= 1) {
+        const label = `${tour.apartment.project} ${tour.name}`
+        title = `${t.tour.title(label)} — Etna Group`
+        description = t.tour.seoDescription(label)
+      } else {
+        robots = 'noindex'
+      }
     }
 
-    const url = `${SITE_URL}${pathname === '/' ? '' : pathname}`
+    // Tour rooms share one canonical URL: /360/<tourId> without the room segment.
+    const canonicalPath = pathname.startsWith('/360/') ? pathname.split('/').slice(0, 3).join('/') : pathname
+    const url = `${SITE_URL}${canonicalPath === '/' ? '' : canonicalPath}`
 
     document.title = title
     upsertMeta('name', 'description', description)
-    upsertMeta('name', 'robots', 'index, follow, max-image-preview:large')
+    upsertMeta('name', 'robots', robots)
     upsertMeta('property', 'og:type', 'website')
     upsertMeta('property', 'og:site_name', t.seo.siteName)
     upsertMeta('property', 'og:title', title)

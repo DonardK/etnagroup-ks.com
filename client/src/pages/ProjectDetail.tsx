@@ -2,9 +2,10 @@ import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { getProjectById, getLocalizedProject } from '../data/projects'
 import { getResidenceHeroImage } from '../data/residenceVisuals'
-import { assetUrl } from '../utils/assetUrl'
+import { responsiveImage } from '../utils/media'
 import { useLanguage } from '../i18n/LanguageContext'
-import { buildingCountLabel } from '../i18n/labels'
+import { buildingCountLabel, localizeGroup } from '../i18n/labels'
+import { getProjectTours, tourAsset, tourPath } from '../data/tours'
 import { ElsaResidenceBuildingMap } from '../components/ElsaResidenceBuildingMap'
 import { TianiResidenceBuildingMap } from '../components/TianiResidenceBuildingMap'
 import { TaraResidenceBuildingMap } from '../components/TaraResidenceBuildingMap'
@@ -36,6 +37,11 @@ export const ProjectDetail = () => {
       ? t.project.statusInPlanning
       : t.status[project.status]
 
+  const projectTours = getProjectTours(project.id)
+  const tourGroups = [...new Set(projectTours.map((tour) => tour.apartment.group).filter(Boolean))]
+    .map((group) => localizeGroup(group, t))
+    .join(', ')
+
   const mapTitle =
     project.id === 'joni'
       ? t.project.mapSelectFloor
@@ -55,7 +61,8 @@ export const ProjectDetail = () => {
       <section className="relative h-[60vh] overflow-hidden">
         {heroImage && (
           <img
-            src={encodeURI(assetUrl(heroImage))}
+            {...responsiveImage(heroImage, '100vw')}
+            fetchPriority="high"
             alt=""
             className="absolute inset-0 h-full w-full object-cover object-center"
             aria-hidden
@@ -109,6 +116,86 @@ export const ProjectDetail = () => {
           </div>
         </div>
       </section>
+
+      {projectTours.length > 0 && (
+        <section className="border-b border-[#657432]/20 bg-[#F8F2DD] py-16" aria-labelledby="project-tours-heading">
+          <div className="mx-auto max-w-7xl px-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="mb-8 text-center"
+            >
+              <h2
+                id="project-tours-heading"
+                className="mb-2 text-3xl font-bold text-[#657432] md:text-4xl"
+              >
+                {t.tour.sectionTitle}
+              </h2>
+              <p className="mx-auto max-w-2xl text-[#657432]/70">{t.tour.sectionSubtitle(tourGroups)}</p>
+            </motion.div>
+
+            <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+              {projectTours.map((tour, index) => {
+                const cover = tour.rooms[0]
+                return (
+                  <motion.div
+                    key={tour.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: (index % 4) * 0.08, duration: 0.4 }}
+                    className="w-[72%] shrink-0 snap-start sm:w-auto"
+                  >
+                    <Link
+                      to={tourPath(tour)}
+                      className="group block h-full overflow-hidden rounded-2xl border border-[#657432]/15 bg-white/60 backdrop-blur-sm transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#657432]"
+                    >
+                      <div className="relative aspect-[3/2] overflow-hidden bg-[#657432]/10">
+                        <img
+                          src={tourAsset(tour, cover.thumb)}
+                          alt=""
+                          width={480}
+                          height={320}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <span className="absolute left-3 top-3 rounded-full bg-[#657432]/90 px-2.5 py-1 text-xs font-semibold text-[#F8F2DD] shadow-sm backdrop-blur-sm">
+                          {t.tour.badge}
+                        </span>
+                      </div>
+                      <div className="p-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-lg font-semibold text-[#657432]">{tour.name}</h3>
+                          {tour.type && (
+                            <span className="rounded-lg bg-[#657432]/10 px-2 py-0.5 text-sm font-medium text-[#657432]/80">
+                              {tour.type}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 flex items-center justify-between text-sm text-[#657432]/60">
+                          <span>{t.tour.roomsIn360(tour.rooms.length)}</span>
+                          <svg
+                            className="h-4 w-4 text-[#657432] transition-transform group-hover:translate-x-1"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                          </svg>
+                        </p>
+                      </div>
+                    </Link>
+                  </motion.div>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       {['elsa', 'tiani', 'tara', 'joni'].includes(project.id) && (
         <section className="bg-[#F8F2DD] py-20">

@@ -28,6 +28,11 @@ const BLOCKS: BuildingBlock[] = [
   },
 ]
 
+/** WebP rasters of the SVG (same 3840x2160 frame as the polygon overlay's viewBox); see scripts/optimize_media.py. */
+const mapSrc = (width: number) => encodeURI(assetUrl(`SVG Residences/Tiani Residence-${width}.webp`))
+/** Container is w-full max-w-5xl (1024px). */
+const MAP_SIZES = '(min-width: 1024px) 1024px, 100vw'
+
 export const TianiResidenceBuildingMap = () => {
   const navigate = useNavigate()
   const { t } = useLanguage()
@@ -47,7 +52,12 @@ export const TianiResidenceBuildingMap = () => {
   return (
     <div className="relative mx-auto w-full max-w-5xl">
       <img
-        src={encodeURI(assetUrl('SVG Residences/Tiani Residence.svg'))}
+        src={mapSrc(1200)}
+        srcSet={`${mapSrc(1200)} 1200w, ${mapSrc(2400)} 2400w`}
+        sizes={MAP_SIZES}
+        width={3840}
+        height={2160}
+        decoding="async"
         alt={t.residence.tianiResidenceAlt}
         className="block h-auto w-full"
         draggable={false}

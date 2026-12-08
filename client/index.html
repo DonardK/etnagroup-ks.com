@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <base href="/" />
-    <link rel="icon" type="image/x-icon" href="https://media.etnagroup-ks.com/brand/Logo-pa-shkrim.ico" />
+    <link rel="preconnect" href="https://media.etnagroup-ks.com" />
+    <link rel="icon" type="image/png" href="https://media.etnagroup-ks.com/brand/Logo-pa-shkrim.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="https://media.etnagroup-ks.com/brand/Logo-pa-shkrim.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Etna Group — Banesa Premium në Kosovë | Elsa, Tiani, Tara, Joni Residence</title>
     <meta name="description" content="Etna Group — komplekse rezidenciale premium në Prishtinë, Prizren dhe Malishevë. Gjeni banesën ideale me filtrin vizual ose asistentin AI. Planimetri, vizita dhe kontakt." />
@@ -24,6 +26,17 @@
     <meta name="twitter:description" content="Premium residential complexes in Prishtina, Prizren and Malisheva." />
     <meta name="geo.region" content="XK" />
     <meta name="geo.placename" content="Kosovo" />
+    <script>
+      // 360° tour panoramas are fetched with CORS + credentials:omit, which uses a separate connection
+      // pool from plain <img>/<video> — warm it only where it is needed (direct /360 entries, e.g. QR scans).
+      if (location.pathname.indexOf('/360/') === 0) {
+        var pc = document.createElement('link');
+        pc.rel = 'preconnect';
+        pc.href = 'https://media.etnagroup-ks.com';
+        pc.crossOrigin = 'anonymous';
+        document.head.appendChild(pc);
+      }
+    </script>
     <script>
       // Single Page Apps for GitHub Pages (root deployment)
       // https://github.com/rafgraph/spa-github-pages
