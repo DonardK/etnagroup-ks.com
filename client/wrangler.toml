@@ -29,6 +29,19 @@ database_id = "31b13378-93aa-4065-a233-4ac57aaef4b3"
 preview_database_id = "CHAT_DB"
 migrations_dir = "migrations"
 
+# Anonymous site metrics (page views, tour engagement, enquiries) — see docs/metrics/README.md.
+# database_id is a placeholder until the remote database is created:
+#   npx wrangler d1 create etna-metrics   (then paste the real id below)
+#   npx wrangler d1 migrations apply etna-metrics --remote
+# Secret for the /admin/metrics dashboard (HTTP Basic Auth, any username):
+#   npx wrangler pages secret put ADMIN_PASSWORD --project-name etnagroup-ks-com
+# Without ADMIN_PASSWORD the admin area answers 503 (fails closed).
+[[d1_databases]]
+binding = "METRICS_DB"
+database_name = "etna-metrics"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations-metrics"
+
 # Email (contact form + issue reports)
 # Option A — Resend (recommended): https://resend.com — verify etnagroup-ks.com, create API key.
 # Option B — Mailchannels (free): add SPF TXT on etnagroup-ks.com:

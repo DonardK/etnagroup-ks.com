@@ -102,3 +102,7 @@ hero-poster.webp
 
 # Resumable R2 upload log (scripts/upload-media.mjs)
 client/scripts/.r2-uploaded.json
+
+# Local Wrangler state and secrets (never commit)
+.wrangler/
+.dev.vars
