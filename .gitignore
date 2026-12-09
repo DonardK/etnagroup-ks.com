@@ -99,6 +99,7 @@ client/public/3D_Apartments/
 client/public/tours/
 client/graphify-out/
 hero-poster.webp
+hero-poster-720.webp
 
 # Resumable R2 upload log (scripts/upload-media.mjs)
 client/scripts/.r2-uploaded.json

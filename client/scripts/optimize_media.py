@@ -309,14 +309,18 @@ def cmd_video(args: argparse.Namespace) -> None:
         )  # fmt: skip
         print(f"ok     {name} {fmt_mb(out.stat().st_size)}")
 
-    poster = out_dir / "hero-poster.webp"
-    if args.force or not is_fresh(poster, src):
+    # The poster is the home page's LCP image: phones (<768px, which also get the 720p video) use the
+    # smaller one; both are preloaded from index.html.
+    for name, width, quality in (("hero-poster.webp", 1920, 80), ("hero-poster-720.webp", 1280, 72)):
+        poster = out_dir / name
+        if not args.force and is_fresh(poster, src):
+            continue
         with tempfile.TemporaryDirectory(prefix="etna-poster-") as tmp:
             frame = Path(tmp) / "frame.png"
             # thumbnail=N picks the most representative of the first N frames (skips black/fade-in frames)
-            _ffmpeg("-i", str(src), "-vf", "thumbnail=90,scale=1920:-2:flags=lanczos", "-frames:v", "1", str(frame))
-            Image.open(frame).convert("RGB").save(poster, "WEBP", quality=80, method=6)
-        print(f"ok     hero-poster.webp {fmt_mb(poster.stat().st_size)}")
+            _ffmpeg("-i", str(src), "-vf", f"thumbnail=90,scale={width}:-2:flags=lanczos", "-frames:v", "1", str(frame))
+            Image.open(frame).convert("RGB").save(poster, "WEBP", quality=quality, method=6)
+        print(f"ok     {name} {fmt_mb(poster.stat().st_size)}")
     print(f"video: input {fmt_mb(src.stat().st_size)}")
 
 

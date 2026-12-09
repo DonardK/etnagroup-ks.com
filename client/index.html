@@ -36,6 +36,16 @@
         pc.crossOrigin = 'anonymous';
         document.head.appendChild(pc);
       }
+      // Home: start the hero poster (the LCP image) now, not after the JS bundle has run.
+      // Same file and breakpoint as HomePage.tsx (phones under 768px get the smaller one).
+      if (location.pathname === '/') {
+        var pl = document.createElement('link');
+        pl.rel = 'preload';
+        pl.as = 'image';
+        pl.setAttribute('fetchpriority', 'high');
+        pl.href = 'https://media.etnagroup-ks.com/hero-poster' + (matchMedia('(max-width: 767px)').matches ? '-720' : '') + '.webp';
+        document.head.appendChild(pl);
+      }
     </script>
     <script>
       // Single Page Apps for GitHub Pages (root deployment)

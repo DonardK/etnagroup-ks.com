@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { projects } from '../data/projects'
-import { HERO_POSTER_URL, HERO_VIDEO_1080_URL, HERO_VIDEO_720_URL, HERO_VIDEO_URL } from '../utils/assetUrl'
+import {
+  HERO_POSTER_720_URL,
+  HERO_POSTER_URL,
+  HERO_VIDEO_1080_URL,
+  HERO_VIDEO_720_URL,
+  HERO_VIDEO_URL,
+} from '../utils/assetUrl'
 import { responsiveImage } from '../utils/media'
 import { FlatSelector } from '../components/flat-selector/FlatSelector'
 import { HomeStructuredData } from '../components/seo/SeoHead'
@@ -23,12 +29,11 @@ export const HomePage = () => {
   const heroVideoRef = useRef<HTMLVideoElement>(null)
   // null = poster only. Otherwise the H.264 size for this viewport, picked once (not via <source media>,
   // which older browsers ignore); the AV1 original is the fallback until those files are on R2.
+  // Phones (<768px) get the 720p video and the smaller poster; index.html preloads the same poster.
+  const [isPhone] = useState(() => window.matchMedia('(max-width: 767px)').matches)
+  const posterUrl = isPhone ? HERO_POSTER_720_URL : HERO_POSTER_URL
   const [heroVideoUrl] = useState<string | null>(() =>
-    shouldSkipHeroVideo()
-      ? null
-      : window.matchMedia('(max-width: 767px)').matches
-        ? HERO_VIDEO_720_URL
-        : HERO_VIDEO_1080_URL,
+    shouldSkipHeroVideo() ? null : isPhone ? HERO_VIDEO_720_URL : HERO_VIDEO_1080_URL,
   )
 
   useEffect(() => {
@@ -59,7 +64,7 @@ export const HomePage = () => {
               loop
               playsInline
               preload="metadata"
-              poster={HERO_POSTER_URL}
+              poster={posterUrl}
               className="absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 object-cover"
               aria-label={t.common.heroVideoAria}
               onEnded={(e) => {
@@ -73,7 +78,7 @@ export const HomePage = () => {
             </video>
           ) : (
             <img
-              src={HERO_POSTER_URL}
+              src={posterUrl}
               alt={t.common.heroVideoAria}
               className="absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 object-cover"
               decoding="async"

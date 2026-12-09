@@ -81,7 +81,7 @@ if (want('visuals')) {
   }
 }
 if (want('video')) {
-  for (const name of ['hero-video-1080.mp4', 'hero-video-720.mp4', 'hero-poster.webp']) {
+  for (const name of ['hero-video-1080.mp4', 'hero-video-720.mp4', 'hero-poster.webp', 'hero-poster-720.webp']) {
     const p = join(PUBLIC_DIR, name)
     if (existsSync(p)) files.push(p)
   }

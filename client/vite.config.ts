@@ -23,6 +23,7 @@ const R2_MEDIA_FILES = [
   'hero-video-1080.mp4',
   'hero-video-720.mp4',
   'hero-poster.webp',
+  'hero-poster-720.webp',
 ]
 
 const isExcluded = (rel: string) =>

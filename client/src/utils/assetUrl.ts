@@ -7,6 +7,7 @@ export const HERO_VIDEO_URL = `${MEDIA_BASE_URL}/hero-video.mp4`
 export const HERO_VIDEO_1080_URL = `${MEDIA_BASE_URL}/hero-video-1080.mp4`
 export const HERO_VIDEO_720_URL = `${MEDIA_BASE_URL}/hero-video-720.mp4`
 export const HERO_POSTER_URL = `${MEDIA_BASE_URL}/hero-poster.webp`
+export const HERO_POSTER_720_URL = `${MEDIA_BASE_URL}/hero-poster-720.webp`
 
 /**
  * Resolves a site media path to the R2 CDN URL.

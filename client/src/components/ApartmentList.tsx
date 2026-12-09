@@ -85,7 +85,9 @@ export const ApartmentList = ({
                       alt=""
                       width={480}
                       height={320}
-                      loading="lazy"
+                      // the first row is on screen at load (the first photo is the page's LCP image)
+                      loading={i < 4 ? 'eager' : 'lazy'}
+                      fetchPriority={i === 0 ? 'high' : undefined}
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
