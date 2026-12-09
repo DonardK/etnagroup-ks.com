@@ -79,6 +79,8 @@ const sq = {
     mapTara: 'Tara Residence',
     mapTiani: 'Tiani Residence',
     mapJoni: 'Joni Residence',
+    showMap: 'Shfaq hartën',
+    mapNotice: 'Harta ngarkohet nga Google Maps vetëm pasi ta hapni. Atëherë Google merr adresën tuaj IP dhe mund të përdorë cookies.',
     companyName: 'Etna Group.',
   },
   about: {
@@ -182,6 +184,10 @@ const sq = {
       {
         heading: 'Statistikat e faqes',
         body: 'Numërojmë vizitat dhe klikimet në faqe në mënyrë anonime për ta përmirësuar faqen. Nuk përdorim cookies dhe asgjë nuk ruhet në pajisjen tuaj. Nuk ruajmë adresa IP apo identifikues të pajisjes — vetëm shtetin (nga ofruesi ynë i hostimit, Cloudflare) dhe nëse po përdorni telefon apo kompjuter. Cloudflare Web Analytics (pa cookies) mat shpejtësinë e faqes. Nëse na dërgoni një kërkesë përmes formularit të kontaktit, një përmbledhje e shkurtër e asaj që keni parë gjatë asaj vizite (p.sh. për cilat banesa keni parë turin 360° dhe sa dhoma) i bashkëngjitet mesazhit tuaj, që ekipi ynë i shitjeve t\'ju ndihmojë më mirë.',
+      },
+      {
+        heading: 'Hartat (Google Maps)',
+        body: 'Harta në fund të faqes nuk ngarkohet automatikisht. Vetëm pasi klikoni "Shfaq hartën" ajo ngarkohet nga Google Maps; atëherë Google merr adresën tuaj IP dhe mund të vendosë cookies sipas politikës së vet të privatësisë. Pa këtë klikim, asgjë nuk dërgohet te Google.',
       },
       {
         heading: 'Ruajtja e të dhënave',
@@ -413,6 +419,8 @@ const en = {
     mapTara: 'Tara Residence',
     mapTiani: 'Tiani Residence',
     mapJoni: 'Joni Residence',
+    showMap: 'Show map',
+    mapNotice: 'The map loads from Google Maps only after you open it. Google then receives your IP address and may use cookies.',
     companyName: 'Etna Group.',
   },
   about: {
@@ -516,6 +524,10 @@ const en = {
       {
         heading: 'Site statistics',
         body: 'We count page visits and clicks anonymously to improve the website. We use no cookies and nothing is stored on your device. We do not store IP addresses or device identifiers — only the country (provided by our hosting provider, Cloudflare) and whether you are on a phone or a computer. Cloudflare Web Analytics (cookieless) measures page speed. If you send an enquiry through the contact form, a short summary of what you viewed during that visit (for example, which apartments\' 360° tours and how many rooms) is attached to your message so our sales team can help you better.',
+      },
+      {
+        heading: 'Maps (Google Maps)',
+        body: 'The map at the bottom of the page does not load automatically. Only after you click "Show map" is it loaded from Google Maps; Google then receives your IP address and may set cookies under its own privacy policy. Without that click, nothing is sent to Google.',
       },
       {
         heading: 'Data retention',
@@ -751,6 +763,8 @@ const de = {
     mapTara: 'Tara Residence',
     mapTiani: 'Tiani Residence',
     mapJoni: 'Joni Residence',
+    showMap: 'Karte anzeigen',
+    mapNotice: 'Die Karte wird erst nach dem Öffnen von Google Maps geladen. Google erhält dann Ihre IP-Adresse und kann Cookies verwenden.',
     companyName: 'Etna Group.',
   },
   about: {
@@ -855,6 +869,10 @@ const de = {
       {
         heading: 'Website-Statistik',
         body: 'Wir zählen Seitenaufrufe und Klicks anonym, um die Website zu verbessern. Wir verwenden keine Cookies, und auf Ihrem Gerät wird nichts gespeichert. IP-Adressen und Gerätekennungen werden nicht gespeichert — nur das Land (von unserem Hosting-Anbieter Cloudflare) und ob Sie ein Smartphone oder einen Computer nutzen. Cloudflare Web Analytics (ohne Cookies) misst die Seitengeschwindigkeit. Wenn Sie über das Kontaktformular eine Anfrage senden, wird Ihrer Nachricht eine kurze Zusammenfassung dessen angehängt, was Sie bei diesem Besuch angesehen haben (z. B. die 360°-Touren welcher Wohnungen und wie viele Räume), damit unser Vertriebsteam Ihnen besser helfen kann.',
+      },
+      {
+        heading: 'Karten (Google Maps)',
+        body: 'Die Karte unten auf der Seite wird nicht automatisch geladen. Erst wenn Sie auf „Karte anzeigen“ klicken, wird sie von Google Maps geladen; Google erhält dann Ihre IP-Adresse und kann gemäß seiner eigenen Datenschutzerklärung Cookies setzen. Ohne diesen Klick wird nichts an Google übertragen.',
       },
       {
         heading: 'Datenspeicherung',
@@ -1083,6 +1101,8 @@ export type TranslationTree = {
     mapTara: string
     mapTiani: string
     mapJoni: string
+    showMap: string
+    mapNotice: string
     companyName: string
   }
   about: {

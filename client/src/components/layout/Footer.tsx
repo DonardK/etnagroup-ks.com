@@ -26,6 +26,8 @@ export const Footer = () => {
   }
 
   const [selectedMap, setSelectedMap] = useState<string>(mapUrls.elsa)
+  // Google Maps (≈1.7 MB of Google JS, may set cookies) loads only after the visitor asks for it.
+  const [mapOpen, setMapOpen] = useState(false)
 
   return (
     <footer className="border-t border-[#657432]/20 bg-[#F8F2DD] text-[#657432]">
@@ -47,16 +49,29 @@ export const Footer = () => {
             </select>
           </div>
           <div className="overflow-hidden rounded-lg">
-            <iframe
-              src={selectedMap}
-              width="100%"
-              height="300"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full"
-            />
+            {mapOpen ? (
+              <iframe
+                src={selectedMap}
+                title={t.footer.locations}
+                width="100%"
+                height="300"
+                style={{ border: 0 }}
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full"
+              />
+            ) : (
+              <div className="flex h-[300px] flex-col items-center justify-center gap-3 bg-[#657432]/5 px-6 text-center">
+                <button
+                  type="button"
+                  onClick={() => setMapOpen(true)}
+                  className="rounded-full bg-[#657432] px-5 py-2 text-sm font-semibold text-[#F8F2DD] transition-colors hover:bg-[#4f5a27] focus:outline-none focus:ring-2 focus:ring-[#657432]/40"
+                >
+                  {t.footer.showMap}
+                </button>
+                <p className="max-w-sm text-xs text-[#657432]/70">{t.footer.mapNotice}</p>
+              </div>
+            )}
           </div>
         </div>
 
