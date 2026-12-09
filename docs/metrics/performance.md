@@ -59,12 +59,34 @@ All three runs per page (score / LCP / transfer):
 - On the first attempt, the "before" Home, Elsa and Blloku A runs on the `pages.dev` address often failed with Chrome's "interstitial" error. They passed on retry; only successful runs are counted.
 - Lab scores are simulated and vary by about 5-10 points between runs. Lab runs are not real-user numbers.
 
-### Causes found in the reports (not fixed yet)
-
-- Home: the slowest-to-appear element (LCP) is now the hero video's poster image (`hero-poster.webp`, 172 KB). It only starts downloading after the JavaScript has run. The old page had no poster, so its LCP was measured differently. Preloading the poster from `index.html` (or a smaller phone version) should bring LCP back down.
-- Blloku A: the LCP element is now the first apartment card's tour photo, which has `loading="lazy"`. That holds back the most important image on screen. Loading the first card's photo eagerly with high priority should fix it.
-- Elsa page: about 1.7 MB of the 2.63 MB is the Google Maps embed in the footer (Google's JavaScript), not the site itself. That is why Lighthouse shows more than the ~1 MB measured for the page's own files. A click-to-load map would remove it.
 - Raw JSON for every run is kept outside the repo (scratch folder, not committed).
+
+### Causes found in these reports
+
+- Home: the slowest-to-appear element (LCP) became the hero video's poster image (`hero-poster.webp`, 172 KB), which only started downloading after the JavaScript had run. The old page had no poster, so its LCP was measured differently.
+- Blloku A: the LCP element became the first apartment card's tour photo, which had `loading="lazy"`.
+- Elsa page (and every page with the footer): about 1.75 MB was the footer's Google Maps embed (Google's JavaScript), not the site itself. That is why Lighthouse showed more than the ~1 MB measured for the page's own files.
+
+## Fixes (2026-12-09, commits `752aa61` and `6058068`)
+
+- `index.html` preloads the hero poster on Home; phones (under 768 px) get a 1280-wide 78 KB poster (`hero-poster-720.webp`) instead of the 172 KB one.
+- The first row of apartment photos on listing pages loads eagerly, the first one with high priority.
+- The footer map loads from Google only after a click on "Shfaq hartën" (Show map); the privacy policy says so in sq/en/de.
+
+Production after the fixes (Lighthouse 13.7.0, same setup as above, median of 3 runs, 2026-12-09):
+
+| Page | Old site (score / LCP / transfer) | First deploy | After fixes |
+| --- | --- | --- | --- |
+| Home | 96 / 2.6 s / 34.64 MB | 89 / 3.5 s / 4.31 MB | 96 / 2.5 s / 3.96 MB |
+| Elsa | 74 / 44.0 s / 30.51 MB | 84 / 4.1 s / 2.63 MB | 86 / 4.0 s / 0.75 MB |
+| Elsa Blloku A | 95 / 2.7 s / 2.08 MB | 83 / 4.4 s / 2.15 MB | 92 / 2.9 s / 0.31 MB |
+| Tour | n/a | 69 / 4.8 s / 0.75 MB | 70 / 4.8 s / 0.75 MB |
+
+Per run (score / LCP / transfer): Home 96 / 2.5 s / 4.15 MB, 96 / 2.5 s / 3.96 MB, 96 / 2.5 s / 3.97 MB; Elsa 85 / 4.0 s / 0.75 MB, 86 / 4.0 s / 0.75 MB, 89 / 3.8 s / 0.75 MB; Blloku A 92 / 2.9 s / 0.31 MB, 97 / 2.6 s / 0.31 MB, 92 / 2.9 s / 0.31 MB; Tour 70 / 4.8 s / 0.75 MB, 70 / 4.8 s / 0.75 MB, 71 / 4.7 s / 0.75 MB. Google bytes: 0 on every page.
+
+The same fixes measured side by side on one machine (both builds served locally with `vite preview`, so absolute times are lower than production): Home 95 → 99 (LCP 2.8 → 2.1 s), Blloku A 96 → 99 (LCP 2.5 → 2.2 s, 2.06 → 0.22 MB), Elsa 89 → 93 (LCP 3.7 → 3.3 s, 2.50 → 0.66 MB).
+
+What this means: Home is back to the old site's score with about a ninth of the data. Blloku A is close to the old score with 85% less data; its LCP is a photo now (the old page's LCP was a text heading), so it stays a little slower than the old 2.7 s. The tour page is unchanged by these fixes; its 0.4 s blocking time is the 3D viewer starting up in a GPU-less headless browser.
 
 ## How to re-run
 
