@@ -1,0 +1,407 @@
+// Cloudflare Pages Function — GET /admin/metrics (HTML dashboard) and ?format=csv (downloads).
+// Protected by functions/admin/_middleware.ts (HTTP Basic Auth). All SQL lives in loadData() below.
+// See docs/metrics/README.md for how to read the numbers.
+
+import { CLICK_KINDS, tourLabel, tourRoomLabel, type D1Database } from '../utils/metrics'
+
+interface Env {
+  METRICS_DB?: D1Database
+}
+
+interface PagesContext {
+  request: Request
+  env: Env
+}
+
+// --- Data ---------------------------------------------------------------------------------------
+
+interface MonthStats {
+  month: string
+  totalViews: number
+  tourViews: number
+  tourSharePct: number | null
+  sessions: number
+  tourSessions: number
+  otherSessions: number
+  engTourAvg: number | null
+  engTourN: number
+  engListingAvg: number | null
+  engListingN: number
+  roomsTotal: number
+  avgRooms: number | null
+  clicks: Record<string, { after: number; none: number }>
+  enqAfter: number
+  enqNone: number
+  rateTourPct: number | null
+  rateOtherPct: number | null
+}
+
+interface Ranked {
+  label: string
+  n: number
+}
+
+interface Data {
+  months: string[] // months that have data, newest first
+  stats: Map<string, MonthStats>
+  topTours: Ranked[]
+  topRooms: Ranked[]
+  countries: Ranked[]
+  devices: Ranked[]
+}
+
+type Row = Record<string, string | number | null>
+
+const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/
+
+// "after a tour" = the same session has a tour page view at or before the event.
+const AFTER_TOUR = `EXISTS (SELECT 1 FROM pageviews p WHERE p.sid = e.sid AND p.page_type = 'tour' AND p.ts <= e.ts)`
+
+// Distinct (session, tour, room) triples: rooms seen on tour page loads plus in-tour room changes.
+const ROOMS_DISTINCT = `
+  SELECT month, sid, tour, room FROM pageviews WHERE page_type = 'tour' AND tour IS NOT NULL AND room IS NOT NULL
+  UNION
+  SELECT month, sid, tour, room FROM events WHERE type = 'room' AND tour IS NOT NULL AND room IS NOT NULL`
+
+const ROOMS_ALL_FOR_MONTH = `
+  SELECT tour, room FROM pageviews WHERE month = ?1 AND page_type = 'tour' AND tour IS NOT NULL AND room IS NOT NULL
+  UNION ALL
+  SELECT tour, room FROM events WHERE month = ?1 AND type = 'room' AND tour IS NOT NULL AND room IS NOT NULL`
+
+const loadData = async (db: D1Database, selectedMonth: string): Promise<Data> => {
+  const [monthsR, viewsR, tourSessR, engR, roomsR, evR, topToursR, topRoomsR, countriesR, devicesR] = await db.batch<Row>([
+    db.prepare('SELECT month FROM pageviews UNION SELECT month FROM events ORDER BY month DESC'),
+    db.prepare(
+      `SELECT month, COUNT(*) AS total, COALESCE(SUM(page_type = 'tour'), 0) AS tour, COUNT(DISTINCT sid) AS sessions
+       FROM pageviews GROUP BY month`,
+    ),
+    db.prepare(`SELECT month, COUNT(DISTINCT sid) AS n FROM pageviews WHERE page_type = 'tour' GROUP BY month`),
+    db.prepare(
+      `SELECT month, page_type, AVG(engaged_s) AS avg_s, COUNT(*) AS n FROM pageviews
+       WHERE engaged_s > 0 AND page_type IN ('tour', 'listing') GROUP BY month, page_type`,
+    ),
+    db.prepare(`SELECT month, COUNT(*) AS n FROM (${ROOMS_DISTINCT}) GROUP BY month`),
+    db.prepare(
+      `SELECT e.month AS month, e.type AS type, COALESCE(e.kind, '') AS kind, ${AFTER_TOUR} AS aft, COUNT(*) AS n
+       FROM events e WHERE e.type IN ('click', 'enquiry') GROUP BY e.month, e.type, kind, aft`,
+    ),
+    db
+      .prepare(
+        `SELECT tour AS k, COUNT(*) AS n FROM pageviews WHERE month = ?1 AND page_type = 'tour' AND tour IS NOT NULL
+         GROUP BY tour ORDER BY n DESC, tour LIMIT 10`,
+      )
+      .bind(selectedMonth),
+    db
+      .prepare(`SELECT tour, room, COUNT(*) AS n FROM (${ROOMS_ALL_FOR_MONTH}) GROUP BY tour, room ORDER BY n DESC, tour, room LIMIT 10`)
+      .bind(selectedMonth),
+    db
+      .prepare(
+        `SELECT country AS k, COUNT(DISTINCT sid) AS n FROM pageviews WHERE month = ?1
+         GROUP BY country ORDER BY n DESC, country IS NULL, country LIMIT 10`,
+      )
+      .bind(selectedMonth),
+    db
+      .prepare(
+        `SELECT device AS k, COUNT(DISTINCT sid) AS n FROM pageviews WHERE month = ?1
+         GROUP BY device ORDER BY n DESC, device`,
+      )
+      .bind(selectedMonth),
+  ])
+
+  const months = monthsR.results.map((r) => String(r.month))
+  const by = (rows: Row[]) => new Map(rows.map((r) => [String(r.month), r]))
+  const views = by(viewsR.results)
+  const tourSess = by(tourSessR.results)
+  const rooms = by(roomsR.results)
+
+  const stats = new Map<string, MonthStats>()
+  for (const month of months) {
+    const v = views.get(month)
+    const totalViews = Number(v?.total ?? 0)
+    const tourViews = Number(v?.tour ?? 0)
+    const sessions = Number(v?.sessions ?? 0)
+    const tourSessions = Number(tourSess.get(month)?.n ?? 0)
+    const otherSessions = Math.max(sessions - tourSessions, 0)
+    const roomsTotal = Number(rooms.get(month)?.n ?? 0)
+
+    const eng = (type: string) => engR.results.find((r) => r.month === month && r.page_type === type)
+    const clicks: MonthStats['clicks'] = {}
+    for (const kind of CLICK_KINDS) clicks[kind] = { after: 0, none: 0 }
+    let enqAfter = 0
+    let enqNone = 0
+    for (const r of evR.results) {
+      if (r.month !== month) continue
+      const slot = Number(r.aft) ? 'after' : 'none'
+      if (r.type === 'enquiry') {
+        if (slot === 'after') enqAfter += Number(r.n)
+        else enqNone += Number(r.n)
+      } else if (clicks[String(r.kind)]) {
+        clicks[String(r.kind)][slot] += Number(r.n)
+      }
+    }
+
+    stats.set(month, {
+      month,
+      totalViews,
+      tourViews,
+      tourSharePct: totalViews ? (tourViews / totalViews) * 100 : null,
+      sessions,
+      tourSessions,
+      otherSessions,
+      engTourAvg: eng('tour') ? Number(eng('tour')!.avg_s) : null,
+      engTourN: Number(eng('tour')?.n ?? 0),
+      engListingAvg: eng('listing') ? Number(eng('listing')!.avg_s) : null,
+      engListingN: Number(eng('listing')?.n ?? 0),
+      roomsTotal,
+      avgRooms: tourSessions ? roomsTotal / tourSessions : null,
+      clicks,
+      enqAfter,
+      enqNone,
+      rateTourPct: tourSessions ? (enqAfter / tourSessions) * 100 : null,
+      rateOtherPct: otherSessions ? (enqNone / otherSessions) * 100 : null,
+    })
+  }
+
+  return {
+    months,
+    stats,
+    topTours: topToursR.results.map((r) => ({ label: tourLabel(String(r.k)), n: Number(r.n) })),
+    topRooms: topRoomsR.results.map((r) => ({ label: tourRoomLabel(String(r.tour), String(r.room)), n: Number(r.n) })),
+    countries: countriesR.results.map((r) => ({ label: r.k ? String(r.k) : 'Unknown', n: Number(r.n) })),
+    devices: devicesR.results.map((r) => ({ label: r.k ? String(r.k) : 'Unknown', n: Number(r.n) })),
+  }
+}
+
+const emptyStats = (month: string): MonthStats => {
+  const clicks: MonthStats['clicks'] = {}
+  for (const kind of CLICK_KINDS) clicks[kind] = { after: 0, none: 0 }
+  return {
+    month, totalViews: 0, tourViews: 0, tourSharePct: null, sessions: 0, tourSessions: 0, otherSessions: 0,
+    engTourAvg: null, engTourN: 0, engListingAvg: null, engListingN: 0, roomsTotal: 0, avgRooms: null,
+    clicks, enqAfter: 0, enqNone: 0, rateTourPct: null, rateOtherPct: null,
+  }
+}
+
+// --- Formatting ---------------------------------------------------------------------------------
+
+const esc = (v: unknown): string =>
+  String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+
+const pct = (v: number | null): string => (v === null ? '–' : `${v.toFixed(1)}%`)
+const num = (v: number | null, digits = 2): string => (v === null ? '–' : v.toFixed(digits))
+const mmss = (s: number | null): string => {
+  if (s === null) return '–'
+  const t = Math.round(s)
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`
+}
+
+const csvCell = (v: string | number | null): string => {
+  if (v === null) return ''
+  const s = String(v)
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+const csvLine = (cells: Array<string | number | null>): string => cells.map(csvCell).join(',')
+
+const round = (v: number | null, digits: number): number | null => (v === null ? null : Number(v.toFixed(digits)))
+
+// --- CSV ----------------------------------------------------------------------------------------
+
+const csvResponse = (body: string, filename: string): Response =>
+  new Response(body, {
+    headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': `attachment; filename="${filename}"`,
+    },
+  })
+
+const monthlyCsv = (data: Data): string => {
+  const header = [
+    'month', 'total_views', 'tour_views', 'tour_share_pct', 'sessions', 'tour_sessions',
+    'avg_engaged_tour_s', 'avg_engaged_listing_s', 'avg_rooms_per_tour_session',
+    ...CLICK_KINDS.flatMap((k) => [`${k}_clicks_after_tour`, `${k}_clicks_no_tour`]),
+    'enquiries_after_tour', 'enquiries_no_tour', 'enquiry_rate_tour_sessions_pct', 'enquiry_rate_other_sessions_pct',
+  ]
+  const lines = [csvLine(header)]
+  for (const month of [...data.months].sort()) {
+    const s = data.stats.get(month)!
+    lines.push(
+      csvLine([
+        s.month, s.totalViews, s.tourViews, round(s.tourSharePct, 1), s.sessions, s.tourSessions,
+        round(s.engTourAvg, 0), round(s.engListingAvg, 0), round(s.avgRooms, 2),
+        ...CLICK_KINDS.flatMap((k) => [s.clicks[k].after, s.clicks[k].none]),
+        s.enqAfter, s.enqNone, round(s.rateTourPct, 1), round(s.rateOtherPct, 1),
+      ]),
+    )
+  }
+  return lines.join('\r\n') + '\r\n'
+}
+
+const topCsv = (data: Data, month: string): string => {
+  const lines = [csvLine(['month', 'list', 'rank', 'label', 'views'])]
+  data.topTours.forEach((r, i) => lines.push(csvLine([month, 'apartment', i + 1, r.label, r.n])))
+  data.topRooms.forEach((r, i) => lines.push(csvLine([month, 'room', i + 1, r.label, r.n])))
+  return lines.join('\r\n') + '\r\n'
+}
+
+// --- HTML ---------------------------------------------------------------------------------------
+
+const CSS = `
+*{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#2b2b24;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0;color:#4a5524}h2{font-size:1.1rem;margin:1.6em 0 .5em;color:#4a5524;border-bottom:2px solid #657432;padding-bottom:.2em}
+.muted{color:#6b6b5e;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6em 0}
+.chips a{padding:.3em .8em;border-radius:999px;border:1px solid #657432;color:#657432;text-decoration:none;background:#fff}
+.chips a.on{background:#657432;color:#fff}
+.btn{display:inline-block;padding:.5em 1em;border-radius:8px;background:#657432;color:#fff;text-decoration:none;margin:.2em .4em .2em 0}
+.btn.alt{background:#fff;color:#657432;border:1px solid #657432}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:#fff;border-radius:10px;padding:12px;border:1px solid #e3dccb}
+.card b{display:block;font-size:1.5rem;color:#2b2b24}.card span{font-size:.85rem;color:#6b6b5e}
+.key{background:#fff;border:2px solid #657432;border-radius:12px;padding:14px;margin:.6em 0}
+.key .row{display:flex;flex-wrap:wrap;gap:20px}.key b{font-size:1.8rem;color:#657432;display:block}
+.warn{background:#fff7d6;border:1px solid #e0c96a;border-radius:8px;padding:8px 12px;margin:.6em 0;font-size:.9rem}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid #eee8d8;white-space:nowrap}th{background:#ece6d3;font-weight:600}
+td.n,th.n{text-align:right}
+`
+
+const table = (heads: string[], rows: string[][], numericFrom = 1): string =>
+  `<div class="wrap"><table><thead><tr>${heads
+    .map((h, i) => `<th class="${i >= numericFrom ? 'n' : ''}">${esc(h)}</th>`)
+    .join('')}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c, i) => `<td class="${i >= numericFrom ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`)
+    .join('')}</tbody></table></div>`
+
+const rankedTable = (label: string, rows: Ranked[]): string =>
+  rows.length ? table([label, 'Count'], rows.map((r) => [r.label, String(r.n)])) : '<p class="muted">No data for this month.</p>'
+
+const renderHtml = (data: Data, month: string, hasMonthData: boolean): string => {
+  const s = data.stats.get(month) ?? emptyStats(month)
+  const small = s.tourSessions < 30 || s.otherSessions < 30
+  const monthsForPicker = data.months.includes(month) ? data.months : [month, ...data.months]
+
+  const clickRows = CLICK_KINDS.map((k) => [
+    k,
+    String(s.clicks[k].after),
+    String(s.clicks[k].none),
+    String(s.clicks[k].after + s.clicks[k].none),
+  ])
+  const sumAfter = CLICK_KINDS.reduce((a, k) => a + s.clicks[k].after, 0)
+  const sumNone = CLICK_KINDS.reduce((a, k) => a + s.clicks[k].none, 0)
+  clickRows.push(['Total', String(sumAfter), String(sumNone), String(sumAfter + sumNone)])
+
+  const allRows = [...data.months].map((m) => {
+    const x = data.stats.get(m)!
+    return [
+      m, String(x.totalViews), String(x.tourViews), pct(x.tourSharePct), String(x.sessions), String(x.tourSessions),
+      mmss(x.engTourAvg), mmss(x.engListingAvg), num(x.avgRooms),
+      String(x.enqAfter), String(x.enqNone), pct(x.rateTourPct), pct(x.rateOtherPct),
+    ]
+  })
+
+  const deviceTotal = data.devices.reduce((a, d) => a + d.n, 0)
+  const devices = data.devices.map((d) => ({ label: d.label, n: d.n, p: deviceTotal ? (d.n / deviceTotal) * 100 : 0 }))
+
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Etna metrics ${esc(month)}</title><style>${CSS}</style></head>
+<body><main>
+<h1>Etna Group — website metrics</h1>
+<p class="muted">Anonymous: no cookies for visitors, no IP addresses, no personal data. Months are UTC. Ad blockers hide some visitors, so treat numbers as minimums.</p>
+
+<div class="chips">${monthsForPicker
+    .map((m) => `<a href="/admin/metrics?month=${esc(m)}" class="${m === month ? 'on' : ''}">${esc(m)}</a>`)
+    .join('')}<a href="#all">All months</a></div>
+<p><a class="btn" href="/admin/metrics?format=csv">Download CSV (all months)</a>
+<a class="btn alt" href="/admin/metrics?format=csv&amp;table=top&amp;month=${esc(month)}">CSV: top apartments &amp; rooms (${esc(month)})</a></p>
+
+<h2>${esc(month)}${hasMonthData ? '' : ' — no data yet'}</h2>
+<div class="cards">
+<div class="card"><b>${s.totalViews}</b><span>page views</span></div>
+<div class="card"><b>${s.tourViews}</b><span>360° tour views</span></div>
+<div class="card"><b>${pct(s.tourSharePct)}</b><span>tour share of views</span></div>
+<div class="card"><b>${s.sessions}</b><span>sessions (visits)</span></div>
+<div class="card"><b>${s.tourSessions}</b><span>sessions that viewed a tour</span></div>
+<div class="card"><b>${num(s.avgRooms)}</b><span>avg rooms per tour session</span></div>
+</div>
+
+<h2>Enquiry rate per session</h2>
+<div class="key"><div class="row">
+<div><b>${pct(s.rateTourPct)}</b>sessions that viewed a tour<br><span class="muted">${s.enqAfter} ${s.enqAfter === 1 ? 'enquiry' : 'enquiries'} ÷ ${s.tourSessions} sessions</span></div>
+<div><b>${pct(s.rateOtherPct)}</b>sessions without a tour<br><span class="muted">${s.enqNone} ${s.enqNone === 1 ? 'enquiry' : 'enquiries'} ÷ ${s.otherSessions} sessions</span></div>
+</div></div>
+${small ? '<div class="warn">Small numbers: fewer than 30 sessions in at least one group, so this ratio is only indicative.</div>' : ''}
+<p class="muted">An enquiry counts as "after a tour" when the same visit (browser tab) viewed a 360° tour before sending the form.</p>
+
+<h2>Time on page</h2>
+${table(
+    ['Page type', 'Avg engaged time', 'Views averaged'],
+    [
+      ['Tour pages', mmss(s.engTourAvg), String(s.engTourN)],
+      ['Listing pages', mmss(s.engListingAvg), String(s.engListingN)],
+    ],
+  )}
+<p class="muted">Engaged time = seconds the tab was visible, capped at 30 minutes. Only views with a time above 0 are averaged.</p>
+
+<h2>Contact clicks and enquiries</h2>
+${table(['Click', 'After viewing a tour', 'No tour', 'Total'], clickRows)}
+<p></p>
+${table(
+    ['Enquiry form', 'After viewing a tour', 'No tour', 'Total'],
+    [['Enquiries sent', String(s.enqAfter), String(s.enqNone), String(s.enqAfter + s.enqNone)]],
+  )}
+
+<h2>Top apartments (tour views)</h2>
+${rankedTable('Apartment', data.topTours)}
+<h2>Top rooms (room views)</h2>
+${rankedTable('Room', data.topRooms)}
+
+<h2>Visitors</h2>
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+<div>${data.countries.length ? table(['Country (sessions)', 'Sessions'], data.countries.map((c) => [c.label, String(c.n)])) : '<p class="muted">No data.</p>'}</div>
+<div>${devices.length ? table(['Device (sessions)', 'Sessions', 'Share'], devices.map((d) => [d.label, String(d.n), pct(d.p)])) : '<p class="muted">No data.</p>'}</div>
+</div>
+
+<h2 id="all">All months</h2>
+${allRows.length
+    ? table(
+        ['Month', 'Views', 'Tour views', 'Tour share', 'Sessions', 'Tour sessions', 'Eng. tour', 'Eng. listing', 'Rooms / tour session', 'Enq. after tour', 'Enq. no tour', 'Rate tour sessions', 'Rate other sessions'],
+        allRows,
+      )
+    : '<p class="muted">No data yet.</p>'}
+<p class="muted">Sorted newest first.</p>
+</main></body></html>`
+}
+
+// --- Handler ------------------------------------------------------------------------------------
+
+export const onRequestGet = async (context: PagesContext): Promise<Response> => {
+  const db = context.env.METRICS_DB
+  if (!db) return new Response('METRICS_DB binding is not configured', { status: 503 })
+
+  const url = new URL(context.request.url)
+  const requested = url.searchParams.get('month') ?? ''
+  const month = MONTH_RE.test(requested) ? requested : new Date().toISOString().slice(0, 7)
+
+  let data: Data
+  try {
+    data = await loadData(db, month)
+  } catch (err) {
+    console.error('admin metrics query error:', err)
+    return new Response('Could not read metrics (has the METRICS_DB migration been applied?)', { status: 500 })
+  }
+
+  const format = url.searchParams.get('format')
+  const date = new Date().toISOString().slice(0, 10)
+  if (format === 'csv') {
+    if (url.searchParams.get('table') === 'top') {
+      return csvResponse(topCsv(data, month), `etna-metrics-top-${month}.csv`)
+    }
+    return csvResponse(monthlyCsv(data), `etna-metrics-${date}.csv`)
+  }
+
+  return new Response(renderHtml(data, month, data.months.includes(month)), {
+    headers: { 'content-type': 'text/html; charset=utf-8' },
+  })
+}
