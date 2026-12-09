@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../i18n/LanguageContext'
+import { getSessionId } from '../metrics'
 
 interface FormData {
   name: string
@@ -37,7 +38,7 @@ export const ContactPage = () => {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, sid: getSessionId() }),
       })
 
       if (!res.ok) throw new Error('send failed')

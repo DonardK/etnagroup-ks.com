@@ -10,6 +10,8 @@ interface SendEmailOptions {
 
 interface Env {
   RESEND_API_KEY?: string
+  // Local testing only (client/.dev.vars): log the email instead of sending. Never set in production.
+  EMAIL_DRY_RUN?: string
 }
 
 const sendViaResend = async (env: Env, opts: SendEmailOptions): Promise<boolean> => {
@@ -64,6 +66,10 @@ const sendViaMailchannels = async (opts: SendEmailOptions): Promise<boolean> => 
 }
 
 export const sendSiteEmail = async (env: Env, opts: SendEmailOptions): Promise<void> => {
+  if (env.EMAIL_DRY_RUN === '1') {
+    console.log(`[EMAIL_DRY_RUN] subject: ${opts.subject}\n${opts.text}`)
+    return
+  }
   if (await sendViaResend(env, opts)) return
   if (await sendViaMailchannels(opts)) return
   throw new Error(
