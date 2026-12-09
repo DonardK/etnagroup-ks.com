@@ -1,0 +1,184 @@
+/* Full-screen explorer layer; 100dvh keeps it exact under mobile browser bars. */
+.etna-explorer {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #dfe7e8;
+  color: #657432;
+  -webkit-tap-highlight-color: transparent;
+  --ex-top: max(0.75rem, env(safe-area-inset-top));
+  --ex-left: max(0.75rem, env(safe-area-inset-left));
+  --ex-right: max(0.75rem, env(safe-area-inset-right));
+  --ex-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.etna-explorer-host {
+  position: absolute;
+  inset: 0;
+}
+
+.etna-explorer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+/* Glass panels over the canvas */
+.ex-glass {
+  border: 1px solid rgba(101, 116, 50, 0.16);
+  background: rgba(248, 242, 221, 0.86);
+  box-shadow: 0 8px 28px rgba(35, 39, 26, 0.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.ex-focus:focus-visible {
+  outline: 2px solid #657432;
+  outline-offset: 2px;
+}
+
+/* Round tool buttons */
+.ex-tool {
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #657432;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.ex-tool:hover {
+  background: #f8f2dd;
+}
+.ex-tool:active {
+  transform: scale(0.94);
+}
+
+.ex-chip {
+  min-width: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(101, 116, 50, 0.3);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #657432;
+  transition: background-color 0.15s, color 0.15s;
+}
+.ex-chip:hover {
+  background: rgba(101, 116, 50, 0.1);
+}
+.ex-chip[aria-pressed='true'] {
+  background: #657432;
+  border-color: #657432;
+  color: #f8f2dd;
+}
+
+.ex-range {
+  width: 100%;
+  accent-color: #657432;
+  height: 1.5rem;
+}
+
+.ex-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(101, 116, 50, 0.5) transparent;
+}
+.ex-noscroll {
+  scrollbar-width: none;
+}
+.ex-noscroll::-webkit-scrollbar {
+  display: none;
+}
+.ex-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.ex-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ex-scroll::-webkit-scrollbar-thumb {
+  background: rgba(101, 116, 50, 0.45);
+  border-radius: 3px;
+}
+
+/* Room markers over the dollhouse */
+.ex-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 25;
+  will-change: transform;
+  opacity: 0;
+  animation: ex-fade-in 0.45s ease 1.1s forwards;
+}
+.ex-marker[data-hidden='true'] {
+  visibility: hidden;
+}
+.ex-marker-dot {
+  position: relative;
+  display: block;
+  height: 1.1rem;
+  width: 1.1rem;
+  border-radius: 9999px;
+  background: #657432;
+  border: 2px solid #f8f2dd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.ex-marker-dot::after {
+  content: '';
+  position: absolute;
+  inset: -0.45rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(101, 116, 50, 0.55);
+  animation: ex-pulse 2.4s ease-out infinite;
+}
+
+@keyframes ex-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ex-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes ex-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ex-spinner {
+  height: 1.1rem;
+  width: 1.1rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(101, 116, 50, 0.25);
+  border-top-color: #657432;
+  animation: ex-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-marker {
+    animation: none;
+    opacity: 1;
+  }
+  .ex-marker-dot::after,
+  .ex-spinner {
+    animation: none;
+  }
+  .ex-tool:active {
+    transform: none;
+  }
+}

@@ -23,12 +23,15 @@ const JoniKati = lazy(() => import('./pages/JoniKati').then((m) => ({ default: m
 const QrCodePage = lazy(() => import('./pages/QrCodePage').then((m) => ({ default: m.QrCodePage })))
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })))
 const TourPage = lazy(() => import('./pages/TourPage'))
+const ElsaExplorerPage = lazy(() => import('./pages/ElsaExplorerPage'))
 
 const HIDDEN_LAYOUT_PATHS = ['/qr-code']
-const isImmersivePath = (pathname: string) => pathname === '/360' || pathname.startsWith('/360/')
+const isExplorerPath = (pathname: string) => pathname === '/elsa-3d' || pathname.startsWith('/elsa-3d/')
+const isImmersivePath = (pathname: string) => pathname === '/360' || pathname.startsWith('/360/') || isExplorerPath(pathname)
 
 const PageFallback = () => <div className="min-h-screen bg-[#F8F2DD]" aria-hidden="true" />
 const TourFallback = () => <div className="fixed inset-0 bg-[#23271a]" aria-hidden="true" />
+const ExplorerFallback = () => <div className="fixed inset-0 bg-[#dfe7e8]" aria-hidden="true" />
 
 const tourElement = (
   <Suspense fallback={<TourFallback />}>
@@ -39,7 +42,12 @@ const tourElement = (
 function ScrollToTop() {
   const { pathname } = useLocation()
   // Switching rooms inside a tour (/360/<tourId>/<roomId>) is not a page change.
-  const page = isImmersivePath(pathname) ? pathname.split('/').slice(0, 3).join('/') : pathname
+  // Picking a unit in the 3D explorer (/elsa-3d/<unitId>) is not a page change either.
+  const page = isExplorerPath(pathname)
+    ? '/elsa-3d'
+    : isImmersivePath(pathname)
+      ? pathname.split('/').slice(0, 3).join('/')
+      : pathname
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [page])
@@ -84,6 +92,14 @@ function App() {
             <Route path="/joniresidence-kati-6" element={<JoniKati floor={6} />} />
             <Route path="/joniresidence-apartments" element={<Navigate to="/projektet/joni" replace />} />
             <Route path="/qr-code" element={<QrCodePage />} />
+            <Route
+              path="/elsa-3d/:unitId?"
+              element={
+                <Suspense fallback={<ExplorerFallback />}>
+                  <ElsaExplorerPage />
+                </Suspense>
+              }
+            />
             <Route path="/360/:tourId/:roomId?" element={tourElement} />
             <Route path="/360/*" element={tourElement} />
           </Routes>

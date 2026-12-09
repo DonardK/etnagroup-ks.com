@@ -97,6 +97,8 @@ client/public/brand/
 /3D_Apartments/
 client/public/3D_Apartments/
 client/public/tours/
+# Elsa 3D explorer models (R2 `explorer/`, content-hashed; scripts/explorer/make_placeholder.py writes placeholders here)
+client/public/explorer/
 client/graphify-out/
 hero-poster.webp
 hero-poster-720.webp

@@ -14,6 +14,7 @@ const R2_MEDIA_DIRS = [
   'buildings',
   'home page',
   'tours', // 360° tour panoramas (scripts/build_tours.py -> R2 `tours/`)
+  'explorer', // Elsa 3D explorer GLBs/posters (scripts/explorer -> R2 `explorer/`)
   '3D_Apartments', // local 3D-render working folder (~1.2 GB) — must never ship
   // Elsa Blloku D PDFs exceed the 25 MiB/file Pages limit; served from R2 via pdfUrl().
   join('Residences Apartments', 'Elsa Residence PDF', 'Elsa Blloku D'),

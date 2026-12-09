@@ -5,7 +5,7 @@
  *
  *   node scripts/upload-media.mjs --dry-run          # print the wrangler commands only
  *   node scripts/upload-media.mjs                    # upload everything that exists and changed
- *   node scripts/upload-media.mjs --only maps,video  # subset: maps | visuals | video | tours
+ *   node scripts/upload-media.mjs --only maps,video  # subset: maps | visuals | video | tours | explorer
  *   node scripts/upload-media.mjs --concurrency 10   # parallel wrangler processes (default 6)
  *   node scripts/upload-media.mjs --force            # ignore the log and re-upload everything
  *
@@ -23,13 +23,13 @@ import { fileURLToPath } from 'node:url'
 
 const BUCKET = 'etnagroup-ks-com'
 const CACHE_CONTROL = 'public, max-age=604800, stale-while-revalidate=86400'
-// tours/ filenames are content-hashed (build_tours.py), so they can be cached forever
+// tours/ and explorer/ filenames are content-hashed (build_tours.py, scripts/explorer), so they can be cached forever
 const IMMUTABLE_CACHE_CONTROL = 'public, max-age=31536000, immutable'
 const SCRIPTS_DIR = dirname(fileURLToPath(import.meta.url))
 const PUBLIC_DIR = join(SCRIPTS_DIR, '..', 'public')
 const CLIENT_DIR = join(PUBLIC_DIR, '..')
 const LOG_FILE = join(SCRIPTS_DIR, '.r2-uploaded.json')
-const GROUPS = ['maps', 'visuals', 'video', 'tours']
+const GROUPS = ['maps', 'visuals', 'video', 'tours', 'explorer']
 const WRANGLER = process.env.R2_UPLOAD_CMD || 'npx wrangler' // test hook, e.g. R2_UPLOAD_CMD="echo wrangler"
 
 const die = (msg) => {
@@ -58,7 +58,7 @@ const concurrency = Number(value('--concurrency') ?? 6)
 if (!Number.isInteger(concurrency) || concurrency < 1) die('--concurrency must be a positive integer')
 const want = (group) => !only || only.has(group)
 
-const MIME = { '.webp': 'image/webp', '.mp4': 'video/mp4' }
+const MIME = { '.webp': 'image/webp', '.mp4': 'video/mp4', '.glb': 'model/gltf-binary', '.ktx2': 'image/ktx2' }
 
 function* walk(dir) {
   if (!existsSync(dir)) return
@@ -89,6 +89,11 @@ if (want('video')) {
 if (want('tours')) {
   for (const p of walk(join(PUBLIC_DIR, 'tours'))) {
     if (p.endsWith('.webp')) files.push(p)
+  }
+}
+if (want('explorer')) {
+  for (const p of walk(join(PUBLIC_DIR, 'explorer'))) {
+    if (/\.(glb|webp|ktx2)$/.test(p)) files.push(p)
   }
 }
 files.sort()
@@ -127,7 +132,7 @@ const jobs = files
       '--content-type',
       MIME[file.slice(file.lastIndexOf('.'))],
       '--cache-control',
-      q(key.startsWith('tours/') ? IMMUTABLE_CACHE_CONTROL : CACHE_CONTROL),
+      q(key.startsWith('tours/') || key.startsWith('explorer/') ? IMMUTABLE_CACHE_CONTROL : CACHE_CONTROL),
       '--remote',
     ].join(' ')
     return { key, cmd, sig: sig(file) }
