@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { Routes, Route, useLocation, useNavigationType, Navigate } from 'react-router-dom'
 import { Suspense, lazy, useEffect } from 'react'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
@@ -6,6 +6,7 @@ import { WhatsAppButton } from './components/WhatsAppButton'
 import { FloatingAssistantDock } from './components/chat/FloatingAssistantDock'
 import { SeoHead } from './components/seo/SeoHead'
 import { HomePage } from './pages/HomePage'
+import { trackRoute } from './metrics'
 // Route-level code splitting: only the home page ships in the initial bundle.
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail').then((m) => ({ default: m.ProjectDetail })))
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
@@ -48,6 +49,8 @@ function ScrollToTop() {
 function App() {
   const { pathname } = useLocation()
   const hideSiteLayout = HIDDEN_LAYOUT_PATHS.includes(pathname) || isImmersivePath(pathname)
+  const navType = useNavigationType()
+  useEffect(() => trackRoute(pathname, navType === 'REPLACE'), [pathname])
 
   return (
     <div className="min-h-screen bg-[#F8F2DD] flex flex-col overflow-x-hidden">

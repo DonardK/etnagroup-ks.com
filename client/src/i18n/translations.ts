@@ -161,7 +161,7 @@ const sq = {
   },
   privacy: {
     title: 'Politika e Privatësisë',
-    lastUpdated: 'Përditësuar më: 2 korrik 2026',
+    lastUpdated: 'Përditësuar më: 9 dhjetor 2026',
     sections: [
       {
         heading: 'Përmbledhje',
@@ -178,6 +178,10 @@ const sq = {
       {
         heading: 'Kush ka qasje',
         body: 'Qasja në regjistrat e bisedave është e kufizuar te stafi i autorizuar i Etna Group që punon në përmirësimin e faqes, marketingut dhe shërbimit ndaj klientëve.',
+      },
+      {
+        heading: 'Statistikat e faqes',
+        body: 'Numërojmë vizitat dhe klikimet në faqe në mënyrë anonime për ta përmirësuar faqen. Nuk përdorim cookies dhe asgjë nuk ruhet në pajisjen tuaj. Nuk ruajmë adresa IP apo identifikues të pajisjes — vetëm shtetin (nga ofruesi ynë i hostimit, Cloudflare) dhe nëse po përdorni telefon apo kompjuter. Cloudflare Web Analytics (pa cookies) mat shpejtësinë e faqes. Nëse na dërgoni një kërkesë përmes formularit të kontaktit, një përmbledhje e shkurtër e asaj që keni parë gjatë asaj vizite (p.sh. për cilat banesa keni parë turin 360° dhe sa dhoma) i bashkëngjitet mesazhit tuaj, që ekipi ynë i shitjeve t\'ju ndihmojë më mirë.',
       },
       {
         heading: 'Ruajtja e të dhënave',
@@ -491,7 +495,7 @@ const en = {
   },
   privacy: {
     title: 'Privacy Policy',
-    lastUpdated: 'Last updated: 2 July 2026',
+    lastUpdated: 'Last updated: 9 December 2026',
     sections: [
       {
         heading: 'Overview',
@@ -508,6 +512,10 @@ const en = {
       {
         heading: 'Who has access',
         body: 'Access to chat logs is limited to authorized Etna Group staff working on website improvement, marketing, and customer service.',
+      },
+      {
+        heading: 'Site statistics',
+        body: 'We count page visits and clicks anonymously to improve the website. We use no cookies and nothing is stored on your device. We do not store IP addresses or device identifiers — only the country (provided by our hosting provider, Cloudflare) and whether you are on a phone or a computer. Cloudflare Web Analytics (cookieless) measures page speed. If you send an enquiry through the contact form, a short summary of what you viewed during that visit (for example, which apartments\' 360° tours and how many rooms) is attached to your message so our sales team can help you better.',
       },
       {
         heading: 'Data retention',
@@ -826,7 +834,7 @@ const de = {
   },
   privacy: {
     title: 'Datenschutzerklärung',
-    lastUpdated: 'Zuletzt aktualisiert: 2. Juli 2026',
+    lastUpdated: 'Zuletzt aktualisiert: 9. Dezember 2026',
     sections: [
       {
         heading: 'Überblick',
@@ -843,6 +851,10 @@ const de = {
       {
         heading: 'Wer Zugriff hat',
         body: 'Der Zugriff auf Chat-Protokolle ist auf autorisierte Mitarbeiter von Etna Group beschränkt, die an Website-Verbesserung, Marketing und Kundenservice arbeiten.',
+      },
+      {
+        heading: 'Website-Statistik',
+        body: 'Wir zählen Seitenaufrufe und Klicks anonym, um die Website zu verbessern. Wir verwenden keine Cookies, und auf Ihrem Gerät wird nichts gespeichert. IP-Adressen und Gerätekennungen werden nicht gespeichert — nur das Land (von unserem Hosting-Anbieter Cloudflare) und ob Sie ein Smartphone oder einen Computer nutzen. Cloudflare Web Analytics (ohne Cookies) misst die Seitengeschwindigkeit. Wenn Sie über das Kontaktformular eine Anfrage senden, wird Ihrer Nachricht eine kurze Zusammenfassung dessen angehängt, was Sie bei diesem Besuch angesehen haben (z. B. die 360°-Touren welcher Wohnungen und wie viele Räume), damit unser Vertriebsteam Ihnen besser helfen kann.',
       },
       {
         heading: 'Datenspeicherung',
