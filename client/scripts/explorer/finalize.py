@@ -1,0 +1,161 @@
+"""Last step of the explorer pipeline: compress and hash the assets, copy them to client/public/explorer/elsa and write
+client/src/data/explorer.generated.json.
+
+uv run --no-project --with numpy --with pillow python finalize.py --work <blender dir> [--north "0,-1"] [--real]
+
+Reads (in --work):  bake/elsa_day_raw.glb, bake/elsa_night_raw.glb, bake/picks_raw.glb, bake/int-*_raw.glb (+ interiors.json),
+                    sky/sky-day.png, sky/sky-night.png, poster/poster.png, units_site.json
+Writes: <public>/elsa/*.glb|webp (content-hashed names) and the JSON. The "placeholder" flag is dropped with --real.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CLIENT = os.path.abspath(os.path.join(HERE, "..", ".."))
+URL = "explorer/elsa/"
+
+
+def md5(path):
+    return hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
+
+
+def hashed(src, dest_dir, stem, ext):
+    h = md5(src)
+    name = f"{stem}.{h}.{ext}"
+    shutil.copyfile(src, os.path.join(dest_dir, name))
+    return URL + name
+
+
+def post(work, raw, out, merge=None, q=82, max_tex=4096):
+    env = dict(os.environ, NODE_PATH=os.path.join(work, "node", "node_modules"))
+    cmd = ["node", os.path.join(HERE, "glb_post.cjs"), raw, out, "--q", str(q), "--max-tex", str(max_tex)]
+    if merge:
+        cmd += ["--merge", merge]
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    if r.returncode:
+        print(r.stdout, r.stderr)
+        raise SystemExit("glb_post failed")
+    print([l for l in r.stdout.splitlines() if l.startswith("POST")][-1].replace(work, ""))
+
+
+def sky_image(src, night):
+    """Equirect sky for the page: nicer sky, a hazy ground half (only seen in reflections)."""
+    im = np.asarray(Image.open(src).convert("RGB"), dtype=np.float32) / 255.0
+    h, w, _ = im.shape
+    y = (np.arange(h)[:, None] + 0.5) / h            # 0 top .. 1 bottom
+    lat = (0.5 - y) * np.pi                           # +90 .. -90
+    up = lat > 0
+    out = im.copy()
+    if not night:
+        # saturate / deepen the zenith, keep the bright horizon
+        g = np.clip(lat / (np.pi / 2), 0, 1)[..., None]
+        sat = 1.0 + 0.25 * g
+        mean = out.mean(axis=2, keepdims=True)
+        out = np.clip(mean + (out - mean) * sat, 0, 1)
+        out = out * 1.0
+        hz = np.array([0.80, 0.84, 0.86], dtype=np.float32)
+        ground = hz * (1 - np.clip(-lat / 0.9, 0, 1)[..., None]) + np.array([0.36, 0.42, 0.34], dtype=np.float32) * np.clip(-lat / 0.9, 0, 1)[..., None]
+        out = np.where(up[..., None] | (np.zeros_like(out) > 0), out, ground)
+    else:
+        hz = np.array([0.07, 0.09, 0.15], dtype=np.float32)
+        ground = hz * (1 - np.clip(-lat / 0.8, 0, 1)[..., None]) + np.array([0.012, 0.016, 0.03], dtype=np.float32) * np.clip(-lat / 0.8, 0, 1)[..., None]
+        out = np.where(up[..., None], out, ground)
+    # blend the seam at the horizon over 2 rows
+    img = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
+    return img
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--work", required=True)
+    ap.add_argument("--public", default=os.path.join(CLIENT, "public", "explorer", "elsa"))
+    ap.add_argument("--json", default=os.path.join(CLIENT, "src", "data", "explorer.generated.json"))
+    ap.add_argument("--north", default="0,-1")
+    ap.add_argument("--real", action="store_true")
+    ap.add_argument("--skip-glb", action="store_true")
+    a = ap.parse_args()
+    W = a.work
+    dest = a.public
+    os.makedirs(dest, exist_ok=True)
+    for f in os.listdir(dest):
+        if f.startswith("placeholder-") or re.match(r"^(elsa-|int-|sky-|poster)", f):
+            os.remove(os.path.join(dest, f))
+    tmp = os.path.join(W, "final")
+    os.makedirs(tmp, exist_ok=True)
+    bake = os.path.join(W, "bake")
+    assets = {}
+    size = {}
+
+    day_raw, night_raw = f"{bake}/elsa_day_raw.glb", f"{bake}/elsa_night_raw.glb"
+    post(W, day_raw, f"{tmp}/elsa-day.glb", merge=f"{bake}/picks_raw.glb")
+    assets["model"] = hashed(f"{tmp}/elsa-day.glb", dest, "elsa-day", "glb")
+    if os.path.exists(night_raw):
+        post(W, night_raw, f"{tmp}/elsa-night.glb")
+        assets["night"] = hashed(f"{tmp}/elsa-night.glb", dest, "elsa-night", "glb")
+    # sky
+    for mode, key in (("day", "environment"), ("night", "environmentNight")):
+        p = f"{W}/sky/sky-{mode}.png"
+        if os.path.exists(p):
+            im = sky_image(p, mode == "night")
+            im.save(f"{tmp}/sky-{mode}.webp", "WEBP", quality=82, method=6)
+            assets[key] = hashed(f"{tmp}/sky-{mode}.webp", dest, f"sky-{mode}", "webp")
+    # poster
+    pp = f"{W}/poster/poster.png"
+    if os.path.exists(pp):
+        im = Image.open(pp).convert("RGB")
+        im.save(f"{tmp}/poster.webp", "WEBP", quality=84, method=6)
+        assets["poster"] = hashed(f"{tmp}/poster.webp", dest, "poster", "webp")
+        sm = im.resize((720, round(720 * im.height / im.width)), Image.LANCZOS)
+        sm.save(f"{tmp}/poster-720.webp", "WEBP", quality=82, method=6)
+        assets["posterSmall"] = hashed(f"{tmp}/poster-720.webp", dest, "poster-720", "webp")
+    # interiors
+    inter = {}
+    ij = f"{W}/interiors.json"
+    if os.path.exists(ij):
+        spec = json.load(open(ij))
+        for name, levels in spec["files"].items():
+            raw = f"{bake}/{name}_raw.glb"
+            if not os.path.exists(raw):
+                continue
+            post(W, raw, f"{tmp}/{name}.glb", q=76, max_tex=4096)
+            url = hashed(f"{tmp}/{name}.glb", dest, name, "glb")
+            for key, y0 in levels:
+                inter[key] = dict(url=url, offset=[0, y0, 0])
+    assets["interiors"] = inter
+
+    us = json.load(open(f"{W}/units_site.json"))
+    units = []
+    for u in us["units"]:
+        units.append({k: v for k, v in u.items() if not k.startswith("_")})
+    xs = [p[0] for u in us["units"] for p in u["_foot"]]
+    zs = [p[1] for u in us["units"] for p in u["_foot"]]
+    out = {
+        "version": 1,
+        "north": [float(v) for v in a.north.split(",")],
+        "assets": assets,
+        "camera": {"target": [0, 12, 0], "position": [95, 70, 120], "minDistance": 25, "maxDistance": 230,
+                    "minPolarDeg": 8, "maxPolarDeg": 84},
+        "blocks": us["blocks"],
+        "units": units,
+    }
+    if not a.real:
+        out = {"version": 1, "placeholder": True, **{k: v for k, v in out.items() if k != "version"}}
+    json.dump(out, open(a.json, "w", encoding="utf8"), indent=1, ensure_ascii=False)
+    tot = sum(os.path.getsize(os.path.join(dest, f)) for f in os.listdir(dest))
+    print("assets", {k: (v if isinstance(v, str) else len(v)) for k, v in assets.items()})
+    print("public dir total MB", round(tot / 1e6, 2))
+    for f in sorted(os.listdir(dest)):
+        print(" ", f, round(os.path.getsize(os.path.join(dest, f)) / 1e6, 2), "MB")
+
+
+if __name__ == "__main__":
+    main()

@@ -33,6 +33,10 @@ RES = 0.02
 # Block definitions: source file, bounding box of the plan (in the source file coordinates), shift to master coordinates.
 BLOCKS = {
     "A": dict(src="A", box=(840, 55, 895, 85), shift=(-300.0, 0.0)),
+    "B": dict(src="BCD", box=(605, 52, 650, 85), shift=(0.0, 0.0)),
+    "C": dict(src="BCD", box=(605, 22, 650, 52), shift=(0.0, 0.0)),
+    # D has almost no labels: use the identical C tower, 32 m further north
+    "D": dict(src="BCD", box=(605, -10, 650, 22), shift=(0.0, 0.0), label_from=((605, 22, 650, 52), (0.0, -32.0))),
     "AL": dict(src="A", box=(540, 55, 595, 85), shift=(0.0, 0.0), block="A"),   # the other (older) design of A
 }
 
@@ -150,7 +154,7 @@ class Plan:
 
 def classify_label(t):
     s = t.strip()
-    if s.startswith(("Koridori", "Shkall", "Ashens")):
+    if s.startswith(("Koridori", "Shkall", "Ashens", "Koridor i")):
         return "hub"
     if s.startswith("Q. Ditor") or s.lower().startswith("qëndrimi"):
         return "living"
@@ -305,6 +309,9 @@ def main():
     cfg = BLOCKS[name]
     el = load_elements(cfg["src"])
     texts = load_texts(cfg["src"])
+    if "label_from" in cfg:
+        lb, (ox, oy) = cfg["label_from"]
+        texts = [(fl, x + ox, y + oy, t) for fl, x, y, t in texts if lb[0] <= x <= lb[2] and lb[1] <= y <= lb[3]]
     st = stories(cfg["src"])
     inv = json.load(open(INV, encoding="utf8"))
     tours = {t["pdfPath"]: t for t in json.load(open(TOURS, encoding="utf8"))["tours"]}
@@ -353,7 +360,20 @@ def main():
             for u in units:
                 if Polygon(u["poly"]).contains(__import__("shapely.geometry", fromlist=["Point"]).Point(ox, oy)):
                     u.setdefault("furniture", []).append(dict(lib=lp, x=ox, y=oy))
-        result["levels"][story] = dict(level=st[story][0], height=st[story][1], units=units,
+        # interior footprint of this storey (everything enclosed by the facade, loggias and terraces excluded)
+        terr_regs = {l for l, ls in rl.items() if any(k == "terrace" for k, *_ in ls)}
+        free_in = (P.lab > 0) & (P.lab != P.outside) & ~np.isin(P.lab, list(terr_regs) or [-1])
+        free_in &= ndi.binary_opening(free_in, iterations=3)
+        ins = ndi.binary_dilation(free_in, iterations=int(0.55 / RES))
+        ins = ndi.binary_fill_holes(ins)
+        cnts, _ = cv2.findContours(ins.astype(np.uint8) * 255, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        inside_polys = []
+        for c in cnts:
+            if cv2.contourArea(c) * RES * RES < 20:
+                continue
+            c = cv2.approxPolyDP(c, 0.1 / RES, True)
+            inside_polys.append([P.xy(q[0][1], q[0][0]) for q in c])
+        result["levels"][story] = dict(level=st[story][0], height=st[story][1], units=units, inside=inside_polys,
                                       hubs=[P.centroid(l) for l in hubs],
                                       labelStory=lab_story)
         # check image
@@ -361,6 +381,8 @@ def main():
         print("story", story, [(round(u["area"], 1), u["nrooms"]) for u in units])
     json.dump(result, open(f"{out}/units_{name}_raw.json", "w"))
     assign(result, name, inv, tours, pdfs, out, cfg.get('block', name))
+    if "--classify" in sys.argv:
+        classify_objects(name, cfg, out, sys.argv[sys.argv.index("--classify") + 1])
 
 
 D8 = []
@@ -438,7 +460,8 @@ def assign(result, name, inv, tours, pdfs, out, block=None):
             for e in ents:
                 if e["level"] == lvl:
                     p = pdfs[e["pdfPath"]]
-                    net = sum(r["area"] for r in p["rooms"] if r["kind"] != "balcony")
+                    known = [r["area"] for r in p["rooms"] if r["kind"] != "balcony"]
+                    net = sum(known) if all(v is not None for v in known) else 0.8 * (p["area"] or 100)
                     exp.append((uid, e, p, net))
         units = L["units"]
         final["levels"][lvl] = dict(y0=L["level"], height=L["height"])
@@ -453,6 +476,9 @@ def assign(result, name, inv, tours, pdfs, out, block=None):
             ri, ci = linear_sum_assignment(M)
             used = {int(i): int(j) for i, j in zip(ri, ci)}
         for i, u in enumerate(units):
+            if i in used and M[i, used[i]] > 0.10:
+                # no PDF layout of this level fits the model geometry: do not put a name or area on it
+                del used[i]
             if i not in used:
                 final["unmatched"].append(dict(level=lvl, area=round(u["area"], 1), centre=Polygon(u["poly"]).centroid.coords[0]))
                 continue
@@ -494,6 +520,79 @@ def assign(result, name, inv, tours, pdfs, out, block=None):
     for u in final["units"]:
         print(u["id"], u["lvl"], u["pdf"], "net", u["netArea"], "exp", u["netExpected"], "err", u["matchErr"], "margin", u["matchMargin"],
               "tour", u["tourId"], "mir", u["mirrored"], "fit", u["tourFitErr"])
+
+
+def classify_objects(name, cfg, out, table):
+    """Level + exterior/interior class of every FBX object (SW wall, CRE column, WD window, DOO door, SLA slab, FU
+    furniture) inside the block box. Writes classes_<name>.json  {object name: {"s": storey, "c": class}}.
+    Classes: ext (facade, loggia, balcony, outer door/window), int (partition, inner door), slab, roof, base
+    (below ground floor), fur (furniture)."""
+    import re
+    el = load_elements(cfg["src"])
+    st = stories(cfg["src"])
+    rows = json.load(open(table))
+    levels = sorted((lv, h, i) for i, (lv, h) in st.items())
+
+    def story_of(z):
+        best = None
+        for lv, h, i in levels:
+            if lv - 0.12 <= z < lv + h - 0.12:
+                best = i
+        return best
+
+    planes = {}
+
+    def plan(s):
+        if s not in planes:
+            P = Plan(el, cfg["box"], s)
+            # the outside = outer region + every free region without any wall around it that touches the hull border
+            planes[s] = (P, P.lab == P.outside)
+        return planes[s]
+
+    res = {}
+    box = cfg["box"]
+    for r in rows:
+        pfx = re.sub(r"[ .\d-]+$", "", r["name"]).strip()
+        if pfx not in ("SW", "CRE", "WD", "DOO", "SLA", "FU"):
+            continue
+        b = r["bbox"]
+        if not in_box(b, box):
+            continue
+        zmin, zmax = b[2], b[5]
+        if pfx == "SLA":
+            s = story_of(zmax - 0.02) if story_of(zmax - 0.02) is not None else story_of((zmin + zmax) / 2)
+            # slab top on a storey floor level -> belongs to that storey
+            for lv, h, i in levels:
+                if abs(zmax - lv) < 0.12:
+                    s = i
+            cls = "slab"
+        else:
+            s = story_of((zmin + zmax) / 2)
+            cls = None
+        if s is None:
+            s = 9 if zmax > levels[-1][0] else -9
+        if s >= 9:
+            res[r["name"]] = {"s": s, "c": "roof"}
+            continue
+        if s < -2 or (s < 0 and pfx in ("SLA", "FU")):
+            res[r["name"]] = {"s": s, "c": "base"}
+            continue
+        if pfx == "FU":
+            res[r["name"]] = {"s": s, "c": "fur"}
+            continue
+        if cls is None:
+            P, outm = plan(s)
+            m = 0.40 if pfx in ("WD", "DOO") else 0.10
+            r0, c0 = P.ij(b[0] - m, b[4] + m)
+            r1, c1 = P.ij(b[3] + m, b[1] - m)
+            r0, c0 = max(r0, 0), max(c0, 0)
+            sub = outm[r0:r1 + 1, c0:c1 + 1]
+            cls = "ext" if sub.size and sub.any() else "int"
+            # a wall with no free pixel next to it at all (inside a thick core) is interior too
+        res[r["name"]] = {"s": s, "c": cls}
+    json.dump(res, open(f"{out}/classes_{name}.json", "w"))
+    cnt = collections.Counter((v["s"], v["c"]) for v in res.values())
+    print("classes", sorted(cnt.items()))
 
 
 def draw_check(P, units, path):
