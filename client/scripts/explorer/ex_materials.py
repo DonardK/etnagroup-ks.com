@@ -5,6 +5,8 @@ Usage (inside Blender):  import ex_materials as M;  M.get("m_brick")
 """
 import os
 
+import math
+
 import bpy
 
 TEX = "C:/Users/donar/Desktop/3D_Apartments/assets/textures/"
@@ -95,7 +97,8 @@ def _principled(name, folder=None, size_m=1.0, color=None, rough=0.7, metal=0.0,
 
 
 def _lawn():
-    """Two real grass textures mixed by a large-scale noise, plus darker worn patches."""
+    """Lawn for the baked ground: colour patches (large scale), mown stripes in some zones and a faint speckle.
+    The blade-level detail is a tiled overlay in the browser (make_detail_tex.py), so no photo texture is baked here."""
     m = bpy.data.materials.new("m_lawn")
     m.use_nodes = True
     nt = m.node_tree
@@ -105,71 +108,87 @@ def _lawn():
     out = [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"][0]
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    bsdf.inputs["Roughness"].default_value = 0.95
     tc = nt.nodes.new("ShaderNodeTexCoord")
 
-    def grass(folder, size, hsv, normal=False):
-        mp = nt.nodes.new("ShaderNodeMapping")
-        mp.inputs["Scale"].default_value = (1 / size,) * 3
-        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
-        im = nt.nodes.new("ShaderNodeTexImage")
-        im.image = _img(folder, "Diffuse")
-        im.projection = "BOX"
-        im.projection_blend = 0.1
-        nt.links.new(mp.outputs["Vector"], im.inputs["Vector"])
-        h = nt.nodes.new("ShaderNodeHueSaturation")
-        h.inputs["Hue"].default_value, h.inputs["Saturation"].default_value, h.inputs["Value"].default_value = hsv
-        nt.links.new(im.outputs["Color"], h.inputs["Color"])
-        rn = None
-        if normal:
-            ni = nt.nodes.new("ShaderNodeTexImage")
-            ni.image = _img(folder, "nor_gl")
-            ni.image.colorspace_settings.name = "Non-Color"
-            ni.projection = "BOX"
-            nt.links.new(mp.outputs["Vector"], ni.inputs["Vector"])
-            nm = nt.nodes.new("ShaderNodeNormalMap")
-            nm.inputs["Strength"].default_value = 0.7
-            nt.links.new(ni.outputs["Color"], nm.inputs["Color"])
-            rn = nm.outputs["Normal"]
-        return h.outputs["Color"], rn
-    a, an = grass("grass_ground", 2.4, (0.585, 1.35, 0.78), True)
-    b, _ = grass("sparse_grass", 3.1, (0.585, 1.25, 0.85))
-    c, _ = grass("leafy_grass", 1.9, (0.58, 1.5, 0.8))
-    nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 0.045
-    nz.inputs["Detail"].default_value = 3
-    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
-    nz2 = nt.nodes.new("ShaderNodeTexNoise")
-    nz2.inputs["Scale"].default_value = 0.16
-    nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.3
-    ramp.color_ramp.elements[1].position = 0.75
-    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
-    ramp2 = nt.nodes.new("ShaderNodeValToRGB")
-    ramp2.color_ramp.elements[0].position = 0.35
-    ramp2.color_ramp.elements[1].position = 0.7
-    nt.links.new(nz2.outputs["Fac"], ramp2.inputs["Fac"])
-    m1 = nt.nodes.new("ShaderNodeMix")
-    m1.data_type = "RGBA"
-    nt.links.new(ramp.outputs["Color"], m1.inputs[0])
-    nt.links.new(a, m1.inputs[6])
-    nt.links.new(b, m1.inputs[7])
-    m2 = nt.nodes.new("ShaderNodeMix")
-    m2.data_type = "RGBA"
-    nt.links.new(ramp2.outputs["Color"], m2.inputs[0])
-    nt.links.new(m1.outputs[2], m2.inputs[6])
-    nt.links.new(c, m2.inputs[7])
-    tint = nt.nodes.new("ShaderNodeMix")
-    tint.data_type = "RGBA"
-    tint.blend_type = "MULTIPLY"
-    tint.inputs[0].default_value = 1.0
-    tint.inputs[7].default_value = (0.60, 0.80, 0.50, 1)
-    nt.links.new(m2.outputs[2], tint.inputs[6])
-    nt.links.new(tint.outputs[2], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.95
-    if an is not None:
-        nt.links.new(an, bsdf.inputs["Normal"])
+    def noise(scale, detail=2.0, w=0.0):
+        n = nt.nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = detail
+        nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+        return n.outputs["Fac"]
+
+    def ramp(fac, lo, hi):
+        r = nt.nodes.new("ShaderNodeMapRange")
+        r.inputs["From Min"].default_value = lo
+        r.inputs["From Max"].default_value = hi
+        nt.links.new(fac, r.inputs["Value"])
+        return r.outputs["Result"]
+
+    def mix(fac, ca, cb):
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        if isinstance(fac, (int, float)):
+            mx.inputs[0].default_value = fac
+        else:
+            nt.links.new(fac, mx.inputs[0])
+        for i, c in ((6, ca), (7, cb)):
+            if isinstance(c, tuple):
+                mx.inputs[i].default_value = c
+            else:
+                nt.links.new(c, mx.inputs[i])
+        return mx.outputs[2]
+
+    fresh = (0.085, 0.190, 0.030, 1)
+    deep = (0.060, 0.140, 0.026, 1)
+    dry = (0.150, 0.215, 0.045, 1)
+    # mown stripes: alternate light / dark bands 3.4 m wide along x, only inside noise zones
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = 2 * math.pi / 3.4
+    nt.links.new(sep.outputs["Y"], mul.inputs[0])
+    sn = nt.nodes.new("ShaderNodeMath")
+    sn.operation = "SINE"
+    nt.links.new(mul.outputs[0], sn.inputs[0])
+    band = ramp(sn.outputs[0], -0.25, 0.25)
+    zone = ramp(noise(0.035, 1.0), 0.42, 0.56)
+    bc = nt.nodes.new("ShaderNodeMath")
+    bc.operation = "SUBTRACT"
+    nt.links.new(band, bc.inputs[0])
+    bc.inputs[1].default_value = 0.5
+    str_ = nt.nodes.new("ShaderNodeMath")
+    str_.operation = "MULTIPLY"
+    nt.links.new(bc.outputs[0], str_.inputs[0])
+    nt.links.new(zone, str_.inputs[1])
     m.diffuse_color = (0.25, 0.4, 0.15, 1)
+    # base colour, then multiply by (1 + 0.34 * stripe) and a faint speckle
+    base = mix(ramp(noise(0.05, 3.0), 0.35, 0.65), fresh, deep)
+    base = mix(ramp(noise(0.11, 2.0), 0.55, 0.75), base, dry)
+    st = nt.nodes.new("ShaderNodeMath")
+    st.operation = "MULTIPLY_ADD"
+    nt.links.new(str_.outputs[0], st.inputs[0])
+    st.inputs[1].default_value = 0.34
+    st.inputs[2].default_value = 1.0
+    sp = ramp(noise(7.0, 4.0), 0.3, 0.7)
+    spk = nt.nodes.new("ShaderNodeMath")
+    spk.operation = "MULTIPLY_ADD"
+    nt.links.new(sp, spk.inputs[0])
+    spk.inputs[1].default_value = 0.14
+    spk.inputs[2].default_value = 0.93
+    g1 = nt.nodes.new("ShaderNodeMath")
+    g1.operation = "MULTIPLY"
+    nt.links.new(st.outputs[0], g1.inputs[0])
+    nt.links.new(spk.outputs[0], g1.inputs[1])
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    for i in range(3):
+        nt.links.new(g1.outputs[0], comb.inputs[i])
+    cc = nt.nodes.new("ShaderNodeVectorMath")
+    cc.operation = "MULTIPLY"
+    nt.links.new(base, cc.inputs[0])
+    nt.links.new(comb.outputs[0], cc.inputs[1])
+    nt.links.new(cc.outputs[0], bsdf.inputs["Base Color"])
     return m
 
 
@@ -195,11 +214,11 @@ def get(name):
     elif name == "m_lawn":
         m = _lawn()
     elif name == "m_asphalt":
-        m = _principled(name, "asphalt_02", 3.0, hsv=(0.5, 1.0, 0.9), normal=0.5)
+        m = _principled(name, None, color=(0.048, 0.048, 0.052, 1), rough=0.85)
     elif name == "m_paving":
-        m = _principled(name, "gravel_embedded_concrete", 2.0, hsv=(0.5, 0.9, 1.15), normal=0.5)
+        m = _principled(name, None, color=(0.40, 0.385, 0.35, 1), rough=0.9)
     elif name == "m_plaza":
-        m = _principled(name, "rectangular_paving", 1.6, hsv=(0.5, 0.8, 1.1), normal=0.5)
+        m = _principled(name, None, color=(0.30, 0.295, 0.28, 1), rough=0.9)
     elif name == "m_soil":
         m = _principled(name, "brushed_concrete", 2.5, tint=(0.5, 0.38, 0.28, 1), normal=0.5)
     elif name == "m_bark":

@@ -154,7 +154,17 @@ Rules:
 - Every `ext_*` / `roof_*` node has up to four primitives in this order: baked atlas (`bk_*`, unlit), `glass_win`, `glass_lit`
   (identical to `glass_win` by day; warm and emissive at night) and `bk_flat` (flat colour floor tops). The night GLB has exactly
   the same node and primitive structure, so swapping materials by mesh name works.
-- `site` is a group node with children `site_ground` (baked unlit atlas), `site_haze` (flat colour, fades into the sky colour) and
-  `site_trees` (trunks plus alpha-masked foliage cards, `bk_leaf` has `alphaMode MASK` and baked light in `COLOR_0`).
+- `site` is a group node with children `site_ground` (baked unlit atlas), `site_haze` (flat colour plane that continues the edge colour
+  of the ground out to the horizon), `site_detail` (three alpha-blended primitives `bk_dgrass`, `bk_dpaving`, `bk_dasphalt`: tiled
+  grass blade, paving joint and asphalt grain textures through KHR_texture_transform, vertex alpha fades them out towards the edge of the
+  plate; the night file tints them dark) and `site_trees` (trunks plus alpha-masked foliage cards, `bk_leaf` has `alphaMode MASK` and
+  baked light in `COLOR_0`).
+- The half of the sky image below the horizon is one flat colour, the mean of the row just above the horizon, which is the fog colour the page
+  derives from the image: the far ground melts into it.
+- `north` was read from the site thumbnail next to the key plan of the sales PDFs (its building rows are rotated against the ArchiCAD
+  axes) and its `V` compass: north points to the west half of the ArchiCAD plan, `[-0.922, -0.387]`. Medium confidence, see the pipeline
+  report; ArchiCAD's own project north is the unset default.
+- Unit ids follow the printed unit numbers. Exception: B-90.65 and B-127.11 both print B31 and are two flats on level 7; they are `B31`
+  (middle, 90.65) and `B32` (east, 127.11, number inferred from the numbering order).
 - A unit with no PDF layout that fits the model geometry is left out of `units` (no name or area is invented); see the
   pipeline report for the list.

@@ -35,13 +35,15 @@ def hashed(src, dest_dir, stem, ext):
     return URL + name
 
 
-def post(work, raw, out, merge=None, q=84, max_tex=4096, grade=None):
+def post(work, raw, out, merge=None, q=84, max_tex=4096, grade=None, night=False):
     env = dict(os.environ, NODE_PATH=os.path.join(work, "node", "node_modules"))
     cmd = ["node", os.path.join(HERE, "glb_post.cjs"), raw, out, "--q", str(q), "--max-tex", str(max_tex)]
     if merge:
         cmd += ["--merge", merge]
     if grade:
         cmd += ["--grade-site", grade]
+    if night:
+        cmd.append("--night")
     r = subprocess.run(cmd, env=env, capture_output=True, text=True)
     if r.returncode:
         print(r.stdout, r.stderr)
@@ -50,7 +52,8 @@ def post(work, raw, out, merge=None, q=84, max_tex=4096, grade=None):
 
 
 def sky_image(src, night):
-    """Equirect sky for the page: nicer sky, a hazy ground half (only seen in reflections)."""
+    """Equirect sky for the page. The half below the horizon is one flat colour: the mean of the row just above the
+    horizon, which is also the fog colour the page derives, so the far ground fades into it without a seam."""
     im = np.asarray(Image.open(src).convert("RGB"), dtype=np.float32) / 255.0
     h, w, _ = im.shape
     y = (np.arange(h)[:, None] + 0.5) / h            # 0 top .. 1 bottom
@@ -58,25 +61,25 @@ def sky_image(src, night):
     up = lat > 0
     out = im.copy()
     if not night:
-        # saturate / deepen the zenith, keep the bright horizon
+        # AgX flattens the colours of the page: push saturation up towards the zenith and keep the cloud whites
         g = np.clip(lat / (np.pi / 2), 0, 1)[..., None]
-        sat = 1.0 + 0.25 * g
         mean = out.mean(axis=2, keepdims=True)
-        out = np.clip(mean + (out - mean) * sat, 0, 1)
-        out = out * 1.0
-        hz = np.array([0.80, 0.84, 0.86], dtype=np.float32)
-        ground = hz * (1 - np.clip(-lat / 0.9, 0, 1)[..., None]) + np.array([0.36, 0.42, 0.34], dtype=np.float32) * np.clip(-lat / 0.9, 0, 1)[..., None]
-        out = np.where(up[..., None] | (np.zeros_like(out) > 0), out, ground)
+        out = np.clip(mean + (out - mean) * (1.18 + 0.55 * g), 0, 1)
+        out = np.clip(out * (1.0 - 0.10 * g), 0, 1)
+        # bright airy haze band along the horizon (the far ground fades into it through the page's fog)
+        wgt = (np.clip(1.0 - lat / np.radians(14), 0, 1) ** 1.6 * 0.78)[..., None] * (lat > 0)[..., None]
+        out = out * (1 - wgt) + np.array([0.80, 0.87, 0.94], dtype=np.float32) * wgt
     else:
-        hz = np.array([0.07, 0.09, 0.15], dtype=np.float32)
-        ground = hz * (1 - np.clip(-lat / 0.8, 0, 1)[..., None]) + np.array([0.012, 0.016, 0.03], dtype=np.float32) * np.clip(-lat / 0.8, 0, 1)[..., None]
-        out = np.where(up[..., None], out, ground)
         # the HDRI night sky reads pale grey on the page (and tints the fog): darken it towards navy
         k = np.where(up, 0.28, 1.0)[..., None]
         out = out * k * np.array([0.82, 0.92, 1.12], dtype=np.float32)
-    # blend the seam at the horizon over 2 rows
-    img = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
-    return img
+    row = out[h // 2 - 3, :, :].mean(axis=0)
+    # smooth the last rows above the horizon into that colour so the horizon is a soft line
+    for i in range(1, 9):
+        t = (9 - i) / 9.0 * 0.6
+        out[h // 2 - i] = out[h // 2 - i] * (1 - t) + row * t
+    out = np.where(up[..., None], out, row[None, None, :])
+    return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
 
 
 def main():
@@ -101,10 +104,10 @@ def main():
     size = {}
 
     day_raw, night_raw = f"{bake}/elsa_day_raw.glb", f"{bake}/elsa_night_raw.glb"
-    post(W, day_raw, f"{tmp}/elsa-day.glb", merge=f"{bake}/picks_raw.glb", grade="0.62,0.92,14")
+    post(W, day_raw, f"{tmp}/elsa-day.glb", merge=f"{bake}/picks_raw.glb", grade=None)
     assets["model"] = hashed(f"{tmp}/elsa-day.glb", dest, "elsa-day", "glb")
     if os.path.exists(night_raw):
-        post(W, night_raw, f"{tmp}/elsa-night.glb", grade="0.6,0.9,14")
+        post(W, night_raw, f"{tmp}/elsa-night.glb", grade=None, night=True)
         assets["night"] = hashed(f"{tmp}/elsa-night.glb", dest, "elsa-night", "glb")
     # sky
     for mode, key in (("day", "environment"), ("night", "environmentNight")):

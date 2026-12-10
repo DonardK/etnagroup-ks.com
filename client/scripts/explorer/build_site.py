@@ -134,6 +134,44 @@ bpy.context.scene.collection.objects.link(g)
 for p in me.polygons:
     p.use_smooth = False
 
+# ---- detail overlays: copies of the lawn / paving / asphalt faces, 5 cm above, for tiled textures in the browser ------
+bmo = bmesh.new()
+src = bmesh.new()
+src.from_mesh(me)
+uvs = src.loops.layers.uv["LM"]
+slot = {0: 0, 1: 1, 2: 1, 3: 2}            # lawn -> grass, paving + plaza -> paving, asphalt -> asphalt
+uvo = bmo.loops.layers.uv.new("LM")
+cola = bmo.loops.layers.float_color.new("Fade")
+HX, HY = max(abs(X0), abs(X1)), max(abs(Y0), abs(Y1))
+for f in src.faces:
+    if f.material_index not in slot:
+        continue
+    vs = [bmo.verts.new((v.co.x, v.co.y, v.co.z + 0.05)) for v in f.verts]
+    try:
+        nf = bmo.faces.new(vs)
+    except ValueError:
+        continue
+    nf.material_index = slot[f.material_index]
+    for lp, sl in zip(nf.loops, f.loops):
+        lp[uvo].uv = sl[uvs].uv
+        d = max(abs(lp.vert.co.x) / HX, abs(lp.vert.co.y) / HY)
+        t = min(max((d - 0.50) / 0.30, 0.0), 1.0)
+        lp[cola] = (1.0, 1.0, 1.0, 1.0 - t * t * (3 - 2 * t))
+src.free()
+# faces completely in the fade-out zone are dropped
+for f in list(bmo.faces):
+    if all(lp[cola][3] <= 0.001 for lp in f.loops):
+        bmo.faces.remove(f)
+mo = bpy.data.meshes.new("site_detail")
+bmo.to_mesh(mo)
+bmo.free()
+for nm in ("d_grass", "d_paving", "d_asphalt"):
+    mo.materials.append(_placeholder(nm))
+if "Fade" in mo.color_attributes:
+    mo.color_attributes.active_color = mo.color_attributes["Fade"]
+do = bpy.data.objects.new("site_detail", mo)
+bpy.context.scene.collection.objects.link(do)
+
 # ---- haze plane: flat colour far ground (no atlas) ------------------------------------------------------------
 hm = bpy.data.meshes.new("site_haze")
 Hh = plan.get("haze", 400)

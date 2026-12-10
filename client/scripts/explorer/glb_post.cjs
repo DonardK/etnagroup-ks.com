@@ -7,7 +7,7 @@
  * Needs: @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp
  */
 const { NodeIO } = require('@gltf-transform/core')
-const { ALL_EXTENSIONS, KHRMaterialsUnlit, EXTTextureWebP } = require('@gltf-transform/extensions')
+const { ALL_EXTENSIONS, KHRMaterialsUnlit, KHRTextureTransform, EXTTextureWebP } = require('@gltf-transform/extensions')
 const { textureCompress, quantize, meshopt, prune, dedup, weld, mergeDocuments, unpartition } = require('@gltf-transform/functions')
 const { MeshoptEncoder, MeshoptDecoder } = require('meshoptimizer')
 const sharp = require('sharp')
@@ -18,6 +18,9 @@ const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d)
 const Q = Number(opt('--q', 82))
 const MAXTEX = Number(opt('--max-tex', 4096))
 const MERGE = opt('--merge', null)
+const PLATE = opt('--plate', '236,204').split(',').map(Number) // ground plate size in metres (detail overlays tile over it)
+const NIGHT = args.includes('--night')
+const TILE = { bk_dgrass: 3.2, bk_dpaving: 1.2, bk_dasphalt: 2.4 } // metres per texture repeat
 const GRADE = opt('--grade-site', null) // "saturation,brightness,hue" for the baked ground texture
 
 ;(async () => {
@@ -53,6 +56,13 @@ const GRADE = opt('--grade-site', null) // "saturation,brightness,hue" for the b
     if (m.getName().startsWith('bk_')) {
       m.setExtension('KHR_materials_unlit', unlit.createUnlit())
       m.setMetallicFactor(0).setRoughnessFactor(1)
+    }
+    if (TILE[m.getName()]) {
+      const tt = doc.createExtension(KHRTextureTransform)
+      const info = m.getBaseColorTextureInfo()
+      if (info) info.setExtension('KHR_texture_transform', tt.createTransform().setScale([PLATE[0] / TILE[m.getName()], PLATE[1] / TILE[m.getName()]]))
+      m.setAlphaMode('BLEND').setDoubleSided(true)
+      if (NIGHT) m.setBaseColorFactor([0.1, 0.12, 0.17, 1])
     }
     if (m.getName() === 'bk_leaf') m.setAlphaMode('MASK').setAlphaCutoff(0.5).setDoubleSided(true)
     if (m.getName().startsWith('glass')) {

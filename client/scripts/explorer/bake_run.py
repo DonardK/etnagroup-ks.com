@@ -39,9 +39,11 @@ ap.add_argument("--preview")
 ap.add_argument("--cam", default="0,0,12,120,215,28")
 ap.add_argument("--no-export", action="store_true")
 ap.add_argument("--groups", default="A,B;C,D", help="blocks sharing one atlas, groups separated by ;")
-HAZE_DISPLAY = {"day": (0.78, 0.82, 0.80), "night": (0.02, 0.03, 0.055)}
+HAZE_LIN = {"day": (0.30, 0.38, 0.12), "night": (0.004, 0.006, 0.012)}   # linear; replaced by the edge colour of the baked ground
+ap.add_argument("--detail-dir", default="C:/Users/donar/Desktop/3D_Apartments/building/blender/detail")
 ap.add_argument("--env", help="equirect sky image used as the world (poster)")
 ap.add_argument("--env-strength", type=float, default=1.0)
+ap.add_argument("--env-rot", type=float, default=90.0)
 ap.add_argument("--baked-ground", help="poster: show the baked ground atlas (with its fade) instead of the procedural lawn")
 ap.add_argument("--cam-pos")
 ap.add_argument("--cam-target", default="0,0,12")
@@ -49,19 +51,41 @@ ap.add_argument("--lens", type=float, default=35)
 ap.add_argument("--size", default="1500,900")
 a = ap.parse_args(argv)
 
+
+def edge_colour(png):
+    """Mean display colour of the baked ground in a band near the plate edge: the far plane and the fade use it, so the
+    lawn runs into the haze without a seam."""
+    import numpy as np
+    im = bpy.data.images.load(png, check_existing=False)
+    w, h = im.size
+    arr = np.empty(w * h * 4, dtype=np.float32)
+    im.pixels.foreach_get(arr)
+    arr = arr.reshape(h, w, 4)
+    uu = (np.arange(w) + 0.5) / w * 2 - 1
+    vv = (np.arange(h) + 0.5) / h * 2 - 1
+    d = np.maximum(np.abs(uu)[None, :], np.abs(vv)[:, None])
+    m = (d > 0.88) & (d < 0.95)
+    return tuple(float(v) for v in arr[m][:, :3].mean(axis=0))
+
+
 bpy.ops.wm.open_mainfile(filepath=a.blend)
 sc = bpy.context.scene
 ext_objs = sorted([o for o in sc.objects if re.match(r"^(ext|roof)_", o.name) and o.type == "MESH"], key=lambda o: o.name)
 ground = bpy.data.objects.get("site_ground")
 trees = bpy.data.objects.get("site_trees")
 haze = bpy.data.objects.get("site_haze")
+detail = bpy.data.objects.get("site_detail")
 for o in list(sc.objects):
-    if o.type == "MESH" and o not in ext_objs and o not in (ground, trees, haze):
+    if o.type == "MESH" and o not in ext_objs and o not in (ground, trees, haze, detail):
         bpy.data.objects.remove(o, do_unlink=True)
 for o in ext_objs:
     for uv in list(o.data.uv_layers):
         o.data.uv_layers.remove(uv)
 K.apply_materials([o for o in (ext_objs + [ground, trees, haze]) if o])
+if detail is not None:
+    for uv in list(detail.data.uv_layers):
+        if uv.name != "LM":
+            detail.data.uv_layers.remove(uv)
 
 
 # ---- glass: split lit panes (same structure for day and night) --------------------------------------------------
@@ -143,26 +167,55 @@ if a.preview:
     sc.camera = cam
     sc.render.resolution_x, sc.render.resolution_y = (int(v) for v in a.size.split(','))
     sc.render.filepath = a.preview
+    FOG_LIN = (0.5, 0.55, 0.6)
     if a.env:
-        w = bpy.data.worlds.new("poster")
-        w.use_nodes = True
-        nt = w.node_tree
-        for n in list(nt.nodes):
-            nt.nodes.remove(n)
-        out = nt.nodes.new("ShaderNodeOutputWorld")
-        bg = nt.nodes.new("ShaderNodeBackground")
+        # the sky image of the page is what the camera sees; the HDRI keeps lighting the scene
+        nt = sc.world.node_tree
+        bg0 = [n for n in nt.nodes if n.type == "BACKGROUND"][0]
+        out0 = [n for n in nt.nodes if n.type == "OUTPUT_WORLD"][0]
         et = nt.nodes.new("ShaderNodeTexEnvironment")
         et.image = bpy.data.images.load(a.env)
-        # the equirect in the page has +X (east) in the centre; Blender's centre is -Y, so rotate by 90 degrees about Z
         mp = nt.nodes.new("ShaderNodeMapping")
-        mp.inputs["Rotation"].default_value = (0, 0, math.radians(0))
+        mp.inputs["Rotation"].default_value = (0, 0, math.radians(a.env_rot))
         tcn = nt.nodes.new("ShaderNodeTexCoord")
         nt.links.new(tcn.outputs["Generated"], mp.inputs["Vector"])
         nt.links.new(mp.outputs[0], et.inputs["Vector"])
-        nt.links.new(et.outputs[0], bg.inputs[0])
-        bg.inputs[1].default_value = a.env_strength
-        nt.links.new(bg.outputs[0], out.inputs[0])
-        sc.world = w
+        bg1 = nt.nodes.new("ShaderNodeBackground")
+        nt.links.new(et.outputs[0], bg1.inputs[0])
+        bg1.inputs[1].default_value = a.env_strength
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0])
+        nt.links.new(bg0.outputs[0], mx.inputs[1])
+        nt.links.new(bg1.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out0.inputs[0])
+        import numpy as np
+        ei = et.image
+        ew, eh = ei.size
+        ea = np.empty(ew * eh * 4, dtype=np.float32)
+        ei.pixels.foreach_get(ea)
+        FOG_LIN = tuple(float(v) for v in ea.reshape(eh, ew, 4)[eh - (eh // 2 - 3) - 1, :, :3].mean(axis=0))
+    def fogged(nt, src):
+        """Distance fog like the page: fully the sky's horizon colour at 552 m from the camera, none before 252 m."""
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        dist = nt.nodes.new("ShaderNodeVectorMath")
+        dist.operation = "DISTANCE"
+        nt.links.new(geo.outputs["Position"], dist.inputs[0])
+        dist.inputs[1].default_value = tuple(cam.location)
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value = 252
+        mr.inputs["From Max"].default_value = 552
+        nt.links.new(dist.outputs["Value"], mr.inputs["Value"])
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        nt.links.new(mr.outputs["Result"], mx.inputs[0])
+        if isinstance(src, tuple):
+            mx.inputs[6].default_value = src
+        else:
+            nt.links.new(src, mx.inputs[6])
+        mx.inputs[7].default_value = FOG_LIN + (1,)
+        return mx.outputs[2]
+
     if a.baked_ground and ground is not None:
         gm = bpy.data.materials.new("poster_ground")
         gm.use_nodes = True
@@ -174,7 +227,7 @@ if a.preview:
         tx = nt.nodes.new("ShaderNodeTexImage")
         tx.image = bpy.data.images.load(a.baked_ground)
         tx.image.colorspace_settings.name = "sRGB"
-        nt.links.new(tx.outputs["Color"], em.inputs["Color"])
+        nt.links.new(fogged(nt, tx.outputs["Color"]), em.inputs["Color"])
         nt.links.new(em.outputs[0], outn.inputs[0])
         ground.data.materials.clear()
         ground.data.materials.append(gm)
@@ -188,12 +241,14 @@ if a.preview:
                 nt.nodes.remove(n)
             outn = nt.nodes.new("ShaderNodeOutputMaterial")
             em = nt.nodes.new("ShaderNodeEmission")
-            em.inputs["Color"].default_value = tuple(c ** 2.2 for c in HAZE_DISPLAY[a.mode]) + (1,)
+            nt.links.new(fogged(nt, tuple(edge_colour(a.baked_ground)) + (1,)), em.inputs["Color"])
             nt.links.new(em.outputs[0], outn.inputs[0])
             haze.data.materials.clear()
             haze.data.materials.append(hm_)
             for p in haze.data.polygons:
                 p.material_index = 0
+    if detail is not None:
+        detail.hide_render = True
     sc.cycles.use_denoising = True
     bpy.ops.render.render(write_still=True)
     sys.exit(0)
@@ -242,7 +297,8 @@ if ground is not None:
     d = np.maximum(np.abs(xx)[None, :] / max(abs(X0_), abs(X1_)), np.abs(yy)[:, None] / max(abs(Y0_), abs(Y1_)))
     t = np.clip((d - 0.62) / (0.97 - 0.62), 0, 1)
     f = (t * t * (3 - 2 * t))[..., None]
-    hz = np.array(HAZE_DISPLAY[a.mode], dtype=np.float32)
+    hz = np.array(edge_colour(site_png), dtype=np.float32)
+    HAZE_LIN[a.mode] = tuple(float(v) for v in hz)
     arr[..., :3] = arr[..., :3] * (1 - f) + hz * f
     pim.pixels.foreach_set(arr.ravel())
     pim.filepath_raw = site_png
@@ -343,12 +399,24 @@ if trees is not None:
     trees.data.materials[0] = leaf
     trees.data.materials[1] = bark
     trees.parent = site
+if detail is not None:
+    for i, (nm, f_) in enumerate((("bk_dgrass", "grass_detail.png"), ("bk_dpaving", "paving_joints.png"), ("bk_dasphalt", "asphalt_detail.png"))):
+        dm = bpy.data.materials.new(nm)
+        dm.use_nodes = True
+        nt = dm.node_tree
+        db = nt.nodes["Principled BSDF"]
+        dt = nt.nodes.new("ShaderNodeTexImage")
+        dt.image = bpy.data.images.load(os.path.join(a.detail_dir, f_), check_existing=True)
+        nt.links.new(dt.outputs["Color"], db.inputs["Base Color"])
+        nt.links.new(dt.outputs["Alpha"], db.inputs["Alpha"])
+        db.inputs["Roughness"].default_value = 1.0
+        detail.data.materials[i] = dm
+    detail.parent = site
 if haze is not None:
     hmat = bpy.data.materials.new("bk_haze")
     hmat.use_nodes = True
     hb = hmat.node_tree.nodes["Principled BSDF"]
-    disp = HAZE_DISPLAY[a.mode]
-    lin = [c ** 2.2 for c in disp]
+    lin = HAZE_LIN[a.mode]
     hb.inputs["Base Color"].default_value = (lin[0], lin[1], lin[2], 1)
     hb.inputs["Roughness"].default_value = 1.0
     haze.data.materials.clear()

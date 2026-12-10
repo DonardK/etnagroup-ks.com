@@ -61,7 +61,7 @@ def _sun_vec(az_deg, el_deg):
     return mathutils.Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
 
 
-HDRI = {"day": "C:/Users/donar/Desktop/3D_Apartments/assets/hdri/kloofendal_43d_clear_puresky_2k.hdr",
+HDRI = {"day": "C:/Users/donar/Desktop/3D_Apartments/assets/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
         "night": "C:/Users/donar/Desktop/3D_Apartments/assets/hdri/qwantani_night_puresky_2k.hdr"}
 _hdri_cache = {}
 
