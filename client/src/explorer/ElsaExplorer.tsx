@@ -1,7 +1,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useLanguage } from '../i18n/LanguageContext'
+import { useExplorerLanguage } from './strings'
 import { explorerData, SHARE_BASE, getUnit } from './data'
 import { ExplorerEngine, webglAvailable, type BusyKind, type Mode } from './engine'
 import { applyFilter, defaultFilter, filterBounds, isFilterActive, type UnitFilter } from './filters'
@@ -27,7 +27,7 @@ const bounds = filterBounds(explorerData.units)
 const BASE_PATH = '/elsa-3d'
 
 export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   const ex = t.explorer
   const navigate = useNavigate()
   const hostRef = useRef<HTMLDivElement>(null)

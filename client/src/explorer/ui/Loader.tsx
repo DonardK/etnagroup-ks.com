@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useExplorerLanguage } from '../strings'
 import { explorerAsset } from '../data'
 
 const BLOCKS = [
@@ -17,7 +17,7 @@ interface Props {
 }
 
 export const ExplorerLoader = ({ poster, progress }: Props) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   const pct = progress === null ? null : Math.round(progress * 100)
   return (
     <motion.div
@@ -46,7 +46,7 @@ export const ExplorerLoader = ({ poster, progress }: Props) => {
 }
 
 export const ExplorerFallback = ({ poster, reason, onRetry }: { poster: string; reason: 'webgl' | 'load'; onRetry?: () => void }) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center bg-[#23271a] p-4">
       <img src={explorerAsset(poster)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" />

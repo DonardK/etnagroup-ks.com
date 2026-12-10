@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { getTour, tourPath } from '../../data/tours'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useExplorerLanguage } from '../strings'
 import { pdfUrl } from '../../utils/assetUrl'
 import { WHATSAPP_NUMBER, getBlock } from '../data'
 import { formatArea, levelLabel } from '../labels'
@@ -20,7 +20,7 @@ const primary =
   'ex-focus inline-flex items-center justify-center gap-2 rounded-full bg-[#657432] px-4 py-2.5 text-sm font-semibold text-[#F8F2DD] transition-colors hover:bg-[#55632a]'
 
 export const UnitCard = ({ unit, onClose, onBalcony, onShare }: Props) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   const ex = t.explorer
   const tour = getTour(unit.tourId ?? undefined)
   const block = getBlock(unit.block)

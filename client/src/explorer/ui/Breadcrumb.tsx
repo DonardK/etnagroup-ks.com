@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useExplorerLanguage } from '../strings'
 import { getBlock } from '../data'
 import { levelLabel } from '../labels'
 import type { ExplorerUnit } from '../types'
@@ -17,7 +17,7 @@ interface Props {
 const crumb = 'ex-focus rounded-md px-1.5 py-0.5 transition-colors hover:bg-[#657432]/10'
 
 export const Breadcrumb = ({ unit, balcony, onOverview, onBlock, onFloor, onUnit }: Props) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   const items: { key: string; label: string; onClick: () => void; current: boolean }[] = [
     { key: 'root', label: t.explorer.name, onClick: onOverview, current: !unit },
   ]

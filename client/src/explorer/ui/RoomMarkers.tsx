@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { getTour, tourPath } from '../../data/tours'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useExplorerLanguage } from '../strings'
 import type { ExplorerEngine } from '../engine'
 import type { ExplorerUnit } from '../types'
 
@@ -12,7 +12,7 @@ interface Props {
 
 /** Room pins projected from model space every frame (DOM transforms only, no React re-render). */
 export const RoomMarkers = ({ engine, unit }: Props) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   const tour = getTour(unit.tourId ?? undefined)
   const els = useRef<(HTMLAnchorElement | null)[]>([])
   const rooms = tour ? unit.rooms.filter((r) => tour.rooms.some((tr) => tr.id === r.id)) : []

@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useExplorerLanguage } from '../strings'
 import type { ExplorerEngine } from '../engine'
 
 /** Needle follows the camera (frame listener writes the rotation, no React renders); a click faces north. */
 export const Compass = ({ engine, onClick }: { engine: ExplorerEngine; onClick: () => void }) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   const needle = useRef<SVGSVGElement>(null)
   useEffect(() => {
     const off = engine.addFrameListener((info) => {

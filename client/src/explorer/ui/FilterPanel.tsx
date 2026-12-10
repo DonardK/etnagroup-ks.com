@@ -1,5 +1,5 @@
 import { useId, useRef, type KeyboardEvent } from 'react'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useExplorerLanguage } from '../strings'
 import { clampRange, defaultFilter, isFilterActive, toggleValue, type FilterBounds, type UnitFilter } from '../filters'
 import { formatArea, levelLabel } from '../labels'
 import type { ExplorerUnit } from '../types'
@@ -47,7 +47,7 @@ const Range = ({ label, value, min, max, onChange, display }: {
 }
 
 export const FilterPanel = ({ bounds, filter, onChange, total, results, selectedId, onSelect, onPreview }: Props) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   const ex = t.explorer
   const listRef = useRef<HTMLUListElement>(null)
   const active = isFilterActive(filter, bounds)

@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { useExplorerLanguage } from '../strings'
 import { formatArea, levelLabel } from '../labels'
 import type { ExplorerUnit } from '../types'
 
 /** Follows the mouse by writing a transform; it only re-renders when the hovered unit changes. */
 export const Tooltip = ({ unit, host, pointer }: { unit: ExplorerUnit; host: HTMLElement | null; pointer: RefObject<{ x: number; y: number }> }) => {
-  const { t } = useLanguage()
+  const { t } = useExplorerLanguage()
   const ref = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
