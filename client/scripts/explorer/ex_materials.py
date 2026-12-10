@@ -131,9 +131,9 @@ def _lawn():
             nt.links.new(ni.outputs["Color"], nm.inputs["Color"])
             rn = nm.outputs["Normal"]
         return h.outputs["Color"], rn
-    a, an = grass("grass_ground", 2.4, (0.56, 1.25, 0.62), True)
-    b, _ = grass("sparse_grass", 3.1, (0.55, 1.2, 0.8))
-    c, _ = grass("leafy_grass", 1.9, (0.56, 1.4, 0.7))
+    a, an = grass("grass_ground", 2.4, (0.585, 1.35, 0.78), True)
+    b, _ = grass("sparse_grass", 3.1, (0.585, 1.25, 0.85))
+    c, _ = grass("leafy_grass", 1.9, (0.58, 1.5, 0.8))
     nz = nt.nodes.new("ShaderNodeTexNoise")
     nz.inputs["Scale"].default_value = 0.045
     nz.inputs["Detail"].default_value = 3
@@ -142,12 +142,12 @@ def _lawn():
     nz2.inputs["Scale"].default_value = 0.16
     nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.38
-    ramp.color_ramp.elements[1].position = 0.62
+    ramp.color_ramp.elements[0].position = 0.3
+    ramp.color_ramp.elements[1].position = 0.75
     nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
     ramp2 = nt.nodes.new("ShaderNodeValToRGB")
-    ramp2.color_ramp.elements[0].position = 0.42
-    ramp2.color_ramp.elements[1].position = 0.6
+    ramp2.color_ramp.elements[0].position = 0.35
+    ramp2.color_ramp.elements[1].position = 0.7
     nt.links.new(nz2.outputs["Fac"], ramp2.inputs["Fac"])
     m1 = nt.nodes.new("ShaderNodeMix")
     m1.data_type = "RGBA"
@@ -159,7 +159,13 @@ def _lawn():
     nt.links.new(ramp2.outputs["Color"], m2.inputs[0])
     nt.links.new(m1.outputs[2], m2.inputs[6])
     nt.links.new(c, m2.inputs[7])
-    nt.links.new(m2.outputs[2], bsdf.inputs["Base Color"])
+    tint = nt.nodes.new("ShaderNodeMix")
+    tint.data_type = "RGBA"
+    tint.blend_type = "MULTIPLY"
+    tint.inputs[0].default_value = 1.0
+    tint.inputs[7].default_value = (0.70, 0.92, 0.48, 1)
+    nt.links.new(m2.outputs[2], tint.inputs[6])
+    nt.links.new(tint.outputs[2], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = 0.95
     if an is not None:
         nt.links.new(an, bsdf.inputs["Normal"])
@@ -173,7 +179,7 @@ def get(name):
     if name == "m_render":
         m = _principled(name, "white_stucco", 2.0, tint=(0.80, 0.68, 0.54, 1), rough_mul=1.0, normal=0.5)
     elif name == "m_brick":      # warm tan facing brick like the project renders
-        m = _principled(name, "brick_wall_09", 1.6, hsv=(0.5, 0.75, 0.9), tint=(0.93, 0.66, 0.40, 1), normal=0.9)
+        m = _principled(name, "brick_wall_09", 1.6, hsv=(0.5, 0.62, 0.93), tint=(0.90, 0.70, 0.52, 1), normal=0.9)
     elif name == "m_anthracite":
         m = _principled(name, None, color=(0.04, 0.04, 0.043, 1), rough=0.65, metal=0.0)
     elif name == "m_frame":

@@ -44,19 +44,6 @@ for o in bpy.context.scene.objects:
     o.data.transform(mathutils.Matrix.Translation((-cx, -cy, 0)))
 
 
-def mat_index(me, name):
-    for i, m in enumerate(me.materials):
-        if m.name == name:
-            return i
-    me.materials.append(bpy.data.materials.get(name) or _placeholder(name))
-    return len(me.materials) - 1
-
-
-def _placeholder(name):
-    m = bpy.data.materials.new(name)
-    return m
-
-
 PROF = plan["profile"]
 
 
@@ -72,6 +59,32 @@ def H(y):
             t = 0.5 - 0.5 * math.cos(math.pi * t)
             return z0_ + (z1_ - z0_) * t
     return 0.0
+
+
+# faces of the block shells that end up below the ground are never seen: drop them (a big saving for the basements)
+for o in list(bpy.context.scene.objects):
+    if o.name.startswith(("ext_", "roof_")):
+        bmx = bmesh.new()
+        bmx.from_mesh(o.data)
+        dead = [f for f in bmx.faces if f.calc_center_median().z < H(f.calc_center_median().y) - 0.05]
+        bmesh.ops.delete(bmx, geom=dead, context="FACES")
+        bmesh.ops.delete(bmx, geom=[v for v in bmx.verts if not v.link_faces], context="VERTS")
+        bmx.to_mesh(o.data)
+        bmx.free()
+        print("CULL", o.name, len(dead))
+
+
+def mat_index(me, name):
+    for i, m in enumerate(me.materials):
+        if m.name == name:
+            return i
+    me.materials.append(bpy.data.materials.get(name) or _placeholder(name))
+    return len(me.materials) - 1
+
+
+def _placeholder(name):
+    m = bpy.data.materials.new(name)
+    return m
 
 
 # ---- ground ------------------------------------------------------------------------------------------------
@@ -94,11 +107,13 @@ for layer in plan["layers"]:
             f.material_index = mi
             for lp in f.loops:
                 lp[uvl].uv = ((lp.vert.co.x - X0) / (X1 - X0), (lp.vert.co.y - Y0) / (Y1 - Y0))
-for _ in range(6):
-    long_e = [e for e in bm.edges if e.calc_length() > 3.2]
-    if not long_e:
+bmesh.ops.triangulate(bm, faces=bm.faces[:])
+for _ in range(8):
+    big = [f for f in bm.faces if max(e.calc_length() for e in f.edges) > 3.4]
+    if not big:
         break
-    bmesh.ops.subdivide_edges(bm, edges=long_e, cuts=1, use_grid_fill=False)
+    es = list({e for f in big for e in f.edges})
+    bmesh.ops.subdivide_edges(bm, edges=es, cuts=1, use_grid_fill=True)
 bmesh.ops.triangulate(bm, faces=bm.faces[:])
 for v in bm.verts:
     v.co.z += H(v.co.y)

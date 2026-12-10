@@ -142,3 +142,19 @@ Rules:
 - `/elsa-3d` opens the overview.
 - `/elsa-3d/<unitId>` opens straight into that unit's dollhouse view.
 - Room markers link to the existing `/360/<tourId>/<roomId>`.
+
+## Notes from the model pipeline (real model, scripts in `client/scripts/explorer/`)
+
+- `units[].type` is the layout id of `building/inventory.json` (`LA74_4`, `L02`, ...), not a label like `A-74.4`; the page
+  only compares types for equality and shows them as a layout label.
+- `ext_<B>_0` also holds the facade of the two basement storeys that stand free on the slope (below `blocks[].levels[0].y0`),
+  because B, C and D rise from a podium. There are no `ext_<B>_-1` nodes.
+- Block levels are in site metres: A's ground floor is y = 0; the BCD file's storeys sit 8 m higher (its ground floor is at y = 8),
+  because the note on A's plan says A's ground-floor plateau is level with basement -2 of B, C and D.
+- Every `ext_*` / `roof_*` node has up to four primitives in this order: baked atlas (`bk_*`, unlit), `glass_win`, `glass_lit`
+  (identical to `glass_win` by day; warm and emissive at night) and `bk_flat` (flat colour floor tops). The night GLB has exactly
+  the same node and primitive structure, so swapping materials by mesh name works.
+- `site` is a group node with children `site_ground` (baked unlit atlas), `site_haze` (flat colour, fades into the sky colour) and
+  `site_trees` (trunks plus alpha-masked foliage cards, `bk_leaf` has `alphaMode MASK` and baked light in `COLOR_0`).
+- A unit with no PDF layout that fits the model geometry is left out of `units` (no name or area is invented); see the
+  pipeline report for the list.

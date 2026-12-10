@@ -38,9 +38,11 @@ ap.add_argument("--lit", type=float, default=0.38, help="share of windows that g
 ap.add_argument("--preview")
 ap.add_argument("--cam", default="0,0,12,120,215,28")
 ap.add_argument("--no-export", action="store_true")
+ap.add_argument("--groups", default="A,B;C,D", help="blocks sharing one atlas, groups separated by ;")
 HAZE_DISPLAY = {"day": (0.74, 0.79, 0.72), "night": (0.02, 0.03, 0.055)}
 ap.add_argument("--env", help="equirect sky image used as the world (poster)")
 ap.add_argument("--env-strength", type=float, default=1.0)
+ap.add_argument("--baked-ground", help="poster: show the baked ground atlas (with its fade) instead of the procedural lawn")
 ap.add_argument("--cam-pos")
 ap.add_argument("--cam-target", default="0,0,12")
 ap.add_argument("--lens", type=float, default=35)
@@ -161,18 +163,60 @@ if a.preview:
         bg.inputs[1].default_value = a.env_strength
         nt.links.new(bg.outputs[0], out.inputs[0])
         sc.world = w
+    if a.baked_ground and ground is not None:
+        gm = bpy.data.materials.new("poster_ground")
+        gm.use_nodes = True
+        nt = gm.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        outn = nt.nodes.new("ShaderNodeOutputMaterial")
+        em = nt.nodes.new("ShaderNodeEmission")
+        tx = nt.nodes.new("ShaderNodeTexImage")
+        tx.image = bpy.data.images.load(a.baked_ground)
+        tx.image.colorspace_settings.name = "sRGB"
+        nt.links.new(tx.outputs["Color"], em.inputs["Color"])
+        nt.links.new(em.outputs[0], outn.inputs[0])
+        ground.data.materials.clear()
+        ground.data.materials.append(gm)
+        for p in ground.data.polygons:
+            p.material_index = 0
+        if haze is not None:
+            hm_ = bpy.data.materials.new("poster_haze")
+            hm_.use_nodes = True
+            nt = hm_.node_tree
+            for n in list(nt.nodes):
+                nt.nodes.remove(n)
+            outn = nt.nodes.new("ShaderNodeOutputMaterial")
+            em = nt.nodes.new("ShaderNodeEmission")
+            em.inputs["Color"].default_value = tuple(c ** 2.2 for c in HAZE_DISPLAY[a.mode]) + (1,)
+            nt.links.new(em.outputs[0], outn.inputs[0])
+            haze.data.materials.clear()
+            haze.data.materials.append(hm_)
+            for p in haze.data.polygons:
+                p.material_index = 0
     sc.cycles.use_denoising = True
     bpy.ops.render.render(write_still=True)
     sys.exit(0)
 
 os.makedirs(a.out, exist_ok=True)
-mpt = K.unwrap_group(baked, a.res)
-img = bpy.data.images.new(f"bk_{a.tag}_{a.mode}", a.res, a.res, alpha=False, float_buffer=True)
-img.colorspace_settings.name = "Linear Rec.709"
-K.bake_group(baked, img, margin=8)
-png = os.path.join(a.out, f"bk_{a.tag}_{a.mode}.png")
-K.save_display(img, png)
-print("BAKED ext", png, "m/texel", mpt)
+group_of = {}
+atlas = {}
+for gi, g in enumerate(a.groups.split(";")):
+    blocks = g.split(",")
+    objs_g = [o for o in baked if re.match(r"^(ext|roof)_(%s)(_|$)" % "|".join(blocks), o.name)]
+    if not objs_g:
+        continue
+    mpt = K.unwrap_group(objs_g, a.res, margin_px=4)
+    img = bpy.data.images.new(f"bk_{a.tag}{gi}_{a.mode}", a.res, a.res, alpha=False, float_buffer=True)
+    img.colorspace_settings.name = "Linear Rec.709"
+    K.bake_group(objs_g, img, margin=6)
+    png_g = os.path.join(a.out, f"bk_{a.tag}{gi}_{a.mode}.png")
+    K.save_display(img, png_g)
+    atlas[gi] = png_g
+    for o in objs_g:
+        group_of[o.name] = gi
+    print("BAKED ext group", gi, png_g, "m/texel", mpt)
+png = atlas[0]
 
 site_png = None
 if ground is not None:
@@ -228,7 +272,7 @@ if a.no_export:
     sys.exit(0)
 
 # ---- export scene ---------------------------------------------------------------------------------------------
-um = K.unlit_material(f"bk_{a.tag}", png)
+ums = {gi: K.unlit_material(f"bk_{a.tag}{gi}", p_) for gi, p_ in atlas.items()}
 flat_mat = bpy.data.materials.new("bk_flat")
 flat_mat.use_nodes = True
 flat_mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.36, 0.36, 0.37, 1)
@@ -240,7 +284,7 @@ for o in baked:
     for p in me.polygons:
         p.material_index = 0
     me.materials.clear()
-    me.materials.append(um)
+    me.materials.append(ums[group_of[o.name]])
     if g is not None:
         if "LM" not in g.data.uv_layers:
             g.data.uv_layers.new(name="LM")

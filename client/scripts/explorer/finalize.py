@@ -142,7 +142,7 @@ def main():
         "version": 1,
         "north": [float(v) for v in a.north.split(",")],
         "assets": assets,
-        "camera": {"target": [0, 12, 0], "position": [95, 70, 120], "minDistance": 25, "maxDistance": 230,
+        "camera": {"target": [0, 14, 0], "position": [-100, 80, 135], "minDistance": 25, "maxDistance": 240,
                     "minPolarDeg": 8, "maxPolarDeg": 84},
         "blocks": us["blocks"],
         "units": units,
