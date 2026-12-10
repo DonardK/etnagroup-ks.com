@@ -140,6 +140,19 @@
   animation: ex-pulse 2.4s ease-out infinite;
 }
 
+/* Overlapping room names collapse to a dot; hover or a first tap shows the name again. */
+.ex-marker[data-collapsed='true'] .ex-marker-label {
+  display: none;
+}
+.ex-marker[data-collapsed='true']:hover .ex-marker-label,
+.ex-marker[data-revealed='true'] .ex-marker-label {
+  display: block;
+}
+.ex-marker:hover,
+.ex-marker[data-revealed='true'] {
+  z-index: 26;
+}
+
 @keyframes ex-fade-in {
   to {
     opacity: 1;
