@@ -35,11 +35,13 @@ def hashed(src, dest_dir, stem, ext):
     return URL + name
 
 
-def post(work, raw, out, merge=None, q=82, max_tex=4096):
+def post(work, raw, out, merge=None, q=84, max_tex=4096, grade=None):
     env = dict(os.environ, NODE_PATH=os.path.join(work, "node", "node_modules"))
     cmd = ["node", os.path.join(HERE, "glb_post.cjs"), raw, out, "--q", str(q), "--max-tex", str(max_tex)]
     if merge:
         cmd += ["--merge", merge]
+    if grade:
+        cmd += ["--grade-site", grade]
     r = subprocess.run(cmd, env=env, capture_output=True, text=True)
     if r.returncode:
         print(r.stdout, r.stderr)
@@ -69,6 +71,9 @@ def sky_image(src, night):
         hz = np.array([0.07, 0.09, 0.15], dtype=np.float32)
         ground = hz * (1 - np.clip(-lat / 0.8, 0, 1)[..., None]) + np.array([0.012, 0.016, 0.03], dtype=np.float32) * np.clip(-lat / 0.8, 0, 1)[..., None]
         out = np.where(up[..., None], out, ground)
+        # the HDRI night sky reads pale grey on the page (and tints the fog): darken it towards navy
+        k = np.where(up, 0.28, 1.0)[..., None]
+        out = out * k * np.array([0.82, 0.92, 1.12], dtype=np.float32)
     # blend the seam at the horizon over 2 rows
     img = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
     return img
@@ -96,10 +101,10 @@ def main():
     size = {}
 
     day_raw, night_raw = f"{bake}/elsa_day_raw.glb", f"{bake}/elsa_night_raw.glb"
-    post(W, day_raw, f"{tmp}/elsa-day.glb", merge=f"{bake}/picks_raw.glb")
+    post(W, day_raw, f"{tmp}/elsa-day.glb", merge=f"{bake}/picks_raw.glb", grade="0.62,0.92,14")
     assets["model"] = hashed(f"{tmp}/elsa-day.glb", dest, "elsa-day", "glb")
     if os.path.exists(night_raw):
-        post(W, night_raw, f"{tmp}/elsa-night.glb")
+        post(W, night_raw, f"{tmp}/elsa-night.glb", grade="0.6,0.9,14")
         assets["night"] = hashed(f"{tmp}/elsa-night.glb", dest, "elsa-night", "glb")
     # sky
     for mode, key in (("day", "environment"), ("night", "environmentNight")):

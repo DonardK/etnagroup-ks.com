@@ -39,7 +39,7 @@ ap.add_argument("--preview")
 ap.add_argument("--cam", default="0,0,12,120,215,28")
 ap.add_argument("--no-export", action="store_true")
 ap.add_argument("--groups", default="A,B;C,D", help="blocks sharing one atlas, groups separated by ;")
-HAZE_DISPLAY = {"day": (0.74, 0.79, 0.72), "night": (0.02, 0.03, 0.055)}
+HAZE_DISPLAY = {"day": (0.78, 0.82, 0.80), "night": (0.02, 0.03, 0.055)}
 ap.add_argument("--env", help="equirect sky image used as the world (poster)")
 ap.add_argument("--env-strength", type=float, default=1.0)
 ap.add_argument("--baked-ground", help="poster: show the baked ground atlas (with its fade) instead of the procedural lawn")
@@ -255,6 +255,13 @@ if trees is not None:
     if "Col" not in tme.color_attributes:
         tme.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
     tme.color_attributes.active_color = tme.color_attributes["Col"]
+    # bake the light on plain opaque diffuse (leaf-card corners are transparent and would bake black)
+    orig_tree_mats = list(tme.materials)
+    plain = bpy.data.materials.new("tmp_plain")
+    plain.use_nodes = True
+    plain.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.8, 0.8, 0.8, 1)
+    for i_ in range(len(tme.materials)):
+        tme.materials[i_] = plain
     bpy.ops.object.select_all(action="DESELECT")
     trees.select_set(True)
     bpy.context.view_layer.objects.active = trees
@@ -265,6 +272,8 @@ if trees is not None:
     b.target = "VERTEX_COLORS"
     sc.cycles.samples = max(a.samples, 128)
     bpy.ops.object.bake(type="COMBINED")
+    for i_, m_ in enumerate(orig_tree_mats):
+        tme.materials[i_] = m_
     print("BAKED trees")
 
 if a.no_export:
@@ -331,9 +340,8 @@ if trees is not None:
     bark.use_nodes = True
     bark.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.20, 0.14, 0.10, 1)
     bark.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 1.0
-    trees.data.materials.clear()
-    trees.data.materials.append(leaf)
-    trees.data.materials.append(bark)
+    trees.data.materials[0] = leaf
+    trees.data.materials[1] = bark
     trees.parent = site
 if haze is not None:
     hmat = bpy.data.materials.new("bk_haze")

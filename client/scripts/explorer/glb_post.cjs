@@ -18,6 +18,7 @@ const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d)
 const Q = Number(opt('--q', 82))
 const MAXTEX = Number(opt('--max-tex', 4096))
 const MERGE = opt('--merge', null)
+const GRADE = opt('--grade-site', null) // "saturation,brightness,hue" for the baked ground texture
 
 ;(async () => {
   await MeshoptEncoder.ready
@@ -35,6 +36,16 @@ const MERGE = opt('--merge', null)
     for (let i = 1; i < scenes.length; i++) {
       for (const n of scenes[i].listChildren()) scenes[0].addChild(n)
       scenes[i].dispose()
+    }
+  }
+  if (GRADE) {
+    const [sat, bri, hue] = GRADE.split(',').map(Number)
+    for (const m of root.listMaterials()) {
+      if (m.getName() === 'bk_elsa_site' && m.getBaseColorTexture()) {
+        const tex = m.getBaseColorTexture()
+        const out = await sharp(Buffer.from(tex.getImage())).modulate({ saturation: sat, brightness: bri, hue }).png().toBuffer()
+        tex.setImage(new Uint8Array(out)).setMimeType('image/png')
+      }
     }
   }
   const unlit = doc.createExtension(KHRMaterialsUnlit)

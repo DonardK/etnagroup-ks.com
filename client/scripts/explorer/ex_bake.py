@@ -114,7 +114,17 @@ def set_world(mode, az=235.0, el=42.0, sun_strength=4.5, sky_strength=1.0, sun_r
     phi_t = math.atan2(v.y, v.x)
     phi_h, _ = hdri_peak(mode)
     mp.inputs["Rotation"].default_value = (0, 0, -(phi_t - phi_h))
-    bg.inputs[1].default_value = sky_strength if mode == "day" else 1.0
+    bg.inputs[1].default_value = (sky_strength * 0.85) if mode == "day" else 1.0
+    if mode == "day":
+        # the HDRI sun alone is soft after tone mapping: add a matching Sun lamp for crisper shadows
+        ld = bpy.data.lights.new("sun", "SUN")
+        ld.energy = 1.8
+        ld.angle = math.radians(0.7)
+        ld.color = (1.0, 0.94, 0.84)
+        lo = bpy.data.objects.new("sun", ld)
+        sc.collection.objects.link(lo)
+        vv = _sun_vec(az, el if el else 42)
+        lo.rotation_euler = (-vv).to_track_quat("-Z", "Y").to_euler()
     return None
 
 

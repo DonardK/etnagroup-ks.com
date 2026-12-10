@@ -109,7 +109,7 @@ for layer in plan["layers"]:
                 lp[uvl].uv = ((lp.vert.co.x - X0) / (X1 - X0), (lp.vert.co.y - Y0) / (Y1 - Y0))
 bmesh.ops.triangulate(bm, faces=bm.faces[:])
 for _ in range(8):
-    big = [f for f in bm.faces if max(e.calc_length() for e in f.edges) > 3.4]
+    big = [f for f in bm.faces if max(e.calc_length() for e in f.edges) > 9.0]
     if not big:
         break
     es = list({e for f in big for e in f.edges})

@@ -133,7 +133,7 @@ def main():
         layer("m_asphalt", -0.15, road),
         layer("m_plaza", -0.12, sidewalk),
     ]
-    out = dict(profile=[[round(y - cy, 2), z] for y, z in PROFILE_MASTER_Y], layers=layers, trees=trees, edge=[[round(x, 2), round(y, 2)] for x, y in list(plate.exterior.coords)[:-1]], haze=400,
+    out = dict(profile=[[round(y - cy, 2), z] for y, z in PROFILE_MASTER_Y], layers=layers, trees=trees, edge=[[round(x, 2), round(y, 2)] for x, y in list(plate.exterior.coords)[:-1]], haze=700,
                footprints={k: [[round(x, 2), round(y, 2)] for x, y in list(v.exterior.coords)] for k, v in foot.items()})
     json.dump(out, open(a.out, "w"))
     print("trees", len(trees), "plate", [round(v) for v in plate.bounds], "layers", [(l["mat"], len(l["polys"])) for l in layers])

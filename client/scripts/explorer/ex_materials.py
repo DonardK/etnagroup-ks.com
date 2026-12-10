@@ -163,7 +163,7 @@ def _lawn():
     tint.data_type = "RGBA"
     tint.blend_type = "MULTIPLY"
     tint.inputs[0].default_value = 1.0
-    tint.inputs[7].default_value = (0.70, 0.92, 0.48, 1)
+    tint.inputs[7].default_value = (0.60, 0.80, 0.50, 1)
     nt.links.new(m2.outputs[2], tint.inputs[6])
     nt.links.new(tint.outputs[2], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = 0.95
@@ -179,7 +179,7 @@ def get(name):
     if name == "m_render":
         m = _principled(name, "white_stucco", 2.0, tint=(0.80, 0.68, 0.54, 1), rough_mul=1.0, normal=0.5)
     elif name == "m_brick":      # warm tan facing brick like the project renders
-        m = _principled(name, "brick_wall_09", 1.6, hsv=(0.5, 0.62, 0.93), tint=(0.90, 0.70, 0.52, 1), normal=0.9)
+        m = _principled(name, "brick_wall_09", 1.6, hsv=(0.5, 0.72, 0.92), tint=(0.94, 0.72, 0.46, 1), normal=0.9)
     elif name == "m_anthracite":
         m = _principled(name, None, color=(0.04, 0.04, 0.043, 1), rough=0.65, metal=0.0)
     elif name == "m_frame":
