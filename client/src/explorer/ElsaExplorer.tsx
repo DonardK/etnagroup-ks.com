@@ -1,4 +1,4 @@
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useDragControls } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useExplorerLanguage } from './strings'
@@ -22,6 +22,8 @@ type Status = 'loading' | 'ready' | 'nowebgl' | 'error'
 const PANEL_W = 320
 const CARD_W = 360
 const GAP = 12
+/** Phone unit sheet: the peek (handle, title, area, two buttons) is about this tall; the camera keeps the unit above it. */
+const SHEET_PEEK_H = 176
 
 const bounds = filterBounds(explorerData.units)
 const BASE_PATH = '/elsa-3d'
@@ -51,6 +53,9 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
   const [filter, setFilter] = useState<UnitFilter>(() => defaultFilter(bounds))
   const [panelOpen, setPanelOpen] = useState(() => !unitId && !window.matchMedia(COMPACT_QUERY).matches)
   const [toast, setToast] = useState<string | null>(null)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const sheetDrag = useDragControls()
+  const sheetDragged = useRef(false) // a drag that ends over the handle must not also count as a tap
 
   const poster = phone ? explorerData.assets.posterSmall : explorerData.assets.poster
   const hasNight = !!explorerData.assets.night
@@ -65,6 +70,8 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
     [navigate, compact],
   )
   const deselect = useCallback(() => navigate(BASE_PATH, { replace: true }), [navigate])
+
+  useEffect(() => setSheetOpen(false), [selected?.id])
 
   useEffect(() => {
     if (unitId && !selected) navigate(BASE_PATH, { replace: true }) // unknown id: overview
@@ -144,9 +151,9 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
       left: !compact && showPanel ? PANEL_W + GAP : 0,
       right: !compact && showCard ? CARD_W + GAP : 0,
       top: 40,
-      bottom: compact && showCard ? Math.round(h * 0.38) : 0,
+      bottom: compact && showCard ? (sheetOpen ? Math.round(h * 0.5) : SHEET_PEEK_H) : 0,
     })
-  }, [engine, compact, showPanel, showCard])
+  }, [engine, compact, showPanel, showCard, sheetOpen])
 
   // ---- hint ----------------------------------------------------------------------------------
   useEffect(() => {
@@ -353,12 +360,35 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className={
                     compact
-                      ? 'ex-glass absolute inset-x-0 bottom-0 z-40 flex max-h-[46dvh] flex-col rounded-t-3xl pb-[env(safe-area-inset-bottom)]'
+                      ? `ex-glass absolute inset-x-0 bottom-0 z-40 flex flex-col rounded-t-3xl pb-[env(safe-area-inset-bottom)] ${sheetOpen ? 'max-h-[58dvh]' : ''}`
                       : 'ex-glass absolute z-30 flex flex-col rounded-3xl'
                   }
+                  {...(compact
+                    ? {
+                        drag: 'y' as const,
+                        dragControls: sheetDrag,
+                        dragListener: false,
+                        dragConstraints: { top: 0, bottom: 0 },
+                        dragElastic: { top: 0.12, bottom: 0.3 },
+                        onDragStart: () => {
+                          sheetDragged.current = true
+                        },
+                        onDragEnd: (_: unknown, info: { offset: { y: number }; velocity: { y: number } }) => {
+                          window.setTimeout(() => (sheetDragged.current = false), 60)
+                          if (info.offset.y < -36 || info.velocity.y < -450) setSheetOpen(true)
+                          else if (info.offset.y > 36 || info.velocity.y > 450) setSheetOpen(false)
+                        },
+                      }
+                    : {})}
                   style={compact ? undefined : { right: 'var(--ex-right)', top: 'var(--ex-top)', bottom: 'var(--ex-bottom)', width: CARD_W, maxHeight: 'calc(100% - var(--ex-top) - var(--ex-bottom))', height: 'fit-content' }}
                 >
-                  <UnitCard unit={selected} onClose={deselect} onBalcony={enterBalcony} onShare={share} />
+                  <UnitCard
+                    unit={selected}
+                    onClose={deselect}
+                    onBalcony={enterBalcony}
+                    onShare={share}
+                    sheet={compact ? { open: sheetOpen, onToggle: () => !sheetDragged.current && setSheetOpen((o) => !o), onDragStart: (e) => sheetDrag.start(e) } : undefined}
+                  />
                 </motion.aside>
               )}
             </AnimatePresence>

@@ -69,6 +69,9 @@ export type ExplorerStrings = {
     backToBuilding: string
     backToUnit: string
     close: string
+    sheetExpand: string
+    sheetCollapse: string
+    details: string
   }
   balconyHint: string
 }
@@ -139,6 +142,9 @@ const sq: ExplorerStrings = {
     backToBuilding: 'Kthehu te ndërtesa',
     backToUnit: 'Kthehu te banesa',
     close: 'Mbyll kartën',
+    sheetExpand: 'Hap kartën e banesës',
+    sheetCollapse: 'Mbyll detajet',
+    details: 'Detajet',
   },
   balconyHint: 'Tërhiqni për të parë përreth',
 }
@@ -209,6 +215,9 @@ const en: ExplorerStrings = {
     backToBuilding: 'Back to the building',
     backToUnit: 'Back to the apartment',
     close: 'Close card',
+    sheetExpand: 'Expand the apartment card',
+    sheetCollapse: 'Collapse details',
+    details: 'Details',
   },
   balconyHint: 'Drag to look around',
 }
@@ -279,6 +288,9 @@ const de: ExplorerStrings = {
     backToBuilding: 'Zurück zum Gebäude',
     backToUnit: 'Zurück zur Wohnung',
     close: 'Karte schließen',
+    sheetExpand: 'Wohnungskarte öffnen',
+    sheetCollapse: 'Details einklappen',
+    details: 'Details',
   },
   balconyHint: 'Ziehen, um sich umzusehen',
 }
