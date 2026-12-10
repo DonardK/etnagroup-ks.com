@@ -44,6 +44,17 @@ const sq = {
     bedroom: (n: number) => (n === 1 ? '1 dhomë gjumi' : `${n} dhoma gjumi`),
     orUseAi: 'Ose bisedoni me asistentin tonë AI për rekomandime të personalizuara.',
   },
+  explorerTeaser: {
+    eyebrow: 'Eksploro në 3D',
+    title: 'Elsa Residence në 3D',
+    body: 'Rrotulloni ndërtesën, filtroni banesat sipas dhomave, sipërfaqes dhe katit, hyni brenda dhe hapni turin 360°.',
+    cta: 'Eksploro Elsa në 3D',
+    blockTitle: (name: string) => `Shihni ${name} në modelin 3D`,
+    blockBody: 'Gjeni banesën tuaj në ndërtesë dhe hyni brenda saj.',
+    blockCta: 'Hap modelin 3D',
+    seeIn3d: 'Shiko në 3D',
+    seeManyIn3d: (n: number) => `Shiko ${n} banesa në 3D`,
+  },
   chat: {
     promo:
       'Gjeje banesën ideale në 30 sekonda me Ndihmësin tonë të avancuar AI',
@@ -384,6 +395,17 @@ const en = {
     viewPlan: 'View Floor Plan',
     bedroom: (n: number) => (n === 1 ? '1 bedroom' : `${n} bedrooms`),
     orUseAi: 'Or chat with our AI assistant for personalized recommendations.',
+  },
+  explorerTeaser: {
+    eyebrow: 'Explore in 3D',
+    title: 'Elsa Residence in 3D',
+    body: 'Rotate the building, filter apartments by rooms, area and floor, step inside and open the 360° tour.',
+    cta: 'Explore Elsa in 3D',
+    blockTitle: (name: string) => `See ${name} in the 3D model`,
+    blockBody: 'Find your apartment in the building and step inside it.',
+    blockCta: 'Open the 3D model',
+    seeIn3d: 'See in 3D',
+    seeManyIn3d: (n: number) => `See ${n} apartments in 3D`,
   },
   chat: {
     promo: 'Find your ideal apartment in 30 seconds with our advanced AI assistant',
@@ -728,6 +750,17 @@ const de = {
     orUseAi:
       'Oder chatten Sie mit unserem KI-Assistenten für personalisierte Empfehlungen.',
   },
+  explorerTeaser: {
+    eyebrow: 'In 3D entdecken',
+    title: 'Elsa Residence in 3D',
+    body: 'Gebäude drehen, Wohnungen nach Zimmern, Fläche und Etage filtern, hineingehen und die 360°-Tour öffnen.',
+    cta: 'Elsa in 3D entdecken',
+    blockTitle: (name: string) => `${name} im 3D-Modell ansehen`,
+    blockBody: 'Finden Sie Ihre Wohnung im Gebäude und gehen Sie hinein.',
+    blockCta: '3D-Modell öffnen',
+    seeIn3d: 'In 3D ansehen',
+    seeManyIn3d: (n: number) => `${n} Wohnungen in 3D ansehen`,
+  },
   chat: {
     promo:
       'Finden Sie Ihre Traumwohnung in 30 Sekunden mit unserem fortschrittlichen KI-Assistenten',
@@ -1068,6 +1101,17 @@ export type TranslationTree = {
     viewPlan: string
     bedroom: (n: number) => string
     orUseAi: string
+  }
+  explorerTeaser: {
+    eyebrow: string
+    title: string
+    body: string
+    cta: string
+    blockTitle: (name: string) => string
+    blockBody: string
+    blockCta: string
+    seeIn3d: string
+    seeManyIn3d: (n: number) => string
   }
   chat: {
     promo: string

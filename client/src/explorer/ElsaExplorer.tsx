@@ -1,6 +1,6 @@
 import { AnimatePresence, MotionConfig, motion, useDragControls } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useExplorerLanguage } from './strings'
 import { explorerData, SHARE_BASE, getUnit } from './data'
 import { ExplorerEngine, webglAvailable, type BusyKind, type Mode } from './engine'
@@ -28,10 +28,25 @@ const SHEET_PEEK_H = 176
 const bounds = filterBounds(explorerData.units)
 const BASE_PATH = '/elsa-3d'
 
+/**
+ * Starting filter from the page link (used by the "see it in 3D" links on the block pages):
+ * ?block=A or ?block=B,C limits the blocks, ?area=74.4 shows only units of exactly that area.
+ * Unknown blocks and areas that no unit has are ignored, so a stale link still opens the overview.
+ */
+const initialFilter = (search: string): UnitFilter => {
+  const base = defaultFilter(bounds)
+  const params = new URLSearchParams(search)
+  const blocks = (params.get('block') ?? '').split(',').filter((b) => bounds.blocks.includes(b))
+  const area = Number(params.get('area'))
+  const areaKnown = Number.isFinite(area) && explorerData.units.some((u) => u.area === area)
+  return { ...base, blocks, ...(areaKnown ? { areaMin: area, areaMax: area } : {}) }
+}
+
 export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
   const { t } = useExplorerLanguage()
   const ex = t.explorer
   const navigate = useNavigate()
+  const { search } = useLocation()
   const hostRef = useRef<HTMLDivElement>(null)
   const pointer = useRef({ x: 0, y: 0 })
   const [engine, setEngine] = useState<ExplorerEngine | null>(null)
@@ -50,7 +65,7 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
   const [hoverId, setHoverId] = useState<string | null>(null)
   const [interacted, setInteracted] = useState(false)
   const [hintGone, setHintGone] = useState(false)
-  const [filter, setFilter] = useState<UnitFilter>(() => defaultFilter(bounds))
+  const [filter, setFilter] = useState<UnitFilter>(() => initialFilter(search))
   const [panelOpen, setPanelOpen] = useState(() => !unitId && !window.matchMedia(COMPACT_QUERY).matches)
   const [toast, setToast] = useState<string | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)

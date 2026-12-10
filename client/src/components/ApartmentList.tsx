@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { useLanguage } from '../i18n/LanguageContext'
 import { pdfUrl } from '../utils/assetUrl'
 import { getTourByPdfPath, tourAsset, tourPath } from '../data/tours'
+import { CUBE_PATH, ElsaExplorerTeaser } from './ElsaExplorerTeaser'
+import type { ExplorerLink } from '../explorer/unitLinks'
 
 const TOUR_ICON_PATH =
   'M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4-9-1.8-9-4z'
@@ -22,6 +24,8 @@ interface ApartmentListProps {
   backLink: string
   backLabel: string
   apartments: Apartment[]
+  /** Elsa block pages only: a 3D explorer teaser, and per-layout deep links where the explorer has matching units. */
+  explorer?: { block: string; linkFor: (pdfPath: string) => ExplorerLink | null }
 }
 
 export const ApartmentList = ({
@@ -30,6 +34,7 @@ export const ApartmentList = ({
   backLink,
   backLabel,
   apartments,
+  explorer,
 }: ApartmentListProps) => {
   const { t } = useLanguage()
 
@@ -58,11 +63,29 @@ export const ApartmentList = ({
           <p className="mb-10 text-lg text-[#657432]/70">{subtitle}</p>
         )}
 
+        {explorer && (
+          <div className="mt-8">
+            <ElsaExplorerTeaser variant="block" block={explorer.block} />
+          </div>
+        )}
+
         <div className="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {apartments.map((apt, i) => {
             const tour = getTourByPdfPath(apt.pdfPath)
             const pdfHref = encodeURI(pdfUrl(apt.pdfPath))
             const cover = tour?.rooms[0]
+            const link3d = explorer?.linkFor(apt.pdfPath) ?? null
+            const link3dEl = link3d && (
+              <Link
+                to={link3d.to}
+                className="flex items-center justify-center gap-2 rounded-xl border border-[#657432]/30 bg-transparent px-4 py-2.5 text-sm font-semibold text-[#657432] transition-all hover:border-[#657432]/60 hover:bg-[#657432]/10 active:scale-[0.97]"
+              >
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d={CUBE_PATH} />
+                </svg>
+                {link3d.count > 1 ? t.explorerTeaser.seeManyIn3d(link3d.count) : t.explorerTeaser.seeIn3d}
+              </Link>
+            )
             return (
               <motion.div
                 key={apt.pdfPath}
@@ -140,19 +163,23 @@ export const ApartmentList = ({
                         </svg>
                         {t.home.viewPlan}
                       </a>
+                      {link3dEl}
                     </div>
                   ) : (
-                    <a
-                      href={pdfHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#657432] px-4 py-2.5 text-sm font-semibold text-[#F8F2DD] transition-all hover:bg-[#657432]/85 active:scale-[0.97]"
-                    >
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={PDF_ICON_PATH} />
-                      </svg>
-                      {t.home.viewPlan}
-                    </a>
+                    <div className="mt-4 flex flex-col gap-2">
+                      <a
+                        href={pdfHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 rounded-xl bg-[#657432] px-4 py-2.5 text-sm font-semibold text-[#F8F2DD] transition-all hover:bg-[#657432]/85 active:scale-[0.97]"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={PDF_ICON_PATH} />
+                        </svg>
+                        {t.home.viewPlan}
+                      </a>
+                      {link3dEl}
+                    </div>
                   )}
                 </div>
               </motion.div>

@@ -6,6 +6,7 @@ import { responsiveImage } from '../utils/media'
 import { useLanguage } from '../i18n/LanguageContext'
 import { buildingCountLabel, localizeGroup } from '../i18n/labels'
 import { getProjectTours, tourAsset, tourPath } from '../data/tours'
+import { ElsaExplorerTeaser } from '../components/ElsaExplorerTeaser'
 import { ElsaResidenceBuildingMap } from '../components/ElsaResidenceBuildingMap'
 import { TianiResidenceBuildingMap } from '../components/TianiResidenceBuildingMap'
 import { TaraResidenceBuildingMap } from '../components/TaraResidenceBuildingMap'
@@ -193,6 +194,14 @@ export const ProjectDetail = () => {
                 )
               })}
             </div>
+          </div>
+        </section>
+      )}
+
+      {project.id === 'elsa' && (
+        <section className="bg-[#F8F2DD] pt-16">
+          <div className="mx-auto max-w-7xl px-4">
+            <ElsaExplorerTeaser />
           </div>
         </section>
       )}

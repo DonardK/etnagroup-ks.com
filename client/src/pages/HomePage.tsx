@@ -15,6 +15,7 @@ import { HomeStructuredData } from '../components/seo/SeoHead'
 import { useLanguage } from '../i18n/LanguageContext'
 import { getLocalizedProject } from '../data/projects'
 import { getProjectTours } from '../data/tours'
+import { ElsaExplorerTeaser } from '../components/ElsaExplorerTeaser'
 
 /** Two columns inside max-w-7xl (px-4, gap-8) from md up; full width below. */
 const CARD_IMAGE_SIZES = '(min-width: 1280px) 608px, (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 32px)'
@@ -115,6 +116,12 @@ export const HomePage = () => {
       </section>
 
       <FlatSelector />
+
+      <section className="pt-20">
+        <div className="mx-auto max-w-7xl px-4">
+          <ElsaExplorerTeaser />
+        </div>
+      </section>
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4">
