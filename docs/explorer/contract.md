@@ -106,7 +106,8 @@ floor. The web side places it at `offset`.
   ],
   "units": [
     {
-      "id": "A-3-04",              // <block>-<lvl>-<nn>, unique, also the share-link slug
+      "id": "A12",                 // the unit number printed on the plans (e.g. A12, B31); unique, also the share-link slug.
+                                   // Only a unit with no printed number gets <block>-<lvl>-<nn>.
       "block": "A",
       "lvl": 3,
       "type": "A-74.4",            // layout type: units with the same type share a layout
