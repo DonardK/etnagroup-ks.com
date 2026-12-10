@@ -73,7 +73,7 @@ export const monthOf = (ts: number): string => new Date(ts).toISOString().slice(
 
 // --- Path classification ------------------------------------------------------------------------
 
-export type PageType = 'tour' | 'listing' | 'project' | 'home' | 'other'
+export type PageType = 'tour' | 'listing' | 'project' | 'home' | 'explorer' | 'other'
 
 export interface PathInfo {
   pageType: PageType
@@ -122,6 +122,11 @@ export const classifyPath = (rawPath: string): PathInfo => {
 
   for (const [re, project] of LISTING_RES) {
     if (re.test(lower)) return { pageType: 'listing', project, tour: null, room: null }
+  }
+
+  // 3D explorer: /elsa-3d and /elsa-3d/<unitId>. One visit is one page view; its path is the last unit opened.
+  if (lower === '/elsa-3d' || lower.startsWith('/elsa-3d/')) {
+    return { pageType: 'explorer', project: 'elsa', tour: null, room: null }
   }
 
   const proj = /^\/projektet\/([^/]+)$/.exec(lower)

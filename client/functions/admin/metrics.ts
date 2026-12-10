@@ -27,6 +27,10 @@ interface MonthStats {
   engTourN: number
   engListingAvg: number | null
   engListingN: number
+  explorerViews: number
+  explorerUnitViews: number
+  engExplorerAvg: number | null
+  engExplorerN: number
   roomsTotal: number
   avgRooms: number | null
   clicks: Record<string, { after: number; none: number }>
@@ -46,6 +50,7 @@ interface Data {
   stats: Map<string, MonthStats>
   topTours: Ranked[]
   topRooms: Ranked[]
+  topUnits: Ranked[]
   countries: Ranked[]
   devices: Ranked[]
 }
@@ -69,16 +74,19 @@ const ROOMS_ALL_FOR_MONTH = `
   SELECT tour, room FROM events WHERE month = ?1 AND type = 'room' AND tour IS NOT NULL AND room IS NOT NULL`
 
 const loadData = async (db: D1Database, selectedMonth: string): Promise<Data> => {
-  const [monthsR, viewsR, tourSessR, engR, roomsR, evR, topToursR, topRoomsR, countriesR, devicesR] = await db.batch<Row>([
+  const [monthsR, viewsR, tourSessR, engR, roomsR, evR, topToursR, topRoomsR, countriesR, devicesR, topUnitsR] = await db.batch<Row>([
     db.prepare('SELECT month FROM pageviews UNION SELECT month FROM events ORDER BY month DESC'),
     db.prepare(
-      `SELECT month, COUNT(*) AS total, COALESCE(SUM(page_type = 'tour'), 0) AS tour, COUNT(DISTINCT sid) AS sessions
+      `SELECT month, COUNT(*) AS total, COALESCE(SUM(page_type = 'tour'), 0) AS tour,
+         COALESCE(SUM(page_type = 'explorer'), 0) AS explorer,
+         COALESCE(SUM(page_type = 'explorer' AND path <> '/elsa-3d'), 0) AS explorer_unit,
+         COUNT(DISTINCT sid) AS sessions
        FROM pageviews GROUP BY month`,
     ),
     db.prepare(`SELECT month, COUNT(DISTINCT sid) AS n FROM pageviews WHERE page_type = 'tour' GROUP BY month`),
     db.prepare(
       `SELECT month, page_type, AVG(engaged_s) AS avg_s, COUNT(*) AS n FROM pageviews
-       WHERE engaged_s > 0 AND page_type IN ('tour', 'listing') GROUP BY month, page_type`,
+       WHERE engaged_s > 0 AND page_type IN ('tour', 'listing', 'explorer') GROUP BY month, page_type`,
     ),
     db.prepare(`SELECT month, COUNT(*) AS n FROM (${ROOMS_DISTINCT}) GROUP BY month`),
     db.prepare(
@@ -104,6 +112,13 @@ const loadData = async (db: D1Database, selectedMonth: string): Promise<Data> =>
       .prepare(
         `SELECT device AS k, COUNT(DISTINCT sid) AS n FROM pageviews WHERE month = ?1
          GROUP BY device ORDER BY n DESC, device`,
+      )
+      .bind(selectedMonth),
+    // explorer page views keep the path of the last unit opened (/elsa-3d/<unitId>)
+    db
+      .prepare(
+        `SELECT path AS k, COUNT(*) AS n FROM pageviews WHERE month = ?1 AND page_type = 'explorer' AND path <> '/elsa-3d'
+         GROUP BY path ORDER BY n DESC, path LIMIT 10`,
       )
       .bind(selectedMonth),
   ])
@@ -152,6 +167,10 @@ const loadData = async (db: D1Database, selectedMonth: string): Promise<Data> =>
       engTourN: Number(eng('tour')?.n ?? 0),
       engListingAvg: eng('listing') ? Number(eng('listing')!.avg_s) : null,
       engListingN: Number(eng('listing')?.n ?? 0),
+      explorerViews: Number(v?.explorer ?? 0),
+      explorerUnitViews: Number(v?.explorer_unit ?? 0),
+      engExplorerAvg: eng('explorer') ? Number(eng('explorer')!.avg_s) : null,
+      engExplorerN: Number(eng('explorer')?.n ?? 0),
       roomsTotal,
       avgRooms: tourSessions ? roomsTotal / tourSessions : null,
       clicks,
@@ -167,6 +186,7 @@ const loadData = async (db: D1Database, selectedMonth: string): Promise<Data> =>
     stats,
     topTours: topToursR.results.map((r) => ({ label: tourLabel(String(r.k)), n: Number(r.n) })),
     topRooms: topRoomsR.results.map((r) => ({ label: tourRoomLabel(String(r.tour), String(r.room)), n: Number(r.n) })),
+    topUnits: topUnitsR.results.map((r) => ({ label: String(r.k).replace(/^\/elsa-3d\//i, ''), n: Number(r.n) })),
     countries: countriesR.results.map((r) => ({ label: r.k ? String(r.k) : 'Unknown', n: Number(r.n) })),
     devices: devicesR.results.map((r) => ({ label: r.k ? String(r.k) : 'Unknown', n: Number(r.n) })),
   }
@@ -177,7 +197,8 @@ const emptyStats = (month: string): MonthStats => {
   for (const kind of CLICK_KINDS) clicks[kind] = { after: 0, none: 0 }
   return {
     month, totalViews: 0, tourViews: 0, tourSharePct: null, sessions: 0, tourSessions: 0, otherSessions: 0,
-    engTourAvg: null, engTourN: 0, engListingAvg: null, engListingN: 0, roomsTotal: 0, avgRooms: null,
+    engTourAvg: null, engTourN: 0, engListingAvg: null, engListingN: 0,
+    explorerViews: 0, explorerUnitViews: 0, engExplorerAvg: null, engExplorerN: 0, roomsTotal: 0, avgRooms: null,
     clicks, enqAfter: 0, enqNone: 0, rateTourPct: null, rateOtherPct: null,
   }
 }
@@ -218,6 +239,7 @@ const monthlyCsv = (data: Data): string => {
   const header = [
     'month', 'total_views', 'tour_views', 'tour_share_pct', 'sessions', 'tour_sessions',
     'avg_engaged_tour_s', 'avg_engaged_listing_s', 'avg_rooms_per_tour_session',
+    'explorer_views', 'explorer_views_with_unit', 'avg_engaged_explorer_s',
     ...CLICK_KINDS.flatMap((k) => [`${k}_clicks_after_tour`, `${k}_clicks_no_tour`]),
     'enquiries_after_tour', 'enquiries_no_tour', 'enquiry_rate_tour_sessions_pct', 'enquiry_rate_other_sessions_pct',
   ]
@@ -228,6 +250,7 @@ const monthlyCsv = (data: Data): string => {
       csvLine([
         s.month, s.totalViews, s.tourViews, round(s.tourSharePct, 1), s.sessions, s.tourSessions,
         round(s.engTourAvg, 0), round(s.engListingAvg, 0), round(s.avgRooms, 2),
+        s.explorerViews, s.explorerUnitViews, round(s.engExplorerAvg, 0),
         ...CLICK_KINDS.flatMap((k) => [s.clicks[k].after, s.clicks[k].none]),
         s.enqAfter, s.enqNone, round(s.rateTourPct, 1), round(s.rateOtherPct, 1),
       ]),
@@ -240,6 +263,7 @@ const topCsv = (data: Data, month: string): string => {
   const lines = [csvLine(['month', 'list', 'rank', 'label', 'views'])]
   data.topTours.forEach((r, i) => lines.push(csvLine([month, 'apartment', i + 1, r.label, r.n])))
   data.topRooms.forEach((r, i) => lines.push(csvLine([month, 'room', i + 1, r.label, r.n])))
+  data.topUnits.forEach((r, i) => lines.push(csvLine([month, 'explorer_unit', i + 1, r.label, r.n])))
   return lines.join('\r\n') + '\r\n'
 }
 
@@ -295,7 +319,7 @@ const renderHtml = (data: Data, month: string, hasMonthData: boolean): string =>
     const x = data.stats.get(m)!
     return [
       m, String(x.totalViews), String(x.tourViews), pct(x.tourSharePct), String(x.sessions), String(x.tourSessions),
-      mmss(x.engTourAvg), mmss(x.engListingAvg), num(x.avgRooms),
+      mmss(x.engTourAvg), mmss(x.engListingAvg), mmss(x.engExplorerAvg), String(x.explorerViews), num(x.avgRooms),
       String(x.enqAfter), String(x.enqNone), pct(x.rateTourPct), pct(x.rateOtherPct),
     ]
   })
@@ -324,6 +348,8 @@ const renderHtml = (data: Data, month: string, hasMonthData: boolean): string =>
 <div class="card"><b>${s.sessions}</b><span>sessions (visits)</span></div>
 <div class="card"><b>${s.tourSessions}</b><span>sessions that viewed a tour</span></div>
 <div class="card"><b>${num(s.avgRooms)}</b><span>avg rooms per tour session</span></div>
+<div class="card"><b>${s.explorerViews}</b><span>3D explorer visits (/elsa-3d)</span></div>
+<div class="card"><b>${s.explorerUnitViews}</b><span>explorer visits that opened a unit</span></div>
 </div>
 
 <h2>Enquiry rate per session</h2>
@@ -340,6 +366,7 @@ ${table(
     [
       ['Tour pages', mmss(s.engTourAvg), String(s.engTourN)],
       ['Listing pages', mmss(s.engListingAvg), String(s.engListingN)],
+      ['3D explorer', mmss(s.engExplorerAvg), String(s.engExplorerN)],
     ],
   )}
 <p class="muted">Engaged time = seconds the tab was visible, capped at 30 minutes. Only views with a time above 0 are averaged.</p>
@@ -357,6 +384,9 @@ ${rankedTable('Apartment', data.topTours)}
 <h2>Top rooms (room views)</h2>
 ${rankedTable('Room', data.topRooms)}
 
+<h2>Top 3D explorer units</h2>
+${rankedTable('Unit (last one opened per visit)', data.topUnits)}
+
 <h2>Visitors</h2>
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
 <div>${data.countries.length ? table(['Country (sessions)', 'Sessions'], data.countries.map((c) => [c.label, String(c.n)])) : '<p class="muted">No data.</p>'}</div>
@@ -366,7 +396,7 @@ ${rankedTable('Room', data.topRooms)}
 <h2 id="all">All months</h2>
 ${allRows.length
     ? table(
-        ['Month', 'Views', 'Tour views', 'Tour share', 'Sessions', 'Tour sessions', 'Eng. tour', 'Eng. listing', 'Rooms / tour session', 'Enq. after tour', 'Enq. no tour', 'Rate tour sessions', 'Rate other sessions'],
+        ['Month', 'Views', 'Tour views', 'Tour share', 'Sessions', 'Tour sessions', 'Eng. tour', 'Eng. listing', 'Eng. explorer', 'Explorer visits', 'Rooms / tour session', 'Enq. after tour', 'Enq. no tour', 'Rate tour sessions', 'Rate other sessions'],
         allRows,
       )
     : '<p class="muted">No data yet.</p>'}

@@ -28,6 +28,7 @@ export const init = (sid: string, uid: () => string) => {
     const s = Math.min(Math.floor((acc + (t0 ? Date.now() - t0 : 0)) / 1000), 1800)
     if (pv && s > sent) send({ t: 'time', sid, pv, s: (sent = s) })
   }
+  const isExplorer = (p: string) => p === '/elsa-3d' || p.startsWith('/elsa-3d/')
   const parse = (p: string) => {
     const m = /^\/360\/([^/]+)(?:\/([^/]+))?/.exec(p)
     tour = m ? m[1] : ''
@@ -76,6 +77,7 @@ export const init = (sid: string, uid: () => string) => {
   return (p: string, replace: boolean) => {
     if (p === path) return
     const prev = tour
+    const prevPath = path
     const prevRoom = room
     parse(p)
     if (pv && tour && tour === prev) {
@@ -83,6 +85,10 @@ export const init = (sid: string, uid: () => string) => {
       path = p
       if (room && room !== prevRoom) send({ t: 'room', sid, pv, path })
       else room = prevRoom
+    } else if (pv && isExplorer(prevPath) && isExplorer(p)) {
+      // picking a unit in the 3D explorer: same page view, the stored path becomes the last unit opened
+      path = p
+      view()
     } else if (replace && pv) {
       // redirect: same page view, new path
       path = p
