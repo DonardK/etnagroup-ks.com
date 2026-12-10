@@ -69,6 +69,8 @@ export default defineConfig(({ command }) => ({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
+    // vendor-three (~675 kB, 170 kB gzip) is loaded only by the lazy /elsa-3d route, never by the home page.
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         // Long-term caching: framework code changes rarely, so keep it out of the app chunk —
@@ -82,6 +84,9 @@ export default defineConfig(({ command }) => ({
           if (/[\\/]node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) {
             return 'vendor-motion'
           }
+          // three.js is only used by the lazy /elsa-3d chunk; its own file keeps it cached across app deploys.
+          // Add-ons (GLTFLoader, OrbitControls, meshopt decoder) live in three/examples and stay in this chunk too.
+          if (/[\\/]node_modules[\\/]three[\\/]/.test(id)) return 'vendor-three'
           return undefined
         },
       },
