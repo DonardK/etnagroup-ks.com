@@ -84,7 +84,7 @@ def main():
     ap.add_argument("--work", required=True)
     ap.add_argument("--public", default=os.path.join(CLIENT, "public", "explorer", "elsa"))
     ap.add_argument("--json", default=os.path.join(CLIENT, "src", "data", "explorer.generated.json"))
-    ap.add_argument("--north", default="0,-1")
+    ap.add_argument("--north", default="-0.922,-0.387")
     ap.add_argument("--real", action="store_true")
     ap.add_argument("--skip-glb", action="store_true")
     a = ap.parse_args()
