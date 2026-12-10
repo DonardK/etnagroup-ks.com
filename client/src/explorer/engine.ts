@@ -953,16 +953,37 @@ export class ExplorerEngine {
     return out
   }
 
+  /**
+   * Exterior shells (facade, roof) of every block except `exceptBlock` that are currently shown.
+   * They hide unit volumes behind them; the unit's own block is skipped, because its pick volume sits
+   * just inside its own facade and balconies, so that shell must stay "transparent" to picking.
+   */
+  private occluders(exceptBlock: string): Object3D[] {
+    if (!this.asset) return []
+    const out: Object3D[] = []
+    for (const f of this.asset.fadables) {
+      if (f.block !== exceptBlock && f.root.visible && f.cur >= 0.5) out.push(f.root)
+    }
+    return out
+  }
+
+  /** Only the nearest thing under the pointer counts: a unit hidden behind another building is not picked. */
   private pickAt(clientX: number, clientY: number): string | null {
     const rect = this.canvas.getBoundingClientRect()
     const ndc = new Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -(((clientY - rect.top) / rect.height) * 2 - 1))
     this.raycaster.setFromCamera(ndc, this.camera)
-    const hits = this.raycaster.intersectObjects(this.pickCandidates(), true)
-    for (const hit of hits) {
-      const id = hit.object.userData.unitId as string | undefined
-      if (id) return id
-    }
-    return null
+    // Pick volumes are cheap (low poly). The facades are not, so they are tested only when a unit was hit,
+    // and only up to that hit's distance.
+    const hit = this.raycaster.intersectObjects(this.pickCandidates(), true).find((h) => h.object.userData.unitId !== undefined)
+    if (!hit) return null
+    const id = hit.object.userData.unitId as string
+    const block = this.data.units.find((u) => u.id === id)?.block
+    if (block === undefined) return id
+    const far = this.raycaster.far
+    this.raycaster.far = hit.distance - 0.05
+    const blocked = this.raycaster.intersectObjects(this.occluders(block), true).length > 0
+    this.raycaster.far = far
+    return blocked ? null : id
   }
 
   private setHover(id: string | null) {
