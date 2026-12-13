@@ -151,6 +151,10 @@ Rules:
   because B, C and D rise from a podium. There are no `ext_<B>_-1` nodes.
 - Block levels are in site metres: A's ground floor is y = 0; the BCD file's storeys sit 8 m higher (its ground floor is at y = 8),
   because the note on A's plan says A's ground-floor plateau is level with basement -2 of B, C and D.
+- Blloku A stands where the site plan printed on the sales PDFs puts it: on its own plot in front of B, its long side on the street.
+  The A file holds the building turned 90 degrees and off its plot, so `client/scripts/explorer/ex_place.py` turns and moves it
+  (one placement table for every pipeline step).
+- B, C and D units get their tour and room markers from `ex_fit_tours.py` (their tours were made after `ac_units.py` ran).
 - Every `ext_*` / `roof_*` node has up to four primitives in this order: baked atlas (`bk_*`, unlit), `glass_win`, `glass_lit`
   (identical to `glass_win` by day; warm and emissive at night) and `bk_flat` (flat colour floor tops). The night GLB has exactly
   the same node and primitive structure, so swapping materials by mesh name works.

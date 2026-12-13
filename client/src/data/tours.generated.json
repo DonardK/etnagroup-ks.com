@@ -835,9 +835,9 @@
      "yaw": 0,
      "x": 32.76,
      "y": 17.15,
-     "pano": "terrace.1e5ef59d.webp",
-     "preview": "terrace-preview.623ba5bf.webp",
-     "thumb": "terrace-thumb.2aeafc31.webp"
+     "pano": "terrace.f0672e47.webp",
+     "preview": "terrace-preview.3df2cd65.webp",
+     "thumb": "terrace-thumb.e2190b99.webp"
     }
    ]
   },
@@ -1202,7 +1202,7 @@
    "media": "elsa-l15",
    "area": 127.11,
    "planAspect": 0.4908,
-   "plan": "plan.2dffa43c.webp",
+   "plan": "plan.5ea13546.webp",
    "rooms": [
     {
      "id": "living",
@@ -2239,9 +2239,9 @@
      "yaw": 90,
      "x": 22.86,
      "y": 31.07,
-     "pano": "corridor.e5d6e898.webp",
-     "preview": "corridor-preview.b06bea03.webp",
-     "thumb": "corridor-thumb.fb0eaf27.webp"
+     "pano": "corridor.18a2f37a.webp",
+     "preview": "corridor-preview.c049615c.webp",
+     "thumb": "corridor-thumb.0b9049c8.webp"
     },
     {
      "id": "bathroom",
@@ -3533,9 +3533,9 @@
      "yaw": 90,
      "x": 22.86,
      "y": 31.07,
-     "pano": "corridor.e5d6e898.webp",
-     "preview": "corridor-preview.b06bea03.webp",
-     "thumb": "corridor-thumb.fb0eaf27.webp"
+     "pano": "corridor.18a2f37a.webp",
+     "preview": "corridor-preview.c049615c.webp",
+     "thumb": "corridor-thumb.0b9049c8.webp"
     },
     {
      "id": "bathroom",
