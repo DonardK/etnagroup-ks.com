@@ -93,9 +93,10 @@ def sky_image(src, night, poster=False):
     for i in range(1, 9):
         t = (9 - i) / 9.0 * 0.6
         out[h // 2 - i] = out[h // 2 - i] * (1 - t) + row * t
-    # the page mixes its fog colour in linear values into already encoded output, so fully fogged ground shows up
-    # darker than the colour it was given: the far ground band is the linear value of the horizon colour
-    below = row if poster else np.power(row, 2.2)
+    # fully fogged ground on the page shows the fog colour the page samples from this image (assets.ts horizonColor:
+    # rows 13-14 of a 64 x 32 copy), so the half below the horizon is that colour: no seam where the far ground plane
+    # ends. (The linear value used before matched by day only by chance; at night it left a black band.)
+    below = row if poster else out[h * 13 // 32:h * 15 // 32].reshape(-1, 3).mean(axis=0)
     out = np.where(up[..., None], out, below[None, None, :])
     return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
 
