@@ -1,5 +1,7 @@
 // 360° apartment tours. tours.generated.json is written by scripts/build_tours.py;
 // the panoramas live on R2 under tours/<tourId>/ (scripts/upload-media.mjs --only tours).
+// Blocks B/C/D tours share rendered layouts: `media` names the folder (tours/<media>/); tours without it use their id.
+// In dev the files are read from the local public/tours folder, so new tours work before any upload.
 import data from './tours.generated.json'
 import { apartmentCatalog, inferApartmentType, toApartment, type CatalogApartment } from './apartmentCatalog'
 import { assetUrl } from '../utils/assetUrl'
@@ -19,6 +21,8 @@ export interface TourRoom {
 export interface Tour {
   id: string
   pdfPath: string
+  /** Folder under tours/ holding the files, when shared between tours. Defaults to the tour id. */
+  media?: string
   area: number
   planAspect: number
   plan: string
@@ -50,7 +54,10 @@ export const getProjectTours = (projectId: string): Tour[] =>
 export const tourPath = (tour: Tour, roomId?: string): string =>
   `/360/${tour.id}${roomId ? `/${roomId}` : ''}`
 
-export const tourAsset = (tour: Tour, file: string): string => assetUrl(`tours/${tour.id}/${file}`)
+export const tourAsset = (tour: Tour, file: string): string => {
+  const path = `tours/${tour.media ?? tour.id}/${file}`
+  return import.meta.env.DEV ? `${import.meta.env.BASE_URL}${path}` : assetUrl(path)
+}
 
 /** Page that lists the tour's apartment block, e.g. /elsaresidence-bllokua. */
 export const tourListingPath = ({ apartment }: Tour): string => {
