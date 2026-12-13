@@ -2,7 +2,7 @@
 a raw GLB whose origin is the floor of that level.
 
 blender -b --factory-startup --python bake_interior.py -- --blend world.blend --block A --story 3 --raw units_A_raw.json \
-    --shift=-300,0 --centre 601,38 --name int-A-1-4 --out dir [--res 4096] [--samples 96]
+    --centre 601,38 --name int-A-1-4 --out dir [--res 4096] [--samples 96]
 
 Light comes from the day sky and sun through the facade openings (the facade of that level and a ceiling act as
 occluders and are not exported).
@@ -21,6 +21,7 @@ import mathutils
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ex_bake as K  # noqa: E402
 import ex_materials as M  # noqa: E402
+import ex_place as P  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 ap = argparse.ArgumentParser()
@@ -28,8 +29,6 @@ ap.add_argument("--blend", required=True)
 ap.add_argument("--block", required=True)
 ap.add_argument("--story", type=int, required=True)
 ap.add_argument("--raw", required=True)
-ap.add_argument("--shift", default="0,0")
-ap.add_argument("--zshift", type=float, default=0.0)
 ap.add_argument("--centre", required=True)
 ap.add_argument("--name", required=True)
 ap.add_argument("--out", required=True)
@@ -40,12 +39,18 @@ ap.add_argument("--az", type=float, default=235.0)
 ap.add_argument("--el", type=float, default=42.0)
 a = ap.parse_args(argv)
 B, S = a.block, a.story
-sx, sy = (float(v) for v in a.shift.split(","))
 cx, cy = (float(v) for v in a.centre.split(","))
+
+
+def site(x, y):
+    mx, my = P.xy(B, x, y)
+    return mx - cx, my - cy
+
+
 raw = json.load(open(a.raw))
 L = raw["levels"][str(S)]
-FLOOR, H = L["level"] + a.zshift, L["height"]
-inside = [[(x + sx - cx, y + sy - cy) for x, y in ring] for ring in L["inside"]]
+FLOOR, H = L["level"] + P.dz(B), L["height"]
+inside = [[site(x, y) for x, y in ring] for ring in L["inside"]]
 
 bpy.ops.wm.open_mainfile(filepath=a.blend)
 sc = bpy.context.scene
@@ -168,7 +173,7 @@ for (mx, my) in marks:
     ld.energy = 260
     ld.color = (1.0, 0.84, 0.66)
     lo = bpy.data.objects.new("lamp", ld)
-    lo.location = (mx + sx - cx, my + sy - cy, H - 0.55)
+    lo.location = (*site(mx, my), H - 0.55)
     lo.rotation_euler = (math.pi, 0, 0)
     sc.collection.objects.link(lo)
 

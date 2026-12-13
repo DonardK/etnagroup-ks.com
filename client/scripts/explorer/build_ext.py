@@ -2,9 +2,10 @@
 
 blender -b --factory-startup --threads 4 --python build_ext.py -- \
     --blend A_import.blend --classes classes_A.json --elements elements_A.json --block A \
-    --box 840,55,895,85 --shift -300,0 --out A_ext.blend
+    --box 840,55,895,85 --out A_ext.blend
 
-What it does (all coordinates stay in ArchiCAD master metres, Z up; the final centring happens in the export stage)
+What it does (all coordinates go to ArchiCAD master metres with ex_place.PLACE, Z up; the final centring happens in the
+export stage)
   * keeps only this block's wall/column/slab/window/door objects, drops furniture and everything else
   * joins them per level into  ext_<B>_<lvl>  (facade walls, columns, outer doors, window glass, slabs) and  roof_<B>
   * replaces the flat ArchiCAD colours by a small set of named PBR materials (m_render, m_brick, ...)
@@ -15,12 +16,17 @@ What it does (all coordinates stay in ArchiCAD master metres, Z up; the final ce
 import argparse
 import json
 import math
+import os
 import re
 import sys
 
 import bmesh
 import bpy
 import mathutils
+from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ex_place as P  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
@@ -29,15 +35,15 @@ ap.add_argument("--classes", required=True)
 ap.add_argument("--elements", required=True)
 ap.add_argument("--block", required=True)
 ap.add_argument("--box", required=True)
-ap.add_argument("--shift", default="0,0")
 ap.add_argument("--out", required=True)
 ap.add_argument("--roof-from", type=int, default=9, help="first storey index that belongs to the roof")
 ap.add_argument("--inside", help="units_<B>_raw.json with the interior footprint per storey (floor tops inside are not baked)")
 a = ap.parse_args(argv)
 BOX = [float(v) for v in a.box.split(",")]
-SHIFT = [float(v) for v in a.shift.split(",")]
-SHIFT += [0.0] * (3 - len(SHIFT))
 B = a.block
+ROT, SHIFT = P.PLACE[B][0], P.PLACE[B][1:]
+XF = mathutils.Matrix.Translation(SHIFT) @ mathutils.Matrix.Rotation(math.radians(ROT), 4, "Z")   # source -> master
+XF_INV = XF.inverted()
 
 # ArchiCAD material -> our material
 MAT = {
@@ -91,8 +97,7 @@ def prune_and_merge(objs, name):
     o.data.name = name
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     me = o.data
-    # shift to master coordinates
-    me.transform(mathutils.Matrix.Translation((SHIFT[0], SHIFT[1], SHIFT[2])))
+    me.transform(XF)   # to master coordinates
     # remap materials
     old = [s.material.name if s.material else None for s in o.material_slots]
     new_names = []
@@ -149,9 +154,14 @@ def flat_floor_tops(o, story):
         me.materials.append(mat("m_flat"))
     fi = [m.name for m in me.materials].index("m_flat")
     for p in me.polygons:
-        if p.normal.z > 0.9 and abs(p.center.z - SHIFT[2] - z0) < 0.12:
-            if any(point_in_poly(p.center.x - SHIFT[0], p.center.y - SHIFT[1], poly) for poly in polys):
+        c = XF_INV @ p.center          # back to the source file, where the unit footprints are
+        if p.normal.z > 0.9 and abs(c.z - z0) < 0.12:
+            if any(point_in_poly(c.x, c.y, poly) for poly in polys):
+                FLAT_ORIG[(o.name, p.index)] = me.materials[p.material_index].name
                 p.material_index = fi
+
+
+FLAT_ORIG = {}   # (object, polygon) -> material before m_flat; see the open-sky pass at the end
 
 
 def add_box(bm, c, s, ang=0.0, mi=0):
@@ -281,7 +291,9 @@ for s in sorted(k for k in set(frames) | set(rails) if k >= 0):
         scene.collection.objects.link(host)
     bmf, bmg = bmesh.new(), bmesh.new()
     for bb, thin, pfx in frames.get(s, []):
-        bb = [bb[0] + SHIFT[0], bb[1] + SHIFT[1], bb[2] + SHIFT[2], bb[3] + SHIFT[0], bb[4] + SHIFT[1], bb[5] + SHIFT[2]]
+        lo, hi = XF @ mathutils.Vector(bb[:3]), XF @ mathutils.Vector(bb[3:])
+        bb = [min(lo.x, hi.x), min(lo.y, hi.y), min(lo.z, hi.z), max(lo.x, hi.x), max(lo.y, hi.y), max(lo.z, hi.z)]
+        thin = 1 if (bb[4] - bb[1]) < (bb[3] - bb[0]) else 0      # a quarter turn swaps the thin axis
         frame_and_glass(bmf, bmg, bb, thin)
     for r in rails.get(s, []):
         pts = r["d"]["referenceLine"]
@@ -292,8 +304,8 @@ for s in sorted(k for k in set(frames) | set(rails) if k >= 0):
             L = math.hypot(dx, dy)
             if L < 0.05:
                 continue
-            ang = math.atan2(dy, dx)
-            c = ((p["x"] + q["x"]) / 2 + SHIFT[0], (p["y"] + q["y"]) / 2 + SHIFT[1])
+            ang = math.atan2(dy, dx) + math.radians(ROT)
+            c = XF @ mathutils.Vector(((p["x"] + q["x"]) / 2, (p["y"] + q["y"]) / 2, 0.0))
             add_box(bmg, (c[0], c[1], z0 + 0.1 + (h - 0.1) / 2), (L, 0.02, h - 0.1), ang)
             add_box(bmf, (c[0], c[1], z0 + h), (L, 0.05, 0.04), ang)
             add_box(bmf, (c[0], c[1], z0 + 0.06), (L, 0.06, 0.12), ang)
@@ -337,6 +349,29 @@ for s in sorted(k for k in set(frames) | set(rails) if k >= 0):
             host.data.materials.append(bpy.data.materials[nmx])
         for p, oi in zip(host.data.polygons, old_idx):
             p.material_index = remap[oi]
+
+# floor tops open to the sky (a terrace behind a parapet lies inside the unit outline) keep their own, baked material:
+# m_flat is meant for floors that the interior covers, and on a terrace it shows as a black band
+shells = [o for o in scene.objects if o.type == "MESH" and re.match(r"^(ext|roof)_", o.name)]
+dg = bpy.context.evaluated_depsgraph_get()
+trees = [BVHTree.FromObject(o, dg) for o in shells]     # shells carry identity matrices: local = master
+opened = 0
+for o in shells:
+    me = o.data
+    for p in me.polygons:
+        orig = FLAT_ORIG.get((o.name, p.index))
+        if orig is None or me.materials[p.material_index].name != "m_flat":
+            continue
+        start = p.center + mathutils.Vector((0, 0, 0.05))
+        if any(t.ray_cast(start, mathutils.Vector((0, 0, 1)), 12.0)[0] is not None for t in trees):
+            continue
+        names = [m.name for m in me.materials]
+        if orig not in names:
+            me.materials.append(bpy.data.materials[orig])
+            names.append(orig)
+        p.material_index = names.index(orig)
+        opened += 1
+print("open-sky floor tops given back their material:", opened)
 
 # remove everything that is not ours
 keep = {o for o in scene.objects if re.match(r"^(ext|roof|inwall|indoor|fur)_", o.name)}

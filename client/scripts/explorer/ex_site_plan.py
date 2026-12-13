@@ -21,7 +21,8 @@ from shapely.ops import unary_union
 
 
 
-SHIFT = {"A": (-300.0, 0.0), "B": (0.0, 0.0), "C": (0.0, 0.0), "D": (0.0, 0.0)}
+import ex_place as P   # noqa: E402  where each block stands on the site
+
 # ground height along the site (it only depends on y): the surveyed terrain of the A file rises from the street level
 # of A (0 m) in the north to about +8 m at C and D (ray-cast samples along the tower line x = 620..650).
 PROFILE_MASTER_Y = [(-70, 9.6), (-40, 9.4), (-10, 9.0), (7, 7.9), (25, 5.3), (40, 2.6), (55, 0.5), (62, 0.0), (250, 0.0)]
@@ -70,26 +71,24 @@ def main():
     foot = {}
     for b in a.blocks.split(","):
         raw = json.load(open(f"{a.dir}/units_{b}_raw.json"))
-        sx, sy = SHIFT[b]
-        polys = [Polygon([(x + sx - cx, y + sy - cy) for x, y in p]) for p in raw["levels"]["1"]["inside"]]
+        polys = [Polygon([(mx - cx, my - cy) for mx, my in (P.xy(b, x, y) for x, y in p)])
+                 for p in raw["levels"]["1"]["inside"]]
         foot[b] = unary_union(polys).buffer(0.6)          # outer face of the facade
     allf = unary_union(list(foot.values()))
     minx, miny, maxx, maxy = allf.bounds
     # plate: generous rectangle with chamfered corners
     plate = box(-118, -102, 118, 102)
     lawn = plate
-    # road along the north edge, short drive south edge
-    road = box(-118, maxy + 20, 118, maxy + 29).intersection(plate)
-    sidewalk = box(-118, maxy + 17, 118, maxy + 20).intersection(plate)
+    # the street runs along y in front of A (+x), at A's plot line (x 688 master, from the site plan of the sales PDFs)
+    road = box(maxx + 17, -102, maxx + 26, 102).intersection(plate)
+    sidewalk = box(maxx + 14, -102, maxx + 17, 102).intersection(plate)
     ring = unary_union([f.buffer(3.2) for f in foot.values()]).difference(allf)
-    # walkway from the road to A and to the tower line, plus a link between A and B
-    ax, ay = foot["A"].centroid.x, foot["A"].centroid.y
-    bx, by = foot["B"].centroid.x, foot["B"].centroid.y
-    walks = [box(ax - 1.4, ay + 8, ax + 1.4, maxy + 17), box(bx - 1.4, by + 8, bx + 1.4, maxy + 17),
-             box(ax + 10, ay - 1.2, bx - 10, ay + 1.2)]
-    # a promenade along the tower line (C and D are south of B)
+    ax0, ay0, ax1, ay1 = foot["A"].bounds
+    bx = foot["B"].centroid.x
     prom_x = bx
-    walks.append(box(prom_x + 14, miny - 4, prom_x + 17.5, by + 8))
+    walks = [box(ax1, ay0 - 2, maxx + 14, ay1 + 2),                 # A's forecourt down to the sidewalk
+             box(prom_x + 14, ay0 - 7, maxx + 14, ay0),             # plaza on A's C side, from the tower line to the street
+             box(prom_x + 14, miny - 4, prom_x + 17.5, ay0)]        # promenade along the podium front of D, C, B
     paving = unary_union([ring] + walks).difference(allf).intersection(plate).difference(road).difference(sidewalk)
     plaza = unary_union([f.buffer(1.4) for f in foot.values()]).difference(allf)
     # trees: landscaping, not scatter - street row, plot edge, building corners, promenade
@@ -103,10 +102,10 @@ def main():
         if any((x - t[0]) ** 2 + (y - t[1]) ** 2 < 6.0 ** 2 for t in trees):
             return
         trees.append([round(x, 2), round(y, 2), round(rnd.uniform(hmin, hmax), 2), round(rnd.uniform(2.6, 3.8), 2)])
-    xx = -104.0
-    while xx < 104:                                   # street trees along the north sidewalk, south side of the road
-        trees.append([round(xx, 2), round(maxy + 15.2, 2), round(rnd.uniform(6.5, 8.5), 2), round(rnd.uniform(2.2, 2.8), 2)])
-        xx += rnd.uniform(12, 15)
+    yy = -96.0
+    while yy < 96:                                    # street trees on the far side of the road
+        trees.append([round(maxx + 28.5, 2), round(yy, 2), round(rnd.uniform(6.5, 8.5), 2), round(rnd.uniform(2.2, 2.8), 2)])
+        yy += rnd.uniform(12, 15)
     t = -104.0
     while t < 104:                                    # west and east edge
         add(-108 + rnd.uniform(-2, 2), t + rnd.uniform(-3, 3))
@@ -121,7 +120,7 @@ def main():
         for (cxx, cyy, dx, dy) in ((x0_, y0_, -1, -1), (x1_, y0_, 1, -1), (x0_, y1_, -1, 1), (x1_, y1_, 1, 1)):
             add(cxx + dx * 10.5 + rnd.uniform(-1.5, 1.5), cyy + dy * 10.5 + rnd.uniform(-1.5, 1.5), 6.5, 9.0)
     t = miny - 4
-    while t < by + 8:                                 # promenade along the tower line
+    while t < ay0 - 2:                                # promenade along the tower line
         add(prom_x + 11.0, t + rnd.uniform(-1, 1), 5.5, 7.5)
         add(prom_x + 20.5, t + rnd.uniform(-1, 1), 5.5, 7.5)
         t += rnd.uniform(13, 16)

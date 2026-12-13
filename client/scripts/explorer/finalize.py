@@ -169,7 +169,8 @@ def main():
         "version": 1,
         "north": [float(v) for v in a.north.split(",")],
         "assets": assets,
-        "camera": {"target": [0, 14, 0], "position": [-100, 80, 135], "minDistance": 25, "maxDistance": 240,
+        # from the street side (+x), towards D, as in the project's aerial render; target = middle of the four blocks
+        "camera": {"target": [41, 14, -2.5], "position": [181.3, 80, 90.1], "minDistance": 25, "maxDistance": 240,
                     "minPolarDeg": 8, "maxPolarDeg": 84},
         "blocks": us["blocks"],
         "units": units,

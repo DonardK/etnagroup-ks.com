@@ -10,12 +10,10 @@ import re
 
 from shapely.geometry import Polygon
 
+import ex_place as P   # where each block stands on the site
+
 CATALOG = "C:/Users/donar/Documents/DesktopFolder/CursorPrograms/etnagroup-ks.com/client/src/data/apartmentCatalog.ts"
 ELSA_BASE = "Residences Apartments/Elsa Residence PDF"
-# master shift of each block: A.pln holds the revised copy of A 300 m east of its true place; the BCD file has its storeys
-# 8 m lower than A's (the note on A's plan says its ground-floor plateau is level with basement -2 of B, C, D, whose
-# floor is at -8 in the BCD file).
-SHIFT = {"A": (-300.0, 0.0, 0.0), "B": (0.0, 0.0, 8.0), "C": (0.0, 0.0, 8.0), "D": (0.0, 0.0, 8.0)}
 NAMES = {"A": "Blloku A", "B": "Blloku B", "C": "Blloku C", "D": "Blloku D"}
 LISTING = {b: f"/elsaresidence-blloku{b.lower()}" for b in "ABCD"}
 EYE = 1.55
@@ -56,8 +54,8 @@ def main():
         encoding="utf8"))["tours"]}
 
     def site(x, y, z, b):
-        sx, sy = SHIFT[b][:2]
-        return [round(x + sx - cx, 3), round(z, 3), round(-(y + sy - cy), 3)]
+        mx, my = P.xy(b, x, y)
+        return [round(mx - cx, 3), round(z, 3), round(-(my - cy), 3)]
 
     blocks, units, issues, footprints = [], [], [], {}
     for b in a.blocks.split(","):
@@ -67,7 +65,7 @@ def main():
         levels = []
         for i, s in enumerate(lv):
             L = raw["levels"][str(s)]
-            sz = SHIFT[b][2]
+            sz = P.dz(b)
             y0 = L["level"] + sz
             y1 = (raw["levels"][str(lv[i + 1])]["level"] + sz) if i + 1 < len(lv) else y0 + L["height"]
             levels.append(dict(lvl=s, label="P" if s == 0 else f"K{s}", y0=round(y0, 3), y1=round(y1, 3)))
@@ -97,7 +95,8 @@ def main():
                 bb = max(u["balconies"], key=lambda q: -q["open"] if q["open"] else 0)
                 bb = u["balconies"][0]
                 p = site(bb["x"], bb["y"], y0 + EYE, b)
-                bal = dict(pos=p, dir=[bb["dir"][0], 0, -bb["dir"][1]])
+                ddx, ddy = P.vec(b, *bb["dir"])
+                bal = dict(pos=p, dir=[round(ddx, 4), 0, round(-ddy, 4)])
             tour = tours.get(u["tourId"]) if u["tourId"] else None
             rooms = []
             conf = (u.get("tourFitErr") is not None and u["tourFitErr"] <= 1.6)
