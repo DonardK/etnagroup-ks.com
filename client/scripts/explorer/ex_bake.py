@@ -87,7 +87,7 @@ def hdri_peak(mode):
     return phi, el
 
 
-def set_world(mode, az=235.0, el=42.0, sun_strength=4.5, sky_strength=1.0, sun_rot=None, moon_az=None):
+def set_world(mode, az=235.0, el=42.0, sun_strength=4.5, sky_strength=1.0, sun_rot=None, moon_az=None, night_strength=1.0):
     """Lighting from a real Poly Haven sky (CC0), rotated so that its sun (day) or moon (night) sits at compass
     bearing az (0 = +Y = project north). No extra lamps: the HDRI carries sun, sky and haze."""
     sc = bpy.context.scene
@@ -114,7 +114,7 @@ def set_world(mode, az=235.0, el=42.0, sun_strength=4.5, sky_strength=1.0, sun_r
     phi_t = math.atan2(v.y, v.x)
     phi_h, _ = hdri_peak(mode)
     mp.inputs["Rotation"].default_value = (0, 0, -(phi_t - phi_h))
-    bg.inputs[1].default_value = (sky_strength * 0.85) if mode == "day" else 1.0
+    bg.inputs[1].default_value = (sky_strength * 0.85) if mode == "day" else night_strength
     if mode == "day":
         # the HDRI sun alone is soft after tone mapping: add a matching Sun lamp for crisper shadows
         ld = bpy.data.lights.new("sun", "SUN")

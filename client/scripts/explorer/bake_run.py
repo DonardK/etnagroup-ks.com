@@ -35,6 +35,8 @@ ap.add_argument("--mode", default="day")
 ap.add_argument("--az", type=float, default=235.0)
 ap.add_argument("--el", type=float, default=42.0)
 ap.add_argument("--lit", type=float, default=0.82, help="share of windows that glow at night (most homes are lit)")
+ap.add_argument("--night-sky", type=float, default=0.2,
+                help="strength of the moonlit night sky; Poly Haven exposes it for viewing, at 1 the ground reads as dusk")
 ap.add_argument("--preview")
 ap.add_argument("--cam", default="0,0,12,120,215,28")
 ap.add_argument("--no-export", action="store_true")
@@ -134,11 +136,16 @@ for o in ext_objs:
         glass[b.name] = g
 for name, g in glass.items():
     rebuild_glass(g)
+    if a.mode == "day":
+        # the glass shader is opaque: let sun and sky into the rooms, or every inner face of the facade bakes black
+        # (seen in the unit views); the camera still sees it. At night the lit panes must stay, they light the walls.
+        g.visible_shadow = False
+        g.visible_diffuse = False
 
 if detail is not None:
     sc.collection.objects.unlink(detail)        # the overlay must not shadow the ground or block the light of the facades
 K.setup_cycles(a.samples)
-K.set_world(a.mode, a.az, a.el)
+K.set_world(a.mode, a.az, a.el, night_strength=a.night_sky)
 
 if a.mode == "night":
     lit_m = M.get("glass_lit")
