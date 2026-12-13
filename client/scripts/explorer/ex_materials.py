@@ -147,7 +147,7 @@ def _lawn():
     nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
     mul = nt.nodes.new("ShaderNodeMath")
     mul.operation = "MULTIPLY"
-    mul.inputs[1].default_value = 2 * math.pi / 3.4
+    mul.inputs[1].default_value = 2 * math.pi / 4.2
     nt.links.new(sep.outputs["Y"], mul.inputs[0])
     sn = nt.nodes.new("ShaderNodeMath")
     sn.operation = "SINE"
@@ -169,7 +169,7 @@ def _lawn():
     st = nt.nodes.new("ShaderNodeMath")
     st.operation = "MULTIPLY_ADD"
     nt.links.new(str_.outputs[0], st.inputs[0])
-    st.inputs[1].default_value = 0.34
+    st.inputs[1].default_value = 0.26
     st.inputs[2].default_value = 1.0
     sp = ramp(noise(7.0, 4.0), 0.3, 0.7)
     spk = nt.nodes.new("ShaderNodeMath")

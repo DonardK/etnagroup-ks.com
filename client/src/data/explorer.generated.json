@@ -1,16 +1,16 @@
 {
  "version": 1,
  "north": [
-  0.0,
-  -1.0
+  -0.922,
+  -0.387
  ],
  "assets": {
-  "model": "explorer/elsa/elsa-day.9c3b1acc.glb",
-  "night": "explorer/elsa/elsa-night.833c7653.glb",
-  "environment": "explorer/elsa/sky-day.66ed6c2a.webp",
-  "environmentNight": "explorer/elsa/sky-night.3a4a9b9d.webp",
-  "poster": "explorer/elsa/poster.1c774e8b.webp",
-  "posterSmall": "explorer/elsa/poster-720.a284e057.webp",
+  "model": "explorer/elsa/elsa-day.cce1a46c.glb",
+  "night": "explorer/elsa/elsa-night.aee927f2.glb",
+  "environment": "explorer/elsa/sky-day.56ff3ec6.webp",
+  "environmentNight": "explorer/elsa/sky-night.8bb2eebb.webp",
+  "poster": "explorer/elsa/poster.fd9d12ba.webp",
+  "posterSmall": "explorer/elsa/poster-720.553a3ba3.webp",
   "interiors": {
    "A_1": {
     "url": "explorer/elsa/int-A-1-4.00f8a269.glb",
@@ -3334,6 +3334,47 @@
    ]
   },
   {
+   "id": "B1",
+   "block": "B",
+   "lvl": 1,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
+   "area": 106.5,
+   "bedrooms": 3,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    13.3,
+    -27.57
+   ],
+   "bbox": [
+    [
+     13.5,
+     12.0,
+     -32.05
+    ],
+    [
+     24.86,
+     14.75,
+     -23.02
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.2,
+     13.55,
+     -23.639
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
    "id": "B2",
    "block": "B",
    "lvl": 1,
@@ -3416,47 +3457,6 @@
    "rooms": []
   },
   {
-   "id": "B1",
-   "block": "B",
-   "lvl": 1,
-   "type": "L09",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
-   "area": 106.5,
-   "bedrooms": 3,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    19.16,
-    13.3,
-    -27.57
-   ],
-   "bbox": [
-    [
-     13.5,
-     12.0,
-     -32.05
-    ],
-    [
-     24.86,
-     14.75,
-     -23.02
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     16.2,
-     13.55,
-     -23.639
-    ],
-    "dir": [
-     0,
-     0,
-     1
-    ]
-   },
-   "rooms": []
-  },
-  {
    "id": "B4",
    "block": "B",
    "lvl": 1,
@@ -3498,42 +3498,42 @@
    "rooms": []
   },
   {
-   "id": "B7",
+   "id": "B5",
    "block": "B",
    "lvl": 2,
-   "type": "L01",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-53.35m².pdf",
-   "area": 53.35,
-   "bedrooms": 1,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
+   "area": 106.5,
+   "bedrooms": 3,
    "tourId": null,
    "mirrored": false,
    "center": [
-    26.12,
+    19.15,
     16.3,
-    -36.14
+    -27.57
    ],
    "bbox": [
     [
-     22.85,
+     13.49,
      15.0,
-     -40.42
+     -32.06
     ],
     [
-     29.43,
+     24.85,
      17.75,
-     -31.77
+     -23.0
     ]
    ],
    "balcony": {
     "pos": [
-     28.371,
+     16.21,
      16.55,
-     -40.268
+     -23.561
     ],
     "dir": [
      0,
      0,
-     -1
+     1
     ]
    },
    "rooms": []
@@ -3570,6 +3570,47 @@
      14.976,
      16.55,
      -40.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B7",
+   "block": "B",
+   "lvl": 2,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-53.35m².pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    26.12,
+    16.3,
+    -36.14
+   ],
+   "bbox": [
+    [
+     22.85,
+     15.0,
+     -40.42
+    ],
+    [
+     29.43,
+     17.75,
+     -31.77
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     28.371,
+     16.55,
+     -40.268
     ],
     "dir": [
      0,
@@ -3621,47 +3662,6 @@
    "rooms": []
   },
   {
-   "id": "B5",
-   "block": "B",
-   "lvl": 2,
-   "type": "L09",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
-   "area": 106.5,
-   "bedrooms": 3,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    19.15,
-    16.3,
-    -27.57
-   ],
-   "bbox": [
-    [
-     13.49,
-     15.0,
-     -32.06
-    ],
-    [
-     24.85,
-     17.75,
-     -23.0
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     16.21,
-     16.55,
-     -23.561
-    ],
-    "dir": [
-     0,
-     0,
-     1
-    ]
-   },
-   "rooms": []
-  },
-  {
    "id": "B9",
    "block": "B",
    "lvl": 2,
@@ -3703,42 +3703,42 @@
    "rooms": []
   },
   {
-   "id": "B12",
+   "id": "B10",
    "block": "B",
    "lvl": 3,
-   "type": "L01",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-53.35m².pdf",
-   "area": 53.35,
-   "bedrooms": 1,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
+   "area": 106.5,
+   "bedrooms": 3,
    "tourId": null,
    "mirrored": false,
    "center": [
-    26.13,
+    19.16,
     19.3,
-    -36.14
+    -27.57
    ],
    "bbox": [
     [
-     22.86,
+     13.5,
      18.0,
-     -40.41
+     -32.05
     ],
     [
-     29.44,
+     24.86,
      20.75,
-     -31.75
+     -23.02
     ]
    ],
    "balcony": {
     "pos": [
-     28.404,
+     16.7,
      19.55,
-     -40.268
+     -23.736
     ],
     "dir": [
      0,
      0,
-     -1
+     1
     ]
    },
    "rooms": []
@@ -3775,6 +3775,47 @@
      14.976,
      19.55,
      -40.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B12",
+   "block": "B",
+   "lvl": 3,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-53.35m².pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    26.13,
+    19.3,
+    -36.14
+   ],
+   "bbox": [
+    [
+     22.86,
+     18.0,
+     -40.41
+    ],
+    [
+     29.44,
+     20.75,
+     -31.75
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     28.404,
+     19.55,
+     -40.268
     ],
     "dir": [
      0,
@@ -3826,47 +3867,6 @@
    "rooms": []
   },
   {
-   "id": "B10",
-   "block": "B",
-   "lvl": 3,
-   "type": "L09",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
-   "area": 106.5,
-   "bedrooms": 3,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    19.16,
-    19.3,
-    -27.57
-   ],
-   "bbox": [
-    [
-     13.5,
-     18.0,
-     -32.05
-    ],
-    [
-     24.86,
-     20.75,
-     -23.02
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     16.7,
-     19.55,
-     -23.736
-    ],
-    "dir": [
-     0,
-     0,
-     1
-    ]
-   },
-   "rooms": []
-  },
-  {
    "id": "B14",
    "block": "B",
    "lvl": 3,
@@ -3903,6 +3903,170 @@
      0,
      0,
      1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B15",
+   "block": "B",
+   "lvl": 4,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
+   "area": 106.5,
+   "bedrooms": 3,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    22.3,
+    -27.57
+   ],
+   "bbox": [
+    [
+     13.5,
+     21.0,
+     -32.05
+    ],
+    [
+     24.86,
+     23.75,
+     -23.02
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.2,
+     22.55,
+     -23.639
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B16",
+   "block": "B",
+   "lvl": 4,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-84.34m².pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.43,
+    22.3,
+    -35.83
+   ],
+   "bbox": [
+    [
+     13.49,
+     21.0,
+     -39.91
+    ],
+    [
+     24.07,
+     23.75,
+     -31.73
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     22.55,
+     -40.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B17",
+   "block": "B",
+   "lvl": 4,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-53.35m².pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    26.12,
+    22.3,
+    -36.14
+   ],
+   "bbox": [
+    [
+     22.85,
+     21.0,
+     -40.42
+    ],
+    [
+     29.43,
+     23.75,
+     -31.77
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     28.371,
+     22.55,
+     -40.268
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B18",
+   "block": "B",
+   "lvl": 4,
+   "type": "L05",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-91.11m².pdf",
+   "area": 91.11,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    34.25,
+    22.3,
+    -35.45
+   ],
+   "bbox": [
+    [
+     28.99,
+     21.0,
+     -39.95
+    ],
+    [
+     38.85,
+     23.75,
+     -30.46
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     37.032,
+     22.55,
+     -40.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
     ]
    },
    "rooms": []
@@ -3949,6 +4113,170 @@
    "rooms": []
   },
   {
+   "id": "B20",
+   "block": "B",
+   "lvl": 5,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
+   "area": 106.5,
+   "bedrooms": 3,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    25.3,
+    -27.57
+   ],
+   "bbox": [
+    [
+     13.5,
+     24.0,
+     -32.05
+    ],
+    [
+     24.86,
+     26.75,
+     -23.02
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.2,
+     25.55,
+     -23.639
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B21",
+   "block": "B",
+   "lvl": 5,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-84.34m².pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.43,
+    25.3,
+    -35.83
+   ],
+   "bbox": [
+    [
+     13.49,
+     24.0,
+     -39.91
+    ],
+    [
+     24.07,
+     26.75,
+     -31.73
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     25.55,
+     -40.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B22",
+   "block": "B",
+   "lvl": 5,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-53.35m².pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    26.12,
+    25.3,
+    -36.14
+   ],
+   "bbox": [
+    [
+     22.85,
+     24.0,
+     -40.42
+    ],
+    [
+     29.43,
+     26.75,
+     -31.77
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     28.371,
+     25.55,
+     -40.268
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B23",
+   "block": "B",
+   "lvl": 5,
+   "type": "L05",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-91.11m².pdf",
+   "area": 91.11,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    34.25,
+    25.3,
+    -35.45
+   ],
+   "bbox": [
+    [
+     28.99,
+     24.0,
+     -39.95
+    ],
+    [
+     38.85,
+     26.75,
+     -30.46
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     37.032,
+     25.55,
+     -40.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
    "id": "B24",
    "block": "B",
    "lvl": 5,
@@ -3985,6 +4313,170 @@
      0,
      0,
      1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B25",
+   "block": "B",
+   "lvl": 6,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-106.5m².pdf",
+   "area": 106.5,
+   "bedrooms": 3,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    28.3,
+    -27.57
+   ],
+   "bbox": [
+    [
+     13.5,
+     27.0,
+     -32.05
+    ],
+    [
+     24.86,
+     29.75,
+     -23.02
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.2,
+     28.55,
+     -23.639
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B26",
+   "block": "B",
+   "lvl": 6,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-84.34m².pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.43,
+    28.3,
+    -35.83
+   ],
+   "bbox": [
+    [
+     13.49,
+     27.0,
+     -39.91
+    ],
+    [
+     24.07,
+     29.75,
+     -31.73
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     28.55,
+     -40.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B27",
+   "block": "B",
+   "lvl": 6,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-53.35m².pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    26.12,
+    28.3,
+    -36.14
+   ],
+   "bbox": [
+    [
+     22.85,
+     27.0,
+     -40.42
+    ],
+    [
+     29.43,
+     29.75,
+     -31.77
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     28.371,
+     28.55,
+     -40.268
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B28",
+   "block": "B",
+   "lvl": 6,
+   "type": "L05",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-91.11m².pdf",
+   "area": 91.11,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    34.25,
+    28.3,
+    -35.45
+   ],
+   "bbox": [
+    [
+     28.99,
+     27.0,
+     -39.95
+    ],
+    [
+     38.85,
+     29.75,
+     -30.46
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     37.032,
+     28.55,
+     -40.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
     ]
    },
    "rooms": []
@@ -4082,6 +4574,47 @@
    "tourId": null,
    "mirrored": false,
    "center": [
+    24.4,
+    31.3,
+    -35.17
+   ],
+   "bbox": [
+    [
+     17.84,
+     30.0,
+     -38.4
+    ],
+    [
+     30.74,
+     32.75,
+     -31.71
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     23.228,
+     31.55,
+     -39.14
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "B32",
+   "block": "B",
+   "lvl": 7,
+   "type": "L15",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku B/Elsa-B-127.11m².pdf",
+   "area": 127.11,
+   "bedrooms": 3,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
     34.76,
     31.3,
     -31.1
@@ -4103,6 +4636,252 @@
      35.05,
      31.55,
      -23.909
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C01",
+   "block": "C",
+   "lvl": 0,
+   "type": "L06",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/CP-99.65 m2.pdf",
+   "area": 99.65,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.61,
+    9.3,
+    -4.54
+   ],
+   "bbox": [
+    [
+     13.85,
+     8.0,
+     -8.08
+    ],
+    [
+     25.47,
+     11.75,
+     -0.74
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     13.853,
+     9.55,
+     -5.373
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C02",
+   "block": "C",
+   "lvl": 0,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/CP-84.34 m2.pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    31.81,
+    9.3,
+    -4.93
+   ],
+   "bbox": [
+    [
+     25.47,
+     8.0,
+     -8.08
+    ],
+    [
+     38.69,
+     11.75,
+     -1.3
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     38.69,
+     9.55,
+     -6.933
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C03",
+   "block": "C",
+   "lvl": 0,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/CP-53.35 m2.pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    31.68,
+    9.3,
+    0.45
+   ],
+   "bbox": [
+    [
+     25.57,
+     8.0,
+     -1.6
+    ],
+    [
+     37.19,
+     11.75,
+     2.47
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     37.188,
+     9.55,
+     0.484
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C04",
+   "block": "C",
+   "lvl": 0,
+   "type": "L05",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/CP-91.11 m2.pdf",
+   "area": 91.11,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    30.25,
+    9.3,
+    5.98
+   ],
+   "bbox": [
+    [
+     24.18,
+     8.0,
+     2.73
+    ],
+    [
+     35.99,
+     11.75,
+     8.95
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     35.986,
+     9.55,
+     5.989
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C05",
+   "block": "C",
+   "lvl": 0,
+   "type": "L02",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/CP-66.26 m2.pdf",
+   "area": 66.26,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    9.3,
+    6.23
+   ],
+   "bbox": [
+    [
+     13.65,
+     8.0,
+     3.54
+    ],
+    [
+     25.07,
+     11.75,
+     8.89
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     13.653,
+     9.55,
+     6.261
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C1",
+   "block": "C",
+   "lvl": 1,
+   "type": "L06",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-99.65 m2.pdf",
+   "area": 99.65,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    13.3,
+    4.43
+   ],
+   "bbox": [
+    [
+     13.5,
+     12.0,
+     -0.06
+    ],
+    [
+     24.86,
+     14.75,
+     8.98
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.2,
+     13.55,
+     8.361
     ],
     "dir": [
      0,
@@ -4195,47 +4974,6 @@
    "rooms": []
   },
   {
-   "id": "C1",
-   "block": "C",
-   "lvl": 1,
-   "type": "L06",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-99.65 m2.pdf",
-   "area": 99.65,
-   "bedrooms": 2,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    19.16,
-    13.3,
-    4.43
-   ],
-   "bbox": [
-    [
-     13.5,
-     12.0,
-     -0.06
-    ],
-    [
-     24.86,
-     14.75,
-     8.98
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     16.2,
-     13.55,
-     8.361
-    ],
-    "dir": [
-     0,
-     0,
-     1
-    ]
-   },
-   "rooms": []
-  },
-  {
    "id": "C4",
    "block": "C",
    "lvl": 1,
@@ -4272,6 +5010,88 @@
      0,
      0,
      1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C5",
+   "block": "C",
+   "lvl": 2,
+   "type": "L06",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-99.65 m2.pdf",
+   "area": 99.65,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.15,
+    16.3,
+    4.42
+   ],
+   "bbox": [
+    [
+     13.49,
+     15.0,
+     -0.06
+    ],
+    [
+     24.85,
+     17.75,
+     8.98
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.21,
+     16.55,
+     8.439
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C6",
+   "block": "C",
+   "lvl": 2,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-84.34 m2.pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.44,
+    16.3,
+    -3.84
+   ],
+   "bbox": [
+    [
+     13.49,
+     15.0,
+     -7.92
+    ],
+    [
+     24.07,
+     17.75,
+     0.28
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     16.55,
+     -8.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
     ]
    },
    "rooms": []
@@ -4328,47 +5148,6 @@
    "tourId": null,
    "mirrored": false,
    "center": [
-    18.44,
-    16.3,
-    -3.84
-   ],
-   "bbox": [
-    [
-     13.49,
-     15.0,
-     -7.92
-    ],
-    [
-     24.07,
-     17.75,
-     0.28
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     14.976,
-     16.55,
-     -8.73
-    ],
-    "dir": [
-     0,
-     0,
-     -1
-    ]
-   },
-   "rooms": []
-  },
-  {
-   "id": "C6",
-   "block": "C",
-   "lvl": 2,
-   "type": "L04",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-84.34 m2.pdf",
-   "area": 84.34,
-   "bedrooms": 2,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
     34.25,
     16.3,
     -3.46
@@ -4395,47 +5174,6 @@
      0,
      0,
      -1
-    ]
-   },
-   "rooms": []
-  },
-  {
-   "id": "C5",
-   "block": "C",
-   "lvl": 2,
-   "type": "L06",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-99.65 m2.pdf",
-   "area": 99.65,
-   "bedrooms": 2,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    19.15,
-    16.3,
-    4.42
-   ],
-   "bbox": [
-    [
-     13.49,
-     15.0,
-     -0.06
-    ],
-    [
-     24.85,
-     17.75,
-     8.98
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     16.21,
-     16.55,
-     8.439
-    ],
-    "dir": [
-     0,
-     0,
-     1
     ]
    },
    "rooms": []
@@ -4477,6 +5215,88 @@
      0,
      0,
      1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C10",
+   "block": "C",
+   "lvl": 3,
+   "type": "L06",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-99.65 m2.pdf",
+   "area": 99.65,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    19.3,
+    4.43
+   ],
+   "bbox": [
+    [
+     13.5,
+     18.0,
+     -0.06
+    ],
+    [
+     24.86,
+     20.75,
+     8.98
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.156,
+     19.55,
+     8.446
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C11",
+   "block": "C",
+   "lvl": 3,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-84.34 m2.pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.44,
+    19.3,
+    -3.83
+   ],
+   "bbox": [
+    [
+     13.5,
+     18.0,
+     -7.92
+    ],
+    [
+     24.06,
+     20.75,
+     0.28
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     19.55,
+     -8.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
     ]
    },
    "rooms": []
@@ -4533,47 +5353,6 @@
    "tourId": null,
    "mirrored": false,
    "center": [
-    18.44,
-    19.3,
-    -3.83
-   ],
-   "bbox": [
-    [
-     13.5,
-     18.0,
-     -7.92
-    ],
-    [
-     24.06,
-     20.75,
-     0.28
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     14.976,
-     19.55,
-     -8.73
-    ],
-    "dir": [
-     0,
-     0,
-     -1
-    ]
-   },
-   "rooms": []
-  },
-  {
-   "id": "C11",
-   "block": "C",
-   "lvl": 3,
-   "type": "L04",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-84.34 m2.pdf",
-   "area": 84.34,
-   "bedrooms": 2,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
     34.23,
     19.3,
     -3.47
@@ -4600,47 +5379,6 @@
      0,
      0,
      -1
-    ]
-   },
-   "rooms": []
-  },
-  {
-   "id": "C10",
-   "block": "C",
-   "lvl": 3,
-   "type": "L06",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-99.65 m2.pdf",
-   "area": 99.65,
-   "bedrooms": 2,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    19.16,
-    19.3,
-    4.43
-   ],
-   "bbox": [
-    [
-     13.5,
-     18.0,
-     -0.06
-    ],
-    [
-     24.86,
-     20.75,
-     8.98
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     16.156,
-     19.55,
-     8.446
-    ],
-    "dir": [
-     0,
-     0,
-     1
     ]
    },
    "rooms": []
@@ -4687,6 +5425,170 @@
    "rooms": []
   },
   {
+   "id": "C15",
+   "block": "C",
+   "lvl": 4,
+   "type": "L06",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-99.65 m2.pdf",
+   "area": 99.65,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    22.3,
+    4.43
+   ],
+   "bbox": [
+    [
+     13.5,
+     21.0,
+     -0.06
+    ],
+    [
+     24.86,
+     23.75,
+     8.98
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.2,
+     22.55,
+     8.361
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C16",
+   "block": "C",
+   "lvl": 4,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-84.34 m2.pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.44,
+    22.3,
+    -3.84
+   ],
+   "bbox": [
+    [
+     13.49,
+     21.0,
+     -7.92
+    ],
+    [
+     24.07,
+     23.75,
+     0.28
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     22.55,
+     -8.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C17",
+   "block": "C",
+   "lvl": 4,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-53.35 m2.pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    26.13,
+    22.3,
+    -4.14
+   ],
+   "bbox": [
+    [
+     22.85,
+     21.0,
+     -8.42
+    ],
+    [
+     29.43,
+     23.75,
+     0.24
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     28.371,
+     22.55,
+     -8.268
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C18",
+   "block": "C",
+   "lvl": 4,
+   "type": "L05",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-91.11 m2.pdf",
+   "area": 91.11,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    34.25,
+    22.3,
+    -3.46
+   ],
+   "bbox": [
+    [
+     28.99,
+     21.0,
+     -7.96
+    ],
+    [
+     38.85,
+     23.75,
+     1.54
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     37.032,
+     22.55,
+     -8.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
    "id": "C19",
    "block": "C",
    "lvl": 4,
@@ -4723,6 +5625,170 @@
      0,
      0,
      1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C20",
+   "block": "C",
+   "lvl": 5,
+   "type": "L06",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-99.65 m2.pdf",
+   "area": 99.65,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.16,
+    25.3,
+    4.43
+   ],
+   "bbox": [
+    [
+     13.5,
+     24.0,
+     -0.06
+    ],
+    [
+     24.86,
+     26.75,
+     8.98
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.2,
+     25.55,
+     8.361
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C21",
+   "block": "C",
+   "lvl": 5,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-84.34 m2.pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.44,
+    25.3,
+    -3.84
+   ],
+   "bbox": [
+    [
+     13.49,
+     24.0,
+     -7.92
+    ],
+    [
+     24.07,
+     26.75,
+     0.28
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     25.55,
+     -8.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C22",
+   "block": "C",
+   "lvl": 5,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-53.35 m2.pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    26.13,
+    25.3,
+    -4.14
+   ],
+   "bbox": [
+    [
+     22.85,
+     24.0,
+     -8.42
+    ],
+    [
+     29.43,
+     26.75,
+     0.24
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     28.371,
+     25.55,
+     -8.268
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "C23",
+   "block": "C",
+   "lvl": 5,
+   "type": "L05",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku C/C-91.11 m2.pdf",
+   "area": 91.11,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    34.25,
+    25.3,
+    -3.46
+   ],
+   "bbox": [
+    [
+     28.99,
+     24.0,
+     -7.96
+    ],
+    [
+     38.85,
+     26.75,
+     1.54
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     37.032,
+     25.55,
+     -8.73
+    ],
+    "dir": [
+     0,
+     0,
+     -1
     ]
    },
    "rooms": []
@@ -4974,6 +6040,211 @@
    "rooms": []
   },
   {
+   "id": "D01",
+   "block": "D",
+   "lvl": 0,
+   "type": "L06",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-01_P_99.65 m².pdf",
+   "area": 99.65,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    32.84,
+    9.3,
+    37.37
+   ],
+   "bbox": [
+    [
+     26.66,
+     8.0,
+     33.29
+    ],
+    [
+     38.8,
+     11.75,
+     41.12
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     38.805,
+     9.55,
+     38.219
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "D02",
+   "block": "D",
+   "lvl": 0,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-02_P_84.34m2.pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    20.16,
+    9.3,
+    37.97
+   ],
+   "bbox": [
+    [
+     13.15,
+     8.0,
+     34.07
+    ],
+    [
+     26.57,
+     11.75,
+     41.51
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     13.152,
+     9.55,
+     39.93
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "D03",
+   "block": "D",
+   "lvl": 0,
+   "type": "L01",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-03_P_53.35m2.pdf",
+   "area": 53.35,
+   "bedrooms": 1,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    20.4,
+    9.3,
+    32.38
+   ],
+   "bbox": [
+    [
+     14.72,
+     8.0,
+     30.2
+    ],
+    [
+     26.46,
+     11.75,
+     34.53
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.719,
+     9.55,
+     32.337
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "D04",
+   "block": "D",
+   "lvl": 0,
+   "type": "L05",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-04_P_91.11m2.pdf",
+   "area": 91.11,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    20.89,
+    9.3,
+    26.65
+   ],
+   "bbox": [
+    [
+     13.15,
+     8.0,
+     23.64
+    ],
+    [
+     28.21,
+     11.75,
+     30.12
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     13.152,
+     9.55,
+     24.905
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "D1",
+   "block": "D",
+   "lvl": 1,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-106.5 m² K1,2,5.pdf",
+   "area": 106.5,
+   "bedrooms": 3,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.22,
+    13.3,
+    36.46
+   ],
+   "bbox": [
+    [
+     13.49,
+     12.0,
+     31.94
+    ],
+    [
+     25.09,
+     14.75,
+     40.98
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.21,
+     13.55,
+     40.439
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
    "id": "D2",
    "block": "D",
    "lvl": 1,
@@ -5097,6 +6368,88 @@
    "rooms": []
   },
   {
+   "id": "D5",
+   "block": "D",
+   "lvl": 2,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-106.5 m² K1,2,5.pdf",
+   "area": 106.5,
+   "bedrooms": 3,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.22,
+    16.3,
+    36.46
+   ],
+   "bbox": [
+    [
+     13.49,
+     15.0,
+     31.94
+    ],
+    [
+     25.09,
+     17.75,
+     40.98
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.21,
+     16.55,
+     40.439
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "D6",
+   "block": "D",
+   "lvl": 2,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-84.34 m2 K2-3.pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.44,
+    16.3,
+    28.17
+   ],
+   "bbox": [
+    [
+     13.49,
+     15.0,
+     24.08
+    ],
+    [
+     24.07,
+     17.75,
+     32.28
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     16.55,
+     23.27
+    ],
+    "dir": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "rooms": []
+  },
+  {
    "id": "D7",
    "block": "D",
    "lvl": 2,
@@ -5148,47 +6501,6 @@
    "tourId": null,
    "mirrored": false,
    "center": [
-    18.44,
-    16.3,
-    28.17
-   ],
-   "bbox": [
-    [
-     13.49,
-     15.0,
-     24.08
-    ],
-    [
-     24.07,
-     17.75,
-     32.28
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     14.976,
-     16.55,
-     23.27
-    ],
-    "dir": [
-     0,
-     0,
-     -1
-    ]
-   },
-   "rooms": []
-  },
-  {
-   "id": "D6",
-   "block": "D",
-   "lvl": 2,
-   "type": "L04",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-84.34 m2 K2-3.pdf",
-   "area": 84.34,
-   "bedrooms": 2,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
     34.25,
     16.3,
     28.55
@@ -5215,47 +6527,6 @@
      0,
      0,
      -1
-    ]
-   },
-   "rooms": []
-  },
-  {
-   "id": "D5",
-   "block": "D",
-   "lvl": 2,
-   "type": "L09",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-106.5 m² K1,2,5.pdf",
-   "area": 106.5,
-   "bedrooms": 3,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    19.22,
-    16.3,
-    36.46
-   ],
-   "bbox": [
-    [
-     13.49,
-     15.0,
-     31.94
-    ],
-    [
-     25.09,
-     17.75,
-     40.98
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     16.21,
-     16.55,
-     40.439
-    ],
-    "dir": [
-     0,
-     0,
-     1
     ]
    },
    "rooms": []
@@ -5297,6 +6568,47 @@
      0,
      0,
      1
+    ]
+   },
+   "rooms": []
+  },
+  {
+   "id": "D11",
+   "block": "D",
+   "lvl": 3,
+   "type": "L04",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-84.34 m2 K2-3.pdf",
+   "area": 84.34,
+   "bedrooms": 2,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    18.44,
+    19.3,
+    28.17
+   ],
+   "bbox": [
+    [
+     13.5,
+     18.0,
+     24.09
+    ],
+    [
+     24.06,
+     20.75,
+     32.28
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     14.976,
+     19.55,
+     23.27
+    ],
+    "dir": [
+     0,
+     0,
+     -1
     ]
    },
    "rooms": []
@@ -5349,47 +6661,6 @@
    "type": "L05",
    "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-91.11 m2 K2-3.pdf",
    "area": 91.11,
-   "bedrooms": 2,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    18.44,
-    19.3,
-    28.17
-   ],
-   "bbox": [
-    [
-     13.5,
-     18.0,
-     24.09
-    ],
-    [
-     24.06,
-     20.75,
-     32.28
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     14.976,
-     19.55,
-     23.27
-    ],
-    "dir": [
-     0,
-     0,
-     -1
-    ]
-   },
-   "rooms": []
-  },
-  {
-   "id": "D11",
-   "block": "D",
-   "lvl": 3,
-   "type": "L04",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-84.34 m2 K2-3.pdf",
-   "area": 84.34,
    "bedrooms": 2,
    "tourId": null,
    "mirrored": false,
@@ -5589,6 +6860,47 @@
    "rooms": []
   },
   {
+   "id": "D19",
+   "block": "D",
+   "lvl": 5,
+   "type": "L09",
+   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-106.5 m² K1,2,5.pdf",
+   "area": 106.5,
+   "bedrooms": 3,
+   "tourId": null,
+   "mirrored": false,
+   "center": [
+    19.23,
+    25.3,
+    36.46
+   ],
+   "bbox": [
+    [
+     13.5,
+     24.0,
+     31.95
+    ],
+    [
+     25.1,
+     26.75,
+     40.98
+    ]
+   ],
+   "balcony": {
+    "pos": [
+     16.199,
+     25.55,
+     40.402
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "rooms": []
+  },
+  {
    "id": "D20",
    "block": "D",
    "lvl": 5,
@@ -5666,47 +6978,6 @@
      0,
      0,
      -1
-    ]
-   },
-   "rooms": []
-  },
-  {
-   "id": "D19",
-   "block": "D",
-   "lvl": 5,
-   "type": "L09",
-   "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku D/D-106.5 m² K1,2,5.pdf",
-   "area": 106.5,
-   "bedrooms": 3,
-   "tourId": null,
-   "mirrored": false,
-   "center": [
-    19.23,
-    25.3,
-    36.46
-   ],
-   "bbox": [
-    [
-     13.5,
-     24.0,
-     31.95
-    ],
-    [
-     25.1,
-     26.75,
-     40.98
-    ]
-   ],
-   "balcony": {
-    "pos": [
-     16.199,
-     25.55,
-     40.402
-    ],
-    "dir": [
-     0,
-     0,
-     1
     ]
    },
    "rooms": []

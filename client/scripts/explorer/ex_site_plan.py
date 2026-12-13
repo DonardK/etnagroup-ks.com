@@ -127,7 +127,7 @@ def main():
         t += rnd.uniform(13, 16)
     inner_plate = plate
     layers = [
-        layer("m_lawn", -0.24, lawn),
+        layer("m_lawn", -0.24, lawn.difference(unary_union([paving, plaza, road, sidewalk]).buffer(0.02))),
         layer("m_paving", -0.14, paving),
         layer("m_plaza", -0.12, plaza.difference(paving)),
         layer("m_asphalt", -0.14, road),

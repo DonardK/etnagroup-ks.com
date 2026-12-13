@@ -35,7 +35,18 @@ def hashed(src, dest_dir, stem, ext):
     return URL + name
 
 
-def post(work, raw, out, merge=None, q=84, max_tex=4096, grade=None, night=False):
+def edge_lin(png):
+    """Linear colour of the far ground plane: mean display colour of the baked ground near the plate edge, linearised."""
+    a = np.asarray(Image.open(png).convert("RGB"), dtype=np.float32) / 255.0
+    h, w, _ = a.shape
+    u = np.abs((np.arange(w) + 0.5) / w * 2 - 1)
+    v = np.abs((np.arange(h) + 0.5) / h * 2 - 1)
+    d = np.maximum(u[None, :], v[:, None])
+    m = (d > 0.88) & (d < 0.95)
+    return ",".join(f"{c ** 2.2:.5f}" for c in a[m].mean(axis=0))
+
+
+def post(work, raw, out, merge=None, q=84, max_tex=4096, grade=None, night=False, site_tex=None, haze=None):
     env = dict(os.environ, NODE_PATH=os.path.join(work, "node", "node_modules"))
     cmd = ["node", os.path.join(HERE, "glb_post.cjs"), raw, out, "--q", str(q), "--max-tex", str(max_tex)]
     if merge:
@@ -44,6 +55,10 @@ def post(work, raw, out, merge=None, q=84, max_tex=4096, grade=None, night=False
         cmd += ["--grade-site", grade]
     if night:
         cmd.append("--night")
+    if site_tex and os.path.exists(site_tex):
+        cmd += ["--site-tex", site_tex]
+    if haze:
+        cmd += ["--haze-lin", haze]
     r = subprocess.run(cmd, env=env, capture_output=True, text=True)
     if r.returncode:
         print(r.stdout, r.stderr)
@@ -51,7 +66,7 @@ def post(work, raw, out, merge=None, q=84, max_tex=4096, grade=None, night=False
     print([l for l in r.stdout.splitlines() if l.startswith("POST")][-1].replace(work, ""))
 
 
-def sky_image(src, night):
+def sky_image(src, night, poster=False):
     """Equirect sky for the page. The half below the horizon is one flat colour: the mean of the row just above the
     horizon, which is also the fog colour the page derives, so the far ground fades into it without a seam."""
     im = np.asarray(Image.open(src).convert("RGB"), dtype=np.float32) / 255.0
@@ -67,7 +82,7 @@ def sky_image(src, night):
         out = np.clip(mean + (out - mean) * (1.18 + 0.55 * g), 0, 1)
         out = np.clip(out * (1.0 - 0.10 * g), 0, 1)
         # bright airy haze band along the horizon (the far ground fades into it through the page's fog)
-        wgt = (np.clip(1.0 - lat / np.radians(14), 0, 1) ** 1.6 * 0.78)[..., None] * (lat > 0)[..., None]
+        wgt = (np.clip(1.0 - lat / np.radians(14), 0, 1) ** 1.6 * (0.0 if poster else 0.78))[..., None] * (lat > 0)[..., None]
         out = out * (1 - wgt) + np.array([0.80, 0.87, 0.94], dtype=np.float32) * wgt
     else:
         # the HDRI night sky reads pale grey on the page (and tints the fog): darken it towards navy
@@ -78,7 +93,10 @@ def sky_image(src, night):
     for i in range(1, 9):
         t = (9 - i) / 9.0 * 0.6
         out[h // 2 - i] = out[h // 2 - i] * (1 - t) + row * t
-    out = np.where(up[..., None], out, row[None, None, :])
+    # the page mixes its fog colour in linear values into already encoded output, so fully fogged ground shows up
+    # darker than the colour it was given: the far ground band is the linear value of the horizon colour
+    below = row if poster else np.power(row, 2.2)
+    out = np.where(up[..., None], out, below[None, None, :])
     return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
 
 
@@ -104,10 +122,11 @@ def main():
     size = {}
 
     day_raw, night_raw = f"{bake}/elsa_day_raw.glb", f"{bake}/elsa_night_raw.glb"
-    post(W, day_raw, f"{tmp}/elsa-day.glb", merge=f"{bake}/picks_raw.glb", grade=None)
+    post(W, day_raw, f"{tmp}/elsa-day.glb", merge=f"{bake}/picks_raw.glb", grade=None,
+         site_tex=None, haze=edge_lin(f"{bake}/bk_elsa_site_day.png"))
     assets["model"] = hashed(f"{tmp}/elsa-day.glb", dest, "elsa-day", "glb")
     if os.path.exists(night_raw):
-        post(W, night_raw, f"{tmp}/elsa-night.glb", grade=None, night=True)
+        post(W, night_raw, f"{tmp}/elsa-night.glb", grade=None, night=True, haze=edge_lin(f"{bake}/bk_elsa_site_night.png"))
         assets["night"] = hashed(f"{tmp}/elsa-night.glb", dest, "elsa-night", "glb")
     # sky
     for mode, key in (("day", "environment"), ("night", "environmentNight")):

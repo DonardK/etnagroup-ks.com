@@ -108,12 +108,11 @@ for layer in plan["layers"]:
             for lp in f.loops:
                 lp[uvl].uv = ((lp.vert.co.x - X0) / (X1 - X0), (lp.vert.co.y - Y0) / (Y1 - Y0))
 bmesh.ops.triangulate(bm, faces=bm.faces[:])
-for _ in range(8):
-    big = [f for f in bm.faces if max(e.calc_length() for e in f.edges) > 9.0]
-    if not big:
-        break
-    es = list({e for f in big for e in f.edges})
-    bmesh.ops.subdivide_edges(bm, edges=es, cuts=1, use_grid_fill=True)
+# the ground height only depends on y: cut the mesh along y planes every 3.4 m (and at the profile nodes) so it can follow the slope
+ycuts = sorted({round(Y0 + 3.4 * i, 3) for i in range(int((Y1 - Y0) / 3.4) + 1)} | {p[0] for p in PROF if Y0 < p[0] < Y1})
+for yc in ycuts:
+    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, yc, 0), plane_no=(0, 1, 0))
 bmesh.ops.triangulate(bm, faces=bm.faces[:])
 for v in bm.verts:
     v.co.z += H(v.co.y)

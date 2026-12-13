@@ -38,6 +38,7 @@ ap.add_argument("--lit", type=float, default=0.38, help="share of windows that g
 ap.add_argument("--preview")
 ap.add_argument("--cam", default="0,0,12,120,215,28")
 ap.add_argument("--no-export", action="store_true")
+ap.add_argument("--site-only", action="store_true", help="bake only the ground (ext shells stay as shadow casters) and write its png")
 ap.add_argument("--groups", default="A,B;C,D", help="blocks sharing one atlas, groups separated by ;")
 HAZE_LIN = {"day": (0.30, 0.38, 0.12), "night": (0.004, 0.006, 0.012)}   # linear; replaced by the edge colour of the baked ground
 ap.add_argument("--detail-dir", default="C:/Users/donar/Desktop/3D_Apartments/building/blender/detail")
@@ -53,8 +54,8 @@ a = ap.parse_args(argv)
 
 
 def edge_colour(png):
-    """Mean display colour of the baked ground in a band near the plate edge: the far plane and the fade use it, so the
-    lawn runs into the haze without a seam."""
+    """Mean display colour of the baked ground in a band near the plate edge (display values: the pixels API does not
+    linearise 8-bit images): the far plane and the fade use it, so the lawn runs into the haze without a seam."""
     import numpy as np
     im = bpy.data.images.load(png, check_existing=False)
     w, h = im.size
@@ -134,6 +135,8 @@ for o in ext_objs:
 for name, g in glass.items():
     rebuild_glass(g)
 
+if detail is not None:
+    sc.collection.objects.unlink(detail)        # the overlay must not shadow the ground or block the light of the facades
 K.setup_cycles(a.samples)
 K.set_world(a.mode, a.az, a.el)
 
@@ -194,7 +197,8 @@ if a.preview:
         ew, eh = ei.size
         ea = np.empty(ew * eh * 4, dtype=np.float32)
         ei.pixels.foreach_get(ea)
-        FOG_LIN = tuple(float(v) for v in ea.reshape(eh, ew, 4)[eh - (eh // 2 - 3) - 1, :, :3].mean(axis=0))
+        rowd = np.clip(ea.reshape(eh, ew, 4)[eh - (eh // 2 - 3) - 1, :, :3], 0, 1)   # pixels of 8-bit images are display values; the mean is taken like the page does
+        FOG_LIN = tuple(float(v) for v in np.power(rowd.mean(axis=0), 2.2))
     def fogged(nt, src):
         """Distance fog like the page: fully the sky's horizon colour at 552 m from the camera, none before 252 m."""
         geo = nt.nodes.new("ShaderNodeNewGeometry")
@@ -241,12 +245,19 @@ if a.preview:
                 nt.nodes.remove(n)
             outn = nt.nodes.new("ShaderNodeOutputMaterial")
             em = nt.nodes.new("ShaderNodeEmission")
-            nt.links.new(fogged(nt, tuple(edge_colour(a.baked_ground)) + (1,)), em.inputs["Color"])
+            nt.links.new(fogged(nt, tuple(float(c) ** 2.2 for c in edge_colour(a.baked_ground)) + (1,)), em.inputs["Color"])
             nt.links.new(em.outputs[0], outn.inputs[0])
             haze.data.materials.clear()
             haze.data.materials.append(hm_)
             for p in haze.data.polygons:
                 p.material_index = 0
+            # poster only: a flat far plane out to the horizon (the page has a horizon too), same fogged colour
+            fm = bpy.data.meshes.new("poster_far")
+            R = 8000.0
+            fm.from_pydata([(-R, -R, -1.2), (R, -R, -1.2), (R, R, -1.2), (-R, R, -1.2)], [], [(0, 1, 2, 3)])
+            fm.materials.append(hm_)
+            fo = bpy.data.objects.new("poster_far", fm)
+            sc.collection.objects.link(fo)
     if detail is not None:
         detail.hide_render = True
     sc.cycles.use_denoising = True
@@ -256,7 +267,7 @@ if a.preview:
 os.makedirs(a.out, exist_ok=True)
 group_of = {}
 atlas = {}
-for gi, g in enumerate(a.groups.split(";")):
+for gi, g in enumerate([] if a.site_only else a.groups.split(";")):
     blocks = g.split(",")
     objs_g = [o for o in baked if re.match(r"^(ext|roof)_(%s)(_|$)" % "|".join(blocks), o.name)]
     if not objs_g:
@@ -271,7 +282,7 @@ for gi, g in enumerate(a.groups.split(";")):
     for o in objs_g:
         group_of[o.name] = gi
     print("BAKED ext group", gi, png_g, "m/texel", mpt)
-png = atlas[0]
+png = atlas.get(0)
 
 site_png = None
 if ground is not None:
@@ -298,13 +309,15 @@ if ground is not None:
     t = np.clip((d - 0.62) / (0.97 - 0.62), 0, 1)
     f = (t * t * (3 - 2 * t))[..., None]
     hz = np.array(edge_colour(site_png), dtype=np.float32)
-    HAZE_LIN[a.mode] = tuple(float(v) for v in hz)
+    HAZE_LIN[a.mode] = tuple(float(v) ** 2.2 for v in hz)   # the pixels API gives display values of 8-bit png
     arr[..., :3] = arr[..., :3] * (1 - f) + hz * f
     pim.pixels.foreach_set(arr.ravel())
     pim.filepath_raw = site_png
     pim.file_format = "PNG"
     pim.save()
     print("BAKED site", site_png)
+    if a.site_only:
+        sys.exit(0)
 
 if trees is not None:
     tme = trees.data
@@ -400,6 +413,7 @@ if trees is not None:
     trees.data.materials[1] = bark
     trees.parent = site
 if detail is not None:
+    sc.collection.objects.link(detail)
     for i, (nm, f_) in enumerate((("bk_dgrass", "grass_detail.png"), ("bk_dpaving", "paving_joints.png"), ("bk_dasphalt", "asphalt_detail.png"))):
         dm = bpy.data.materials.new(nm)
         dm.use_nodes = True

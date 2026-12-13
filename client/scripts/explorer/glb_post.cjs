@@ -20,6 +20,9 @@ const MAXTEX = Number(opt('--max-tex', 4096))
 const MERGE = opt('--merge', null)
 const PLATE = opt('--plate', '236,204').split(',').map(Number) // ground plate size in metres (detail overlays tile over it)
 const NIGHT = args.includes('--night')
+const HAZE = opt('--haze-lin', null) // r,g,b linear colour of the far ground plane
+const SITE_TEX = opt('--site-tex', null) // png that replaces the baked ground texture (after a ground-only re-bake)
+const DETAIL_PX = { bk_dgrass: 512, bk_dpaving: 256, bk_dasphalt: 256 } // detail textures are downscaled to keep the first download small
 const TILE = { bk_dgrass: 3.2, bk_dpaving: 1.2, bk_dasphalt: 2.4 } // metres per texture repeat
 const GRADE = opt('--grade-site', null) // "saturation,brightness,hue" for the baked ground texture
 
@@ -51,6 +54,17 @@ const GRADE = opt('--grade-site', null) // "saturation,brightness,hue" for the b
       }
     }
   }
+  if (SITE_TEX) {
+    for (const m of root.listMaterials()) {
+      if (m.getName().startsWith('bk_elsa_site') && m.getBaseColorTexture()) {
+        m.getBaseColorTexture().setImage(new Uint8Array(require('fs').readFileSync(SITE_TEX))).setMimeType('image/png')
+      }
+    }
+  }
+  if (HAZE) {
+    const [r, g, b] = HAZE.split(',').map(Number)
+    for (const m of root.listMaterials()) if (m.getName() === 'bk_haze') m.setBaseColorFactor([r, g, b, 1])
+  }
   const unlit = doc.createExtension(KHRMaterialsUnlit)
   for (const m of root.listMaterials()) {
     if (m.getName().startsWith('bk_')) {
@@ -58,6 +72,12 @@ const GRADE = opt('--grade-site', null) // "saturation,brightness,hue" for the b
       m.setMetallicFactor(0).setRoughnessFactor(1)
     }
     if (TILE[m.getName()]) {
+      const dt = m.getBaseColorTexture()
+      if (dt) {
+        const px = DETAIL_PX[m.getName()]
+        const buf = await sharp(Buffer.from(dt.getImage())).resize(px, px, { kernel: 'lanczos3' }).png().toBuffer()
+        dt.setImage(new Uint8Array(buf)).setMimeType('image/png')
+      }
       const tt = doc.createExtension(KHRTextureTransform)
       const info = m.getBaseColorTextureInfo()
       if (info) info.setExtension('KHR_texture_transform', tt.createTransform().setScale([PLATE[0] / TILE[m.getName()], PLATE[1] / TILE[m.getName()]]))
