@@ -93,8 +93,16 @@ def wall_poly(w):
 class Plan:
     """Raster of one storey of one block."""
 
-    def __init__(self, el, box, story, pad=2.0):
-        self.walls = [w for w in el["Wall"] if w["floor"] == story and in_box(w["bbox"], box)]
+    def __init__(self, el, box, story, pad=2.0, min_h=0.0):
+        walls = [w for w in el["Wall"] if w["floor"] == story and in_box(w["bbox"], box)]
+        if min_h > 0:
+            ops = [x["bbox"] for x in el["Window"] + el["Door"] if x["floor"] == story]
+
+            def sill(b):  # a low wall under a window or door still closes the room; one without (a parapet) does not
+                return any(o[0] < b[3] + 0.05 and o[3] > b[0] - 0.05 and o[1] < b[4] + 0.05 and o[4] > b[1] - 0.05
+                           for o in ops)
+            walls = [w for w in walls if w["d"].get("height", 3.0) >= min_h or sill(w["bbox"])] or walls
+        self.walls = walls
         self.cols = [c for c in el["Column"] if c["floor"] == story and in_box(c["bbox"], box)]
         self.doors = [c for c in el["Door"] if c["floor"] == story and in_box(c["bbox"], box)]
         self.wins = [c for c in el["Window"] if c["floor"] == story and in_box(c["bbox"], box)]
@@ -544,7 +552,9 @@ def classify_objects(name, cfg, out, table):
 
     def plan(s):
         if s not in planes:
-            P = Plan(el, cfg["box"], s)
+            # parapets (< 1.6 m) never close a room: a roof terrace behind one is outside, so the setback walls of a
+            # penthouse facing it are facade (they were classed as partitions and missing from the shell)
+            P = Plan(el, cfg["box"], s, min_h=1.6 if s >= 1 else 0.0)
             # the outside = outer region + every free region without any wall around it that touches the hull border
             planes[s] = (P, P.lab == P.outside)
         return planes[s]
