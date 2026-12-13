@@ -1,7 +1,7 @@
 // Loading and preparing GLBs for the explorer. Everything is cached at module level, so coming back from a
 // 360 tour (browser back) does not download or parse the model again. three.js objects stay valid across
 // renderers: each new WebGLRenderer simply re-uploads geometry and textures.
-import { Color, DoubleSide, EquirectangularReflectionMapping, Group, Material, Mesh, Object3D, SRGBColorSpace, Texture, TextureLoader, type MeshStandardMaterial } from 'three'
+import { Color, DoubleSide, EquirectangularReflectionMapping, Group, Material, Mesh, MeshBasicMaterial, Object3D, SRGBColorSpace, Texture, TextureLoader, type MeshStandardMaterial } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { explorerAsset } from './data'
@@ -31,9 +31,25 @@ const finishMaterial = (m: Material) => {
   }
 }
 
+/** Floors the bake leaves flat (corridors, cores, under the interiors) come as a lit PBR grey; the scene has no
+ * real-time lights, so it rendered black. Show them as the plain grey they are. */
+const flatFloors = new WeakMap<Material, Material>()
+const flatToBasic = (m: Material): Material => {
+  const s = m as MeshStandardMaterial
+  if (m.name !== 'bk_flat' || !s.isMeshStandardMaterial) return m
+  let b = flatFloors.get(m)
+  if (!b) {
+    b = new MeshBasicMaterial({ name: m.name, color: s.color })
+    flatFloors.set(m, b)
+  }
+  return b
+}
+
 const finishMaterials = (root: Object3D) => root.traverse((o) => {
   const mesh = o as Mesh
-  if (mesh.isMesh) eachMaterial(mesh.material, finishMaterial)
+  if (!mesh.isMesh) return
+  mesh.material = Array.isArray(mesh.material) ? mesh.material.map(flatToBasic) : flatToBasic(mesh.material)
+  eachMaterial(mesh.material, finishMaterial)
 })
 
 /** Materials that fade need their own copy (baked GLBs often share one material between many meshes). */
