@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { getTour, tourPath } from '../../data/tours'
+import { getTour, getTourByPdfPath, tourPath } from '../../data/tours'
 import { useExplorerLanguage } from '../strings'
 import type { ExplorerEngine } from '../engine'
 import type { ExplorerUnit } from '../types'
@@ -40,7 +40,7 @@ const overlaps = (a: Box, b: Box) => a.l < b.r + PAD && a.r + PAD > b.l && a.t <
  */
 export const RoomMarkers = ({ engine, unit }: Props) => {
   const { t } = useExplorerLanguage()
-  const tour = getTour(unit.tourId ?? undefined)
+  const tour = getTour(unit.tourId ?? undefined) ?? getTourByPdfPath(unit.pdfPath)
   const els = useRef<(HTMLAnchorElement | null)[]>([])
   const labels = useRef<(HTMLSpanElement | null)[]>([])
   const revealed = useRef<number>(-1)

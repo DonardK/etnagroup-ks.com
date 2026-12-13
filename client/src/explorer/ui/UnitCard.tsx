@@ -1,6 +1,7 @@
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { getTour, tourPath } from '../../data/tours'
+import { getTour, getTourByPdfPath, tourPath } from '../../data/tours'
+import { inferApartmentType } from '../../data/apartmentCatalog'
 import { useExplorerLanguage } from '../strings'
 import { pdfUrl } from '../../utils/assetUrl'
 import { WHATSAPP_NUMBER, getBlock } from '../data'
@@ -25,7 +26,7 @@ const primary =
 export const UnitCard = ({ unit, onClose, onBalcony, onShare, sheet }: Props) => {
   const { t } = useExplorerLanguage()
   const ex = t.explorer
-  const tour = getTour(unit.tourId ?? undefined)
+  const tour = getTour(unit.tourId ?? undefined) ?? getTourByPdfPath(unit.pdfPath)
   const block = getBlock(unit.block)
   const whatsapp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     ex.actions.whatsappMessage(unit.id, String(unit.area)),
@@ -35,7 +36,8 @@ export const UnitCard = ({ unit, onClose, onBalcony, onShare, sheet }: Props) =>
     [ex.areaLabel, formatArea(unit.area)],
     [ex.filters.bedrooms, String(unit.bedrooms)],
     [ex.floorLabel, levelLabel(unit.lvl, t)],
-    [ex.layoutLabel, unit.type],
+    // unit.type is the internal layout id (L09, LA82_3): show the buyer-facing type (2+1) instead
+    [ex.layoutLabel, inferApartmentType(unit.pdfPath) ?? `${unit.bedrooms}+1`],
   ]
 
   const peek = !!sheet && !sheet.open
