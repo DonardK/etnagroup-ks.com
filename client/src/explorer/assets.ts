@@ -26,6 +26,8 @@ const finishMaterial = (m: Material) => {
   }
   if (/^(glass|refl)/i.test(m.name) && (m as MeshStandardMaterial).isMeshStandardMaterial) {
     ;(m as MeshStandardMaterial).envMapIntensity = 1.15
+    // lit windows: the bake's strength (6) lights the facades, but on screen AgX turns it white; keep the warm tone
+    if (m.name === 'glass_lit') (m as MeshStandardMaterial).emissiveIntensity = Math.min((m as MeshStandardMaterial).emissiveIntensity, 2)
   }
 }
 

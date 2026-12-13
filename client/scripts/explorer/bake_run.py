@@ -34,7 +34,7 @@ ap.add_argument("--samples", type=int, default=128)
 ap.add_argument("--mode", default="day")
 ap.add_argument("--az", type=float, default=235.0)
 ap.add_argument("--el", type=float, default=42.0)
-ap.add_argument("--lit", type=float, default=0.38, help="share of windows that glow at night")
+ap.add_argument("--lit", type=float, default=0.82, help="share of windows that glow at night (most homes are lit)")
 ap.add_argument("--preview")
 ap.add_argument("--cam", default="0,0,12,120,215,28")
 ap.add_argument("--no-export", action="store_true")
@@ -145,7 +145,7 @@ if a.mode == "night":
     b_ = [n for n in lit_m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"][0]
     b_.inputs["Emission Color"].default_value = (1.0, 0.72, 0.38, 1)
     b_.inputs["Emission Strength"].default_value = 6.0
-    for (x, y) in ((-60, 62), (-30, 62), (0, 62), (30, 62), (60, 62)):
+    for (x, y) in ((84.7, -60), (84.7, -30), (84.7, 0), (84.7, 30), (84.7, 60)):   # on the sidewalk of the street (ex_site_plan)
         ld = bpy.data.lights.new("lamp", "POINT")
         ld.energy = 900
         ld.color = (1.0, 0.8, 0.55)
