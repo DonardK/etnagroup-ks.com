@@ -163,13 +163,13 @@ def _lawn():
     nt.links.new(bc.outputs[0], str_.inputs[0])
     nt.links.new(zone, str_.inputs[1])
     m.diffuse_color = (0.25, 0.4, 0.15, 1)
-    # base colour, then multiply by (1 + 0.34 * stripe) and a faint speckle
+    # base colour, then multiply by (1 + 0.12 * stripe) and a faint speckle
     base = mix(ramp(noise(0.05, 3.0), 0.35, 0.65), fresh, deep)
     base = mix(ramp(noise(0.11, 2.0), 0.55, 0.75), base, dry)
     st = nt.nodes.new("ShaderNodeMath")
     st.operation = "MULTIPLY_ADD"
     nt.links.new(str_.outputs[0], st.inputs[0])
-    st.inputs[1].default_value = 0.26
+    st.inputs[1].default_value = 0.12          # mown stripes, subtle (0.26 read as painted bands from above)
     st.inputs[2].default_value = 1.0
     sp = ramp(noise(7.0, 4.0), 0.3, 0.7)
     spk = nt.nodes.new("ShaderNodeMath")
