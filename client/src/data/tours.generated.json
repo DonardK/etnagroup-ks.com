@@ -4,62 +4,62 @@
    "id": "elsa-a-66-39",
    "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku A/Elsa-A-66.39m².pdf",
    "area": 66.39,
-   "planAspect": 1.1432,
-   "plan": "plan.a19f6e13.webp",
+   "planAspect": 1.1222,
+   "plan": "plan.bc3dd320.webp",
    "rooms": [
     {
      "id": "living",
      "yaw": 320,
-     "x": 81.73,
-     "y": 50.25,
-     "pano": "living.3f2a7693.webp",
-     "preview": "living-preview.366f7d25.webp",
-     "thumb": "living-thumb.7c3c8bfe.webp"
+     "x": 80.35,
+     "y": 52.53,
+     "pano": "living.d7a2713c.webp",
+     "preview": "living-preview.e09cd80a.webp",
+     "thumb": "living-thumb.235ef7a8.webp"
     },
     {
      "id": "kitchen_dining",
-     "yaw": 240,
-     "x": 68.49,
-     "y": 29.56,
-     "pano": "kitchen_dining.b4a01d1e.webp",
-     "preview": "kitchen_dining-preview.22ed4812.webp",
-     "thumb": "kitchen_dining-thumb.1616d807.webp"
+     "yaw": 170,
+     "x": 66.25,
+     "y": 30.91,
+     "pano": "kitchen_dining.9df68a48.webp",
+     "preview": "kitchen_dining-preview.1ed3fad8.webp",
+     "thumb": "kitchen_dining-thumb.798ca9d9.webp"
     },
     {
      "id": "bedroom",
-     "yaw": 350,
-     "x": 43.95,
-     "y": 54.79,
-     "pano": "bedroom.c7798ba8.webp",
-     "preview": "bedroom-preview.b3111d88.webp",
-     "thumb": "bedroom-thumb.3bac8a6b.webp"
+     "yaw": 270,
+     "x": 40.12,
+     "y": 57.28,
+     "pano": "bedroom.59cd1d88.webp",
+     "preview": "bedroom-preview.ccad93a3.webp",
+     "thumb": "bedroom-thumb.76555181.webp"
     },
     {
      "id": "bathroom",
      "yaw": 85,
-     "x": 33.19,
-     "y": 14.93,
-     "pano": "bathroom.d7cf3de9.webp",
-     "preview": "bathroom-preview.fa80334a.webp",
-     "thumb": "bathroom-thumb.e8042511.webp"
+     "x": 28.65,
+     "y": 15.61,
+     "pano": "bathroom.2c16ca3c.webp",
+     "preview": "bathroom-preview.96e6c7b4.webp",
+     "thumb": "bathroom-thumb.f9c8b9c1.webp"
     },
     {
      "id": "corridor",
-     "yaw": 265,
-     "x": 30.1,
-     "y": 28.56,
-     "pano": "corridor.ea544ef8.webp",
-     "preview": "corridor-preview.5e62193a.webp",
-     "thumb": "corridor-thumb.10d4eab2.webp"
+     "yaw": 95,
+     "x": 25.36,
+     "y": 29.85,
+     "pano": "corridor.368282a1.webp",
+     "preview": "corridor-preview.7057371c.webp",
+     "thumb": "corridor-thumb.eb9475c8.webp"
     },
     {
      "id": "terrace",
-     "yaw": 265,
-     "x": 61.43,
-     "y": 84.56,
-     "pano": "terrace.9a8229ff.webp",
-     "preview": "terrace-preview.015cd07f.webp",
-     "thumb": "terrace-thumb.7a936e63.webp"
+     "yaw": 140,
+     "x": 58.73,
+     "y": 88.4,
+     "pano": "terrace.9506ca81.webp",
+     "preview": "terrace-preview.ff2fa374.webp",
+     "thumb": "terrace-thumb.da506ced.webp"
     }
    ]
   },
@@ -68,61 +68,61 @@
    "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku A/Elsa-A-74.43m².pdf",
    "area": 74.43,
    "planAspect": 1.1034,
-   "plan": "plan.dc8f928f.webp",
+   "plan": "plan.3ebaea90.webp",
    "rooms": [
     {
      "id": "living",
      "yaw": 345,
      "x": 33.61,
      "y": 58.97,
-     "pano": "living.73e79d9f.webp",
-     "preview": "living-preview.6aa5346e.webp",
-     "thumb": "living-thumb.995357de.webp"
+     "pano": "living.80a03580.webp",
+     "preview": "living-preview.02aba8f3.webp",
+     "thumb": "living-thumb.4f2af0be.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 200,
      "x": 36.59,
      "y": 29.43,
-     "pano": "kitchen_dining.161e9ce4.webp",
-     "preview": "kitchen_dining-preview.d45f60fb.webp",
-     "thumb": "kitchen_dining-thumb.77c12bf1.webp"
+     "pano": "kitchen_dining.7148909f.webp",
+     "preview": "kitchen_dining-preview.ea46c41b.webp",
+     "thumb": "kitchen_dining-thumb.dbce3c14.webp"
     },
     {
      "id": "corridor",
-     "yaw": 80,
+     "yaw": 90,
      "x": 66.34,
      "y": 32.71,
-     "pano": "corridor.1ce74297.webp",
-     "preview": "corridor-preview.2202f15f.webp",
-     "thumb": "corridor-thumb.0c381ed4.webp"
+     "pano": "corridor.45a919f0.webp",
+     "preview": "corridor-preview.3e3d120d.webp",
+     "thumb": "corridor-thumb.0aa00e1a.webp"
     },
     {
      "id": "bathroom",
-     "yaw": 80,
+     "yaw": 70,
      "x": 62.37,
      "y": 19.58,
-     "pano": "bathroom.e15b765c.webp",
-     "preview": "bathroom-preview.d32269d3.webp",
-     "thumb": "bathroom-thumb.70c9ea6e.webp"
+     "pano": "bathroom.3879da1e.webp",
+     "preview": "bathroom-preview.715869f3.webp",
+     "thumb": "bathroom-thumb.4ed589b7.webp"
     },
     {
      "id": "bedroom",
      "yaw": 95,
      "x": 62.37,
      "y": 58.97,
-     "pano": "bedroom.ebe4587c.webp",
-     "preview": "bedroom-preview.62250340.webp",
-     "thumb": "bedroom-thumb.6dc3f896.webp"
+     "pano": "bedroom.bd1822cc.webp",
+     "preview": "bedroom-preview.d4a0e7ff.webp",
+     "thumb": "bedroom-thumb.e69f8ebb.webp"
     },
     {
      "id": "terrace",
      "yaw": 125,
      "x": 14.77,
      "y": 89.39,
-     "pano": "terrace.7ceda578.webp",
-     "preview": "terrace-preview.317b6f7a.webp",
-     "thumb": "terrace-thumb.f771eafc.webp"
+     "pano": "terrace.41bea22d.webp",
+     "preview": "terrace-preview.dc8f5bec.webp",
+     "thumb": "terrace-thumb.9ff5b641.webp"
     }
    ]
   },
@@ -131,70 +131,70 @@
    "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku A/Elsa-A-74.4m².pdf",
    "area": 74.4,
    "planAspect": 1.0751,
-   "plan": "plan.fda55656.webp",
+   "plan": "plan.9a1987ed.webp",
    "rooms": [
     {
      "id": "living",
      "yaw": 20,
      "x": 26.11,
      "y": 70.06,
-     "pano": "living.d7ebf972.webp",
-     "preview": "living-preview.56cab43e.webp",
-     "thumb": "living-thumb.70e8306b.webp"
+     "pano": "living.0b7e4af5.webp",
+     "preview": "living-preview.cf3f27b4.webp",
+     "thumb": "living-thumb.325b126c.webp"
     },
     {
      "id": "kitchen_dining",
-     "yaw": 295,
+     "yaw": 290,
      "x": 48.62,
      "y": 54.94,
-     "pano": "kitchen_dining.c746c39d.webp",
-     "preview": "kitchen_dining-preview.2043b4ae.webp",
-     "thumb": "kitchen_dining-thumb.c2d8721b.webp"
+     "pano": "kitchen_dining.10900a87.webp",
+     "preview": "kitchen_dining-preview.4f0b717e.webp",
+     "thumb": "kitchen_dining-thumb.83736f45.webp"
     },
     {
      "id": "corridor",
-     "yaw": 245,
+     "yaw": 275,
      "x": 57.06,
      "y": 28.73,
-     "pano": "corridor.46d68ed1.webp",
-     "preview": "corridor-preview.c0389f0d.webp",
-     "thumb": "corridor-thumb.fd80f0a9.webp"
+     "pano": "corridor.ae660e46.webp",
+     "preview": "corridor-preview.6ad89149.webp",
+     "thumb": "corridor-thumb.eb9c3b4e.webp"
     },
     {
      "id": "bedroom",
-     "yaw": 110,
+     "yaw": 105,
      "x": 67.37,
      "y": 56.96,
-     "pano": "bedroom.06b2b89b.webp",
-     "preview": "bedroom-preview.121aaae9.webp",
-     "thumb": "bedroom-thumb.1f5326f0.webp"
+     "pano": "bedroom.5b9f0bba.webp",
+     "preview": "bedroom-preview.9c5b6ade.webp",
+     "thumb": "bedroom-thumb.d0b78bfd.webp"
     },
     {
      "id": "bedroom_2",
-     "yaw": 325,
+     "yaw": 140,
      "x": 81.43,
      "y": 30.44,
-     "pano": "bedroom_2.bff0551c.webp",
-     "preview": "bedroom_2-preview.0103799d.webp",
-     "thumb": "bedroom_2-thumb.23879923.webp"
+     "pano": "bedroom_2.755cd935.webp",
+     "preview": "bedroom_2-preview.7fb09eb8.webp",
+     "thumb": "bedroom_2-thumb.ed80655e.webp"
     },
     {
      "id": "bathroom",
-     "yaw": 220,
+     "yaw": 75,
      "x": 32.21,
      "y": 17.64,
-     "pano": "bathroom.9547686b.webp",
-     "preview": "bathroom-preview.39b53060.webp",
-     "thumb": "bathroom-thumb.b6aea157.webp"
+     "pano": "bathroom.9378c9b1.webp",
+     "preview": "bathroom-preview.7092ff55.webp",
+     "thumb": "bathroom-thumb.df337165.webp"
     },
     {
      "id": "terrace",
      "yaw": 115,
      "x": 65.49,
      "y": 89.72,
-     "pano": "terrace.02f9f63c.webp",
-     "preview": "terrace-preview.ad4854a8.webp",
-     "thumb": "terrace-thumb.05f01264.webp"
+     "pano": "terrace.7f315da5.webp",
+     "preview": "terrace-preview.c0bb7ceb.webp",
+     "thumb": "terrace-thumb.4e548d1a.webp"
     }
    ]
   },
@@ -203,79 +203,79 @@
    "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku A/Elsa-A-82.3m².pdf",
    "area": 82.3,
    "planAspect": 1.0015,
-   "plan": "plan.3d6e64f3.webp",
+   "plan": "plan.c7857a83.webp",
    "rooms": [
     {
      "id": "living",
      "yaw": 5,
      "x": 24.57,
      "y": 72.04,
-     "pano": "living.8e3c0983.webp",
-     "preview": "living-preview.d23e930b.webp",
-     "thumb": "living-thumb.47e4e2bd.webp"
+     "pano": "living.d3b6a1f8.webp",
+     "preview": "living-preview.d63b8c26.webp",
+     "thumb": "living-thumb.d21187a4.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 190,
      "x": 36.41,
      "y": 17.69,
-     "pano": "kitchen_dining.b38f083c.webp",
-     "preview": "kitchen_dining-preview.dfe82cd4.webp",
-     "thumb": "kitchen_dining-thumb.6775470d.webp"
+     "pano": "kitchen_dining.30e8a1b6.webp",
+     "preview": "kitchen_dining-preview.07f02d08.webp",
+     "thumb": "kitchen_dining-thumb.66a66770.webp"
     },
     {
      "id": "corridor",
-     "yaw": 55,
+     "yaw": 80,
      "x": 67.29,
      "y": 40.42,
-     "pano": "corridor.7cb08c28.webp",
-     "preview": "corridor-preview.318d0ee2.webp",
-     "thumb": "corridor-thumb.0cfaf4b9.webp"
+     "pano": "corridor.bec9aa0d.webp",
+     "preview": "corridor-preview.f791461b.webp",
+     "thumb": "corridor-thumb.09ebbeb2.webp"
     },
     {
      "id": "bathroom",
-     "yaw": 185,
+     "yaw": 355,
      "x": 58.12,
      "y": 21.64,
-     "pano": "bathroom.a4c60476.webp",
-     "preview": "bathroom-preview.f50c70a2.webp",
-     "thumb": "bathroom-thumb.71f043a0.webp"
+     "pano": "bathroom.ae000605.webp",
+     "preview": "bathroom-preview.ef4160b0.webp",
+     "thumb": "bathroom-thumb.453fa805.webp"
     },
     {
      "id": "wc",
-     "yaw": 180,
+     "yaw": 0,
      "x": 74.0,
      "y": 19.17,
-     "pano": "wc.29cb3f91.webp",
-     "preview": "wc-preview.5d4f02f9.webp",
-     "thumb": "wc-thumb.7010bc1a.webp"
+     "pano": "wc.9308971f.webp",
+     "preview": "wc-preview.7b8f78c7.webp",
+     "thumb": "wc-thumb.9de90205.webp"
     },
     {
      "id": "bedroom",
      "yaw": 170,
      "x": 75.88,
      "y": 58.0,
-     "pano": "bedroom.c940a760.webp",
-     "preview": "bedroom-preview.c3815c5b.webp",
-     "thumb": "bedroom-thumb.536a255b.webp"
+     "pano": "bedroom.eeacb97f.webp",
+     "preview": "bedroom-preview.91f8e8ad.webp",
+     "thumb": "bedroom-thumb.3b55d613.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 170,
      "x": 50.22,
      "y": 63.14,
-     "pano": "bedroom_2.4f9756ef.webp",
-     "preview": "bedroom_2-preview.7df689f5.webp",
-     "thumb": "bedroom_2-thumb.0bd78a34.webp"
+     "pano": "bedroom_2.52b86880.webp",
+     "preview": "bedroom_2-preview.deb0c3ba.webp",
+     "thumb": "bedroom_2-thumb.ea1fd3e8.webp"
     },
     {
      "id": "terrace",
      "yaw": 145,
      "x": 15.69,
      "y": 87.45,
-     "pano": "terrace.28217d04.webp",
-     "preview": "terrace-preview.ca248c57.webp",
-     "thumb": "terrace-thumb.cdc9e192.webp"
+     "pano": "terrace.6f259283.webp",
+     "preview": "terrace-preview.9f71a284.webp",
+     "thumb": "terrace-thumb.d05c10af.webp"
     }
    ]
   },
@@ -284,79 +284,79 @@
    "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku A/Elsa-A-93.37m².pdf",
    "area": 93.37,
    "planAspect": 1.2138,
-   "plan": "plan.ef8e3f07.webp",
+   "plan": "plan.127ae8f2.webp",
    "rooms": [
     {
      "id": "living",
-     "yaw": 75,
+     "yaw": 80,
      "x": 21.33,
      "y": 63.63,
-     "pano": "living.6cce3ff4.webp",
-     "preview": "living-preview.2a3fe829.webp",
-     "thumb": "living-thumb.90267624.webp"
+     "pano": "living.95537f30.webp",
+     "preview": "living-preview.191f18d2.webp",
+     "thumb": "living-thumb.ea1fbb3b.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 265,
      "x": 47.11,
      "y": 48.93,
-     "pano": "kitchen_dining.0733991b.webp",
-     "preview": "kitchen_dining-preview.598f0e85.webp",
-     "thumb": "kitchen_dining-thumb.cadf2e70.webp"
+     "pano": "kitchen_dining.33aab3cb.webp",
+     "preview": "kitchen_dining-preview.815d462c.webp",
+     "thumb": "kitchen_dining-thumb.683d70c5.webp"
     },
     {
      "id": "corridor",
-     "yaw": 200,
+     "yaw": 15,
      "x": 19.92,
      "y": 77.38,
-     "pano": "corridor.780a0064.webp",
-     "preview": "corridor-preview.a1785420.webp",
-     "thumb": "corridor-thumb.b49ee1db.webp"
+     "pano": "corridor.36cb5d24.webp",
+     "preview": "corridor-preview.2615f796.webp",
+     "thumb": "corridor-thumb.6682a0f4.webp"
     },
     {
      "id": "wc",
-     "yaw": 255,
-     "x": 29.14,
-     "y": 78.05,
-     "pano": "wc.fe58edc9.webp",
-     "preview": "wc-preview.1d92a029.webp",
-     "thumb": "wc-thumb.bf060e8f.webp"
+     "yaw": 175,
+     "x": 29.92,
+     "y": 79.94,
+     "pano": "wc.281a2051.webp",
+     "preview": "wc-preview.ec2c0d5e.webp",
+     "thumb": "wc-thumb.7e8f0179.webp"
     },
     {
      "id": "bathroom",
      "yaw": 0,
      "x": 63.2,
      "y": 63.63,
-     "pano": "bathroom.6cb5b596.webp",
-     "preview": "bathroom-preview.972615f3.webp",
-     "thumb": "bathroom-thumb.30dd2e31.webp"
+     "pano": "bathroom.0136ad4b.webp",
+     "preview": "bathroom-preview.9f1281eb.webp",
+     "thumb": "bathroom-thumb.45f28217.webp"
     },
     {
      "id": "bedroom",
-     "yaw": 240,
+     "yaw": 170,
      "x": 79.14,
      "y": 38.98,
-     "pano": "bedroom.ebea7328.webp",
-     "preview": "bedroom-preview.3b0fa91d.webp",
-     "thumb": "bedroom-thumb.90920782.webp"
+     "pano": "bedroom.bc94e6d3.webp",
+     "preview": "bedroom-preview.5aab26ca.webp",
+     "thumb": "bedroom-thumb.ef249274.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 90,
      "x": 72.11,
      "y": 20.01,
-     "pano": "bedroom_2.d2634bb2.webp",
-     "preview": "bedroom_2-preview.f12a1c69.webp",
-     "thumb": "bedroom_2-thumb.b7458d68.webp"
+     "pano": "bedroom_2.769d7794.webp",
+     "preview": "bedroom_2-preview.da02d71b.webp",
+     "thumb": "bedroom_2-thumb.388d129f.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 36.95,
      "y": 19.25,
-     "pano": "terrace.30274c5c.webp",
-     "preview": "terrace-preview.33fea5ba.webp",
-     "thumb": "terrace-thumb.0bc9587b.webp"
+     "pano": "terrace.e9bedcfc.webp",
+     "preview": "terrace-preview.fa1331cb.webp",
+     "thumb": "terrace-thumb.32a93586.webp"
     }
    ]
   },
@@ -365,88 +365,88 @@
    "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku A/Elsa-A-108.4m².pdf",
    "area": 108.4,
    "planAspect": 1.2238,
-   "plan": "plan.82a0dc10.webp",
+   "plan": "plan.15880eeb.webp",
    "rooms": [
     {
      "id": "living",
      "yaw": 145,
      "x": 18.25,
      "y": 46.72,
-     "pano": "living.af956d11.webp",
-     "preview": "living-preview.cba78529.webp",
-     "thumb": "living-thumb.0de2cedc.webp"
+     "pano": "living.a5444ea7.webp",
+     "preview": "living-preview.829802d4.webp",
+     "thumb": "living-thumb.bd8c20bb.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 315,
      "x": 35.77,
      "y": 67.26,
-     "pano": "kitchen_dining.fc99ebaf.webp",
-     "preview": "kitchen_dining-preview.8ebbb8c6.webp",
-     "thumb": "kitchen_dining-thumb.4b360c6b.webp"
+     "pano": "kitchen_dining.07e83833.webp",
+     "preview": "kitchen_dining-preview.d9a9fb25.webp",
+     "thumb": "kitchen_dining-thumb.45ff676e.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 67.15,
      "y": 60.12,
-     "pano": "corridor.1d04cf8e.webp",
-     "preview": "corridor-preview.ae557d9c.webp",
-     "thumb": "corridor-thumb.4232d36c.webp"
+     "pano": "corridor.c5010472.webp",
+     "preview": "corridor-preview.1b6ea23a.webp",
+     "thumb": "corridor-thumb.a362846b.webp"
     },
     {
      "id": "bathroom",
-     "yaw": 215,
+     "yaw": 170,
      "x": 88.32,
      "y": 62.8,
-     "pano": "bathroom.74a8dc17.webp",
-     "preview": "bathroom-preview.6a7fbabe.webp",
-     "thumb": "bathroom-thumb.b1090f90.webp"
+     "pano": "bathroom.a109af6a.webp",
+     "preview": "bathroom-preview.c13fe664.webp",
+     "thumb": "bathroom-thumb.bf147f93.webp"
     },
     {
      "id": "wc",
-     "yaw": 250,
+     "yaw": 95,
      "x": 86.86,
      "y": 84.23,
-     "pano": "wc.721ab815.webp",
-     "preview": "wc-preview.1b7e06b9.webp",
-     "thumb": "wc-thumb.4cc60112.webp"
+     "pano": "wc.0fa9534d.webp",
+     "preview": "wc-preview.1803ba79.webp",
+     "thumb": "wc-thumb.f20ddf27.webp"
     },
     {
      "id": "bedroom_1",
      "yaw": 180,
      "x": 43.94,
      "y": 25.28,
-     "pano": "bedroom_1.30c28347.webp",
-     "preview": "bedroom_1-preview.5b8e3605.webp",
-     "thumb": "bedroom_1-thumb.78511a69.webp"
+     "pano": "bedroom_1.f4b9f11b.webp",
+     "preview": "bedroom_1-preview.ce16f365.webp",
+     "thumb": "bedroom_1-thumb.75c07f2b.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 180,
      "x": 62.34,
      "y": 25.28,
-     "pano": "bedroom_2.b581cf1c.webp",
-     "preview": "bedroom_2-preview.7bf35d68.webp",
-     "thumb": "bedroom_2-thumb.69dbc574.webp"
+     "pano": "bedroom_2.412a2b51.webp",
+     "preview": "bedroom_2-preview.e24f0b50.webp",
+     "thumb": "bedroom_2-thumb.bee4a217.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 180,
      "x": 82.48,
      "y": 15.45,
-     "pano": "bedroom_3.cfc8b6ae.webp",
-     "preview": "bedroom_3-preview.6e9a44e1.webp",
-     "thumb": "bedroom_3-thumb.b6c1af8d.webp"
+     "pano": "bedroom_3.d64ad74c.webp",
+     "preview": "bedroom_3-preview.7e79f2cd.webp",
+     "thumb": "bedroom_3-thumb.355320d9.webp"
     },
     {
      "id": "terrace",
      "yaw": 5,
      "x": 9.49,
      "y": 16.44,
-     "pano": "terrace.37c0ad6a.webp",
-     "preview": "terrace-preview.d717b29b.webp",
-     "thumb": "terrace-thumb.b2eddbc4.webp"
+     "pano": "terrace.f815279c.webp",
+     "preview": "terrace-preview.a504518a.webp",
+     "thumb": "terrace-thumb.7fa16e01.webp"
     }
    ]
   },
@@ -455,97 +455,97 @@
    "pdfPath": "Residences Apartments/Elsa Residence PDF/Elsa Blloku A/Elsa-A-114m².pdf",
    "area": 114.52,
    "planAspect": 1.0765,
-   "plan": "plan.641f3493.webp",
+   "plan": "plan.3c7132c8.webp",
    "rooms": [
     {
      "id": "living",
      "yaw": 200,
      "x": 87.77,
      "y": 33.21,
-     "pano": "living.2d3b3585.webp",
-     "preview": "living-preview.368baa4d.webp",
-     "thumb": "living-thumb.826820e7.webp"
+     "pano": "living.b35b9e5c.webp",
+     "preview": "living-preview.1b2217fe.webp",
+     "thumb": "living-thumb.328323eb.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 40,
      "x": 64.97,
      "y": 74.11,
-     "pano": "kitchen_dining.371a084f.webp",
-     "preview": "kitchen_dining-preview.67645ca2.webp",
-     "thumb": "kitchen_dining-thumb.addcc7e1.webp"
+     "pano": "kitchen_dining.29ddbd63.webp",
+     "preview": "kitchen_dining-preview.b9a51a0a.webp",
+     "thumb": "kitchen_dining-thumb.f479582d.webp"
     },
     {
      "id": "corridor",
-     "yaw": 65,
+     "yaw": 90,
      "x": 35.33,
      "y": 62.33,
-     "pano": "corridor.7b4fd093.webp",
-     "preview": "corridor-preview.a38a7593.webp",
-     "thumb": "corridor-thumb.8d5b2aa8.webp"
+     "pano": "corridor.0f969c64.webp",
+     "preview": "corridor-preview.f926c89b.webp",
+     "thumb": "corridor-thumb.a4f4c5f9.webp"
     },
     {
      "id": "entry",
      "yaw": 190,
      "x": 13.3,
      "y": 74.52,
-     "pano": "entry.087b776a.webp",
-     "preview": "entry-preview.6c8b46e7.webp",
-     "thumb": "entry-thumb.59ec7818.webp"
+     "pano": "entry.19cc79f2.webp",
+     "preview": "entry-preview.e8b3918c.webp",
+     "thumb": "entry-thumb.aac08331.webp"
     },
     {
      "id": "wc",
-     "yaw": 10,
+     "yaw": 170,
      "x": 23.18,
      "y": 78.2,
-     "pano": "wc.8535bb8b.webp",
-     "preview": "wc-preview.f5b3a36e.webp",
-     "thumb": "wc-thumb.099e2761.webp"
+     "pano": "wc.89d23d7b.webp",
+     "preview": "wc-preview.f91536dc.webp",
+     "thumb": "wc-thumb.76d4a1c2.webp"
     },
     {
      "id": "bathroom",
      "yaw": 5,
      "x": 37.61,
      "y": 79.84,
-     "pano": "bathroom.98414305.webp",
-     "preview": "bathroom-preview.2dee335f.webp",
-     "thumb": "bathroom-thumb.43a8fbd0.webp"
+     "pano": "bathroom.d757c336.webp",
+     "preview": "bathroom-preview.69cc6d0b.webp",
+     "thumb": "bathroom-thumb.d4e89e22.webp"
     },
     {
      "id": "bedroom_1",
      "yaw": 0,
      "x": 15.58,
      "y": 49.16,
-     "pano": "bedroom_1.6b2a4959.webp",
-     "preview": "bedroom_1-preview.317636e7.webp",
-     "thumb": "bedroom_1-thumb.0737680e.webp"
+     "pano": "bedroom_1.74c18d04.webp",
+     "preview": "bedroom_1-preview.552e3854.webp",
+     "thumb": "bedroom_1-thumb.49c8dda1.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 180,
      "x": 36.4,
      "y": 33.21,
-     "pano": "bedroom_2.5153b90e.webp",
-     "preview": "bedroom_2-preview.2ba5bbaf.webp",
-     "thumb": "bedroom_2-thumb.487e49b9.webp"
+     "pano": "bedroom_2.c51a6235.webp",
+     "preview": "bedroom_2-preview.78107c97.webp",
+     "thumb": "bedroom_2-thumb.0162f8d5.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 180,
      "x": 55.93,
      "y": 33.21,
-     "pano": "bedroom_3.51d2b857.webp",
-     "preview": "bedroom_3-preview.09a76e9a.webp",
-     "thumb": "bedroom_3-thumb.979b4a19.webp"
+     "pano": "bedroom_3.9ef688e5.webp",
+     "preview": "bedroom_3-preview.87a94e87.webp",
+     "thumb": "bedroom_3-thumb.e7b29888.webp"
     },
     {
      "id": "terrace",
      "yaw": 5,
      "x": 71.05,
      "y": 11.45,
-     "pano": "terrace.ddae0dde.webp",
-     "preview": "terrace-preview.97b5f341.webp",
-     "thumb": "terrace-thumb.b966bdde.webp"
+     "pano": "terrace.aee88c4c.webp",
+     "preview": "terrace-preview.303737e0.webp",
+     "thumb": "terrace-thumb.610d3012.webp"
     }
    ]
   },
