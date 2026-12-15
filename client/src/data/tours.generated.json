@@ -562,36 +562,36 @@
      "yaw": 195,
      "x": 47.41,
      "y": 23.57,
-     "pano": "living.9d55aa96.webp",
-     "preview": "living-preview.228392ba.webp",
-     "thumb": "living-thumb.76520770.webp"
+     "pano": "living.e142918b.webp",
+     "preview": "living-preview.61a83812.webp",
+     "thumb": "living-thumb.9edcddaa.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 10,
      "x": 38.04,
      "y": 47.67,
-     "pano": "kitchen_dining.2154c589.webp",
-     "preview": "kitchen_dining-preview.faf4056a.webp",
-     "thumb": "kitchen_dining-thumb.048ec222.webp"
+     "pano": "kitchen_dining.eb8b8d65.webp",
+     "preview": "kitchen_dining-preview.53829c9c.webp",
+     "thumb": "kitchen_dining-thumb.92e22895.webp"
     },
     {
      "id": "entry",
      "yaw": 20,
      "x": 48.18,
      "y": 79.45,
-     "pano": "entry.6a5bee06.webp",
-     "preview": "entry-preview.03b14e2e.webp",
-     "thumb": "entry-thumb.0408bac1.webp"
+     "pano": "entry.267d7b44.webp",
+     "preview": "entry-preview.cf5b1644.webp",
+     "thumb": "entry-thumb.07eef93c.webp"
     },
     {
      "id": "bedroom",
      "yaw": 155,
      "x": 66.48,
      "y": 34.85,
-     "pano": "bedroom.7ffec115.webp",
-     "preview": "bedroom-preview.fe95914f.webp",
-     "thumb": "bedroom-thumb.a7dd5bc6.webp"
+     "pano": "bedroom.ffa3c8a4.webp",
+     "preview": "bedroom-preview.f2d0cf30.webp",
+     "thumb": "bedroom-thumb.248604e0.webp"
     },
     {
      "id": "bathroom",
@@ -607,9 +607,9 @@
      "yaw": 0,
      "x": 69.46,
      "y": 11.27,
-     "pano": "terrace.fcc0f7a2.webp",
-     "preview": "terrace-preview.3b1d9f39.webp",
-     "thumb": "terrace-thumb.4aea4dba.webp"
+     "pano": "terrace.dc5d3dd8.webp",
+     "preview": "terrace-preview.efd5cdea.webp",
+     "thumb": "terrace-thumb.026935c4.webp"
     }
    ]
   },
@@ -626,27 +626,27 @@
      "yaw": 355,
      "x": 67.22,
      "y": 59.92,
-     "pano": "living.fdc62190.webp",
-     "preview": "living-preview.a15b65bf.webp",
-     "thumb": "living-thumb.d820841c.webp"
+     "pano": "living.9934b2c9.webp",
+     "preview": "living-preview.b6089b8b.webp",
+     "thumb": "living-thumb.b6c343f2.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 170,
      "x": 58.44,
      "y": 36.25,
-     "pano": "kitchen_dining.342da66f.webp",
-     "preview": "kitchen_dining-preview.e95474c8.webp",
-     "thumb": "kitchen_dining-thumb.f2a975e7.webp"
+     "pano": "kitchen_dining.9fe326f9.webp",
+     "preview": "kitchen_dining-preview.cb6bd591.webp",
+     "thumb": "kitchen_dining-thumb.3fadc128.webp"
     },
     {
      "id": "corridor",
      "yaw": 130,
      "x": 23.09,
      "y": 14.4,
-     "pano": "corridor.20767a0a.webp",
-     "preview": "corridor-preview.c706d440.webp",
-     "thumb": "corridor-thumb.44f59c3b.webp"
+     "pano": "corridor.a79ce384.webp",
+     "preview": "corridor-preview.8c6c8722.webp",
+     "thumb": "corridor-thumb.eac1e49a.webp"
     },
     {
      "id": "bathroom",
@@ -662,18 +662,18 @@
      "yaw": 335,
      "x": 32.73,
      "y": 73.51,
-     "pano": "bedroom.380146d2.webp",
-     "preview": "bedroom-preview.eaaa1122.webp",
-     "thumb": "bedroom-thumb.33076c51.webp"
+     "pano": "bedroom.04a6af04.webp",
+     "preview": "bedroom-preview.67dc635b.webp",
+     "thumb": "bedroom-thumb.9eb539b2.webp"
     },
     {
      "id": "terrace",
      "yaw": 140,
      "x": 60.58,
      "y": 89.12,
-     "pano": "terrace.983655c2.webp",
-     "preview": "terrace-preview.bbdf8d2f.webp",
-     "thumb": "terrace-thumb.5865d707.webp"
+     "pano": "terrace.c4fc0e46.webp",
+     "preview": "terrace-preview.fe136702.webp",
+     "thumb": "terrace-thumb.01a6ccc4.webp"
     }
    ]
   },
@@ -690,27 +690,27 @@
      "yaw": 190,
      "x": 28.95,
      "y": 43.3,
-     "pano": "living.94c4fafa.webp",
-     "preview": "living-preview.bb717f45.webp",
-     "thumb": "living-thumb.659e13a9.webp"
+     "pano": "living.235a23b1.webp",
+     "preview": "living-preview.9d8a84e9.webp",
+     "thumb": "living-thumb.b04250ee.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 335,
      "x": 32.77,
      "y": 76.87,
-     "pano": "kitchen_dining.027cc0d8.webp",
-     "preview": "kitchen_dining-preview.d3834131.webp",
-     "thumb": "kitchen_dining-thumb.22d196c9.webp"
+     "pano": "kitchen_dining.0a5210d6.webp",
+     "preview": "kitchen_dining-preview.1118654a.webp",
+     "thumb": "kitchen_dining-thumb.7bcf4ba1.webp"
     },
     {
      "id": "corridor",
      "yaw": 90,
      "x": 57.39,
      "y": 68.32,
-     "pano": "corridor.4a2ae7a7.webp",
-     "preview": "corridor-preview.8834626a.webp",
-     "thumb": "corridor-thumb.4e74cbe1.webp"
+     "pano": "corridor.a378ec04.webp",
+     "preview": "corridor-preview.df686188.webp",
+     "thumb": "corridor-thumb.f4cdef7b.webp"
     },
     {
      "id": "bathroom",
@@ -735,27 +735,27 @@
      "yaw": 185,
      "x": 54.84,
      "y": 29.04,
-     "pano": "bedroom.13a59709.webp",
-     "preview": "bedroom-preview.cd517781.webp",
-     "thumb": "bedroom-thumb.02fd8295.webp"
+     "pano": "bedroom.19fe7f6b.webp",
+     "preview": "bedroom-preview.fb8838b3.webp",
+     "thumb": "bedroom-thumb.97c58430.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 0,
      "x": 73.94,
      "y": 46.52,
-     "pano": "bedroom_2.918d185e.webp",
-     "preview": "bedroom_2-preview.15515d24.webp",
-     "thumb": "bedroom_2-thumb.cba591a7.webp"
+     "pano": "bedroom_2.f8b1c20a.webp",
+     "preview": "bedroom_2-preview.5f60883a.webp",
+     "thumb": "bedroom_2-thumb.6537346f.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 15.37,
      "y": 12.95,
-     "pano": "terrace.95ab212e.webp",
-     "preview": "terrace-preview.5006dd6d.webp",
-     "thumb": "terrace-thumb.f14610df.webp"
+     "pano": "terrace.605c515f.webp",
+     "preview": "terrace-preview.e7eeb926.webp",
+     "thumb": "terrace-thumb.bbb6b9fb.webp"
     }
    ]
   },
@@ -854,27 +854,27 @@
      "yaw": 170,
      "x": 71.33,
      "y": 41.42,
-     "pano": "living.3eeed2d9.webp",
-     "preview": "living-preview.af878f57.webp",
-     "thumb": "living-thumb.389092f5.webp"
+     "pano": "living.91b72862.webp",
+     "preview": "living-preview.f84c5957.webp",
+     "thumb": "living-thumb.2a9ef8c4.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 345,
      "x": 80.34,
      "y": 81.91,
-     "pano": "kitchen_dining.9d780a4c.webp",
-     "preview": "kitchen_dining-preview.e7df6a97.webp",
-     "thumb": "kitchen_dining-thumb.11eff6b4.webp"
+     "pano": "kitchen_dining.a19280c4.webp",
+     "preview": "kitchen_dining-preview.1c37d8fa.webp",
+     "thumb": "kitchen_dining-thumb.6d4dbc24.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 32.55,
      "y": 63.57,
-     "pano": "corridor.1cdfeb21.webp",
-     "preview": "corridor-preview.4bb72e0f.webp",
-     "thumb": "corridor-thumb.d549f102.webp"
+     "pano": "corridor.87ea38d9.webp",
+     "preview": "corridor-preview.5d24bc83.webp",
+     "thumb": "corridor-thumb.4e6ceb3b.webp"
     },
     {
      "id": "bathroom",
@@ -899,27 +899,27 @@
      "yaw": 355,
      "x": 22.63,
      "y": 49.69,
-     "pano": "bedroom.27e63f40.webp",
-     "preview": "bedroom-preview.e5da7aee.webp",
-     "thumb": "bedroom-thumb.fabcad7c.webp"
+     "pano": "bedroom.1c83752b.webp",
+     "preview": "bedroom-preview.332bcb00.webp",
+     "thumb": "bedroom-thumb.c953463d.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 20,
      "x": 39.77,
      "y": 50.76,
-     "pano": "bedroom_2.26cdb168.webp",
-     "preview": "bedroom_2-preview.e6c083c4.webp",
-     "thumb": "bedroom_2-thumb.8a9c48d6.webp"
+     "pano": "bedroom_2.f80d1475.webp",
+     "preview": "bedroom_2-preview.9fda75e6.webp",
+     "thumb": "bedroom_2-thumb.f69b15b0.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 63.21,
      "y": 11.68,
-     "pano": "terrace.bd023241.webp",
-     "preview": "terrace-preview.5127e583.webp",
-     "thumb": "terrace-thumb.76cb7ac9.webp"
+     "pano": "terrace.a9474794.webp",
+     "preview": "terrace-preview.656ab8d3.webp",
+     "thumb": "terrace-thumb.2aff7c34.webp"
     }
    ]
   },
@@ -936,72 +936,72 @@
      "yaw": 115,
      "x": 24.24,
      "y": 40.73,
-     "pano": "living.60d7b96f.webp",
-     "preview": "living-preview.83de189e.webp",
-     "thumb": "living-thumb.ee53cc7c.webp"
+     "pano": "living.38fdfe6a.webp",
+     "preview": "living-preview.eb989be2.webp",
+     "thumb": "living-thumb.03a32a3b.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 60,
      "x": 18.05,
      "y": 67.0,
-     "pano": "kitchen_dining.df69ded1.webp",
-     "preview": "kitchen_dining-preview.528c868d.webp",
-     "thumb": "kitchen_dining-thumb.106e26f1.webp"
+     "pano": "kitchen_dining.adfaf79e.webp",
+     "preview": "kitchen_dining-preview.0fd255df.webp",
+     "thumb": "kitchen_dining-thumb.d5e16790.webp"
     },
     {
      "id": "corridor",
      "yaw": 260,
      "x": 56.0,
      "y": 37.26,
-     "pano": "corridor.7a17d1c4.webp",
-     "preview": "corridor-preview.f09309ed.webp",
-     "thumb": "corridor-thumb.337f56ac.webp"
+     "pano": "corridor.45cb689e.webp",
+     "preview": "corridor-preview.b2024f08.webp",
+     "thumb": "corridor-thumb.3bbddbee.webp"
     },
     {
      "id": "bathroom",
      "yaw": 80,
      "x": 59.1,
      "y": 16.95,
-     "pano": "bathroom.a1d7cd6d.webp",
-     "preview": "bathroom-preview.b21253ba.webp",
-     "thumb": "bathroom-thumb.f90f611f.webp"
+     "pano": "bathroom.4dc2eeb9.webp",
+     "preview": "bathroom-preview.8dd369b7.webp",
+     "thumb": "bathroom-thumb.ab1e562c.webp"
     },
     {
      "id": "bedroom",
      "yaw": 75,
      "x": 47.87,
      "y": 85.83,
-     "pano": "bedroom.de185471.webp",
-     "preview": "bedroom-preview.8c175b4f.webp",
-     "thumb": "bedroom-thumb.5d17f8c5.webp"
+     "pano": "bedroom.746c7340.webp",
+     "preview": "bedroom-preview.1f8a7dac.webp",
+     "thumb": "bedroom-thumb.0487d9f2.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 25,
      "x": 77.3,
      "y": 86.32,
-     "pano": "bedroom_2.51b4e2ed.webp",
-     "preview": "bedroom_2-preview.1f47e720.webp",
-     "thumb": "bedroom_2-thumb.7133c1b8.webp"
+     "pano": "bedroom_2.687912b2.webp",
+     "preview": "bedroom_2-preview.fd8212cb.webp",
+     "thumb": "bedroom_2-thumb.293da5a6.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 100,
      "x": 24.24,
      "y": 14.47,
-     "pano": "bedroom_3.cb691a6c.webp",
-     "preview": "bedroom_3-preview.dd7f257b.webp",
-     "thumb": "bedroom_3-thumb.3363977b.webp"
+     "pano": "bedroom_3.2e552572.webp",
+     "preview": "bedroom_3-preview.102ae47f.webp",
+     "thumb": "bedroom_3-thumb.818d9e46.webp"
     },
     {
      "id": "terrace",
      "yaw": 145,
      "x": 18.82,
      "y": 87.81,
-     "pano": "terrace.2ff4b09e.webp",
-     "preview": "terrace-preview.db91af15.webp",
-     "thumb": "terrace-thumb.95fd450b.webp"
+     "pano": "terrace.2421250f.webp",
+     "preview": "terrace-preview.dbf50f6c.webp",
+     "thumb": "terrace-thumb.a642a822.webp"
     }
    ]
   },
@@ -1018,27 +1018,27 @@
      "yaw": 180,
      "x": 24.34,
      "y": 48.54,
-     "pano": "living.60216b1b.webp",
-     "preview": "living-preview.40cc44bf.webp",
-     "thumb": "living-thumb.b7bbd6e3.webp"
+     "pano": "living.a46878ed.webp",
+     "preview": "living-preview.3a945504.webp",
+     "thumb": "living-thumb.b6bd0e3f.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 310,
      "x": 35.52,
      "y": 76.75,
-     "pano": "kitchen_dining.dba9e365.webp",
-     "preview": "kitchen_dining-preview.9618b66b.webp",
-     "thumb": "kitchen_dining-thumb.415bc2b1.webp"
+     "pano": "kitchen_dining.e5850d8f.webp",
+     "preview": "kitchen_dining-preview.bb72e54d.webp",
+     "thumb": "kitchen_dining-thumb.7cdcd4d0.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 58.6,
      "y": 68.61,
-     "pano": "corridor.95886e2d.webp",
-     "preview": "corridor-preview.87765b9e.webp",
-     "thumb": "corridor-thumb.cfa8e5fa.webp"
+     "pano": "corridor.5c5afd9d.webp",
+     "preview": "corridor-preview.154e3a1a.webp",
+     "thumb": "corridor-thumb.21216dc7.webp"
     },
     {
      "id": "bathroom",
@@ -1063,36 +1063,36 @@
      "yaw": 90,
      "x": 76.78,
      "y": 33.29,
-     "pano": "bedroom.bbe9402b.webp",
-     "preview": "bedroom-preview.300a6bd1.webp",
-     "thumb": "bedroom-thumb.1c50f81e.webp"
+     "pano": "bedroom.ac2ac397.webp",
+     "preview": "bedroom-preview.bc1094f9.webp",
+     "thumb": "bedroom-thumb.8545c38a.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 5,
      "x": 41.82,
      "y": 49.93,
-     "pano": "bedroom_2.f022901f.webp",
-     "preview": "bedroom_2-preview.1ff3c337.webp",
-     "thumb": "bedroom_2-thumb.0b3099a1.webp"
+     "pano": "bedroom_2.8d448a0e.webp",
+     "preview": "bedroom_2-preview.62f9812e.webp",
+     "thumb": "bedroom_2-thumb.22e1bb40.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 5,
      "x": 60.7,
      "y": 50.86,
-     "pano": "bedroom_3.903ca6f6.webp",
-     "preview": "bedroom_3-preview.11842020.webp",
-     "thumb": "bedroom_3-thumb.68f9021d.webp"
+     "pano": "bedroom_3.9c260366.webp",
+     "preview": "bedroom_3-preview.ca8cf2d5.webp",
+     "thumb": "bedroom_3-thumb.98de4d81.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 12.45,
      "y": 12.02,
-     "pano": "terrace.f4a13d92.webp",
-     "preview": "terrace-preview.21bdf16f.webp",
-     "thumb": "terrace-thumb.de79cd66.webp"
+     "pano": "terrace.968e42fb.webp",
+     "preview": "terrace-preview.6d881813.webp",
+     "thumb": "terrace-thumb.98d5ecaf.webp"
     }
    ]
   },
@@ -1109,27 +1109,27 @@
      "yaw": 155,
      "x": 70.05,
      "y": 36.57,
-     "pano": "living.9e5a1d97.webp",
-     "preview": "living-preview.d58ea7dc.webp",
-     "thumb": "living-thumb.4822473d.webp"
+     "pano": "living.d475a6a6.webp",
+     "preview": "living-preview.ee3d17ad.webp",
+     "thumb": "living-thumb.107b159b.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 0,
      "x": 78.95,
      "y": 83.3,
-     "pano": "kitchen_dining.e6644e39.webp",
-     "preview": "kitchen_dining-preview.9f192bf6.webp",
-     "thumb": "kitchen_dining-thumb.050601e3.webp"
+     "pano": "kitchen_dining.b78c8795.webp",
+     "preview": "kitchen_dining-preview.a4aa6347.webp",
+     "thumb": "kitchen_dining-thumb.7230a1e1.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 43.37,
      "y": 63.86,
-     "pano": "corridor.b39161d1.webp",
-     "preview": "corridor-preview.a30550c0.webp",
-     "thumb": "corridor-thumb.f7238e57.webp"
+     "pano": "corridor.8a594d2d.webp",
+     "preview": "corridor-preview.f6ab0795.webp",
+     "thumb": "corridor-thumb.25df1a6e.webp"
     },
     {
      "id": "bathroom",
@@ -1154,45 +1154,45 @@
      "yaw": 5,
      "x": 14.46,
      "y": 52.29,
-     "pano": "bedroom.2162cdbd.webp",
-     "preview": "bedroom-preview.cdf9b2cf.webp",
-     "thumb": "bedroom-thumb.8888d472.webp"
+     "pano": "bedroom.f1ab06da.webp",
+     "preview": "bedroom-preview.3d867136.webp",
+     "thumb": "bedroom-thumb.4d975217.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 350,
      "x": 37.44,
      "y": 53.11,
-     "pano": "bedroom_2.7592cb94.webp",
-     "preview": "bedroom_2-preview.8a952637.webp",
-     "thumb": "bedroom_2-thumb.aa1be80d.webp"
+     "pano": "bedroom_2.cd9b5df6.webp",
+     "preview": "bedroom_2-preview.13695625.webp",
+     "thumb": "bedroom_2-thumb.82fc01da.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 5,
      "x": 52.63,
      "y": 52.29,
-     "pano": "bedroom_3.a6bd208a.webp",
-     "preview": "bedroom_3-preview.90acbe7e.webp",
-     "thumb": "bedroom_3-thumb.e7f17310.webp"
+     "pano": "bedroom_3.7d6d6796.webp",
+     "preview": "bedroom_3-preview.6f5a8bce.webp",
+     "thumb": "bedroom_3-thumb.dc8c93ba.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 12.97,
      "y": 17.72,
-     "pano": "terrace.626a5a21.webp",
-     "preview": "terrace-preview.f02a538a.webp",
-     "thumb": "terrace-thumb.73d2ec85.webp"
+     "pano": "terrace.cc701d34.webp",
+     "preview": "terrace-preview.db8e5251.webp",
+     "thumb": "terrace-thumb.09cddaa4.webp"
     },
     {
      "id": "terrace_2",
      "yaw": 0,
      "x": 78.21,
      "y": 10.94,
-     "pano": "terrace_2.5e4b4795.webp",
-     "preview": "terrace_2-preview.a5b68e9b.webp",
-     "thumb": "terrace_2-thumb.8557c83a.webp"
+     "pano": "terrace_2.0e38c590.webp",
+     "preview": "terrace_2-preview.4aa33e22.webp",
+     "thumb": "terrace_2-thumb.8b102135.webp"
     }
    ]
   },
@@ -1202,7 +1202,7 @@
    "media": "elsa-l15",
    "area": 127.11,
    "planAspect": 0.4908,
-   "plan": "plan.5ea13546.webp",
+   "plan": "plan.2dffa43c.webp",
    "rooms": [
     {
      "id": "living",
@@ -1409,36 +1409,36 @@
      "yaw": 195,
      "x": 47.41,
      "y": 23.57,
-     "pano": "living.9d55aa96.webp",
-     "preview": "living-preview.228392ba.webp",
-     "thumb": "living-thumb.76520770.webp"
+     "pano": "living.e142918b.webp",
+     "preview": "living-preview.61a83812.webp",
+     "thumb": "living-thumb.9edcddaa.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 10,
      "x": 38.04,
      "y": 47.67,
-     "pano": "kitchen_dining.2154c589.webp",
-     "preview": "kitchen_dining-preview.faf4056a.webp",
-     "thumb": "kitchen_dining-thumb.048ec222.webp"
+     "pano": "kitchen_dining.eb8b8d65.webp",
+     "preview": "kitchen_dining-preview.53829c9c.webp",
+     "thumb": "kitchen_dining-thumb.92e22895.webp"
     },
     {
      "id": "entry",
      "yaw": 20,
      "x": 48.18,
      "y": 79.45,
-     "pano": "entry.6a5bee06.webp",
-     "preview": "entry-preview.03b14e2e.webp",
-     "thumb": "entry-thumb.0408bac1.webp"
+     "pano": "entry.267d7b44.webp",
+     "preview": "entry-preview.cf5b1644.webp",
+     "thumb": "entry-thumb.07eef93c.webp"
     },
     {
      "id": "bedroom",
      "yaw": 155,
      "x": 66.48,
      "y": 34.85,
-     "pano": "bedroom.7ffec115.webp",
-     "preview": "bedroom-preview.fe95914f.webp",
-     "thumb": "bedroom-thumb.a7dd5bc6.webp"
+     "pano": "bedroom.ffa3c8a4.webp",
+     "preview": "bedroom-preview.f2d0cf30.webp",
+     "thumb": "bedroom-thumb.248604e0.webp"
     },
     {
      "id": "bathroom",
@@ -1454,9 +1454,9 @@
      "yaw": 0,
      "x": 69.46,
      "y": 11.27,
-     "pano": "terrace.fcc0f7a2.webp",
-     "preview": "terrace-preview.3b1d9f39.webp",
-     "thumb": "terrace-thumb.4aea4dba.webp"
+     "pano": "terrace.dc5d3dd8.webp",
+     "preview": "terrace-preview.efd5cdea.webp",
+     "thumb": "terrace-thumb.026935c4.webp"
     }
    ]
   },
@@ -1473,36 +1473,36 @@
      "yaw": 195,
      "x": 47.41,
      "y": 23.57,
-     "pano": "living.9d55aa96.webp",
-     "preview": "living-preview.228392ba.webp",
-     "thumb": "living-thumb.76520770.webp"
+     "pano": "living.e142918b.webp",
+     "preview": "living-preview.61a83812.webp",
+     "thumb": "living-thumb.9edcddaa.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 10,
      "x": 38.04,
      "y": 47.67,
-     "pano": "kitchen_dining.2154c589.webp",
-     "preview": "kitchen_dining-preview.faf4056a.webp",
-     "thumb": "kitchen_dining-thumb.048ec222.webp"
+     "pano": "kitchen_dining.eb8b8d65.webp",
+     "preview": "kitchen_dining-preview.53829c9c.webp",
+     "thumb": "kitchen_dining-thumb.92e22895.webp"
     },
     {
      "id": "entry",
      "yaw": 20,
      "x": 48.18,
      "y": 79.45,
-     "pano": "entry.6a5bee06.webp",
-     "preview": "entry-preview.03b14e2e.webp",
-     "thumb": "entry-thumb.0408bac1.webp"
+     "pano": "entry.267d7b44.webp",
+     "preview": "entry-preview.cf5b1644.webp",
+     "thumb": "entry-thumb.07eef93c.webp"
     },
     {
      "id": "bedroom",
      "yaw": 155,
      "x": 66.48,
      "y": 34.85,
-     "pano": "bedroom.7ffec115.webp",
-     "preview": "bedroom-preview.fe95914f.webp",
-     "thumb": "bedroom-thumb.a7dd5bc6.webp"
+     "pano": "bedroom.ffa3c8a4.webp",
+     "preview": "bedroom-preview.f2d0cf30.webp",
+     "thumb": "bedroom-thumb.248604e0.webp"
     },
     {
      "id": "bathroom",
@@ -1518,9 +1518,9 @@
      "yaw": 0,
      "x": 69.46,
      "y": 11.27,
-     "pano": "terrace.fcc0f7a2.webp",
-     "preview": "terrace-preview.3b1d9f39.webp",
-     "thumb": "terrace-thumb.4aea4dba.webp"
+     "pano": "terrace.dc5d3dd8.webp",
+     "preview": "terrace-preview.efd5cdea.webp",
+     "thumb": "terrace-thumb.026935c4.webp"
     }
    ]
   },
@@ -1537,27 +1537,27 @@
      "yaw": 355,
      "x": 67.22,
      "y": 59.92,
-     "pano": "living.f76ef52c.webp",
-     "preview": "living-preview.d567348c.webp",
-     "thumb": "living-thumb.414ffd31.webp"
+     "pano": "living.74f16e8a.webp",
+     "preview": "living-preview.4032d527.webp",
+     "thumb": "living-thumb.eb8c6847.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 170,
      "x": 58.44,
      "y": 36.25,
-     "pano": "kitchen_dining.e4c7ad7d.webp",
-     "preview": "kitchen_dining-preview.9c1e170a.webp",
-     "thumb": "kitchen_dining-thumb.d9e70648.webp"
+     "pano": "kitchen_dining.eb4fde4c.webp",
+     "preview": "kitchen_dining-preview.9c5517ea.webp",
+     "thumb": "kitchen_dining-thumb.938d7fb2.webp"
     },
     {
      "id": "corridor",
      "yaw": 125,
      "x": 23.09,
      "y": 13.39,
-     "pano": "corridor.a59e6527.webp",
-     "preview": "corridor-preview.b910d20e.webp",
-     "thumb": "corridor-thumb.faf6352f.webp"
+     "pano": "corridor.d5ece921.webp",
+     "preview": "corridor-preview.f34fea2c.webp",
+     "thumb": "corridor-thumb.733c2848.webp"
     },
     {
      "id": "bathroom",
@@ -1573,18 +1573,18 @@
      "yaw": 335,
      "x": 32.73,
      "y": 73.51,
-     "pano": "bedroom.f7636c9f.webp",
-     "preview": "bedroom-preview.ece42059.webp",
-     "thumb": "bedroom-thumb.f7f573b4.webp"
+     "pano": "bedroom.8f919f9f.webp",
+     "preview": "bedroom-preview.b75c5b73.webp",
+     "thumb": "bedroom-thumb.1be1a89f.webp"
     },
     {
      "id": "terrace",
      "yaw": 140,
      "x": 60.58,
      "y": 89.12,
-     "pano": "terrace.0f9b138a.webp",
-     "preview": "terrace-preview.22fbe1e0.webp",
-     "thumb": "terrace-thumb.83699d3f.webp"
+     "pano": "terrace.ecf6e6b6.webp",
+     "preview": "terrace-preview.fc4390d3.webp",
+     "thumb": "terrace-thumb.a4a11d46.webp"
     }
    ]
   },
@@ -1601,27 +1601,27 @@
      "yaw": 355,
      "x": 67.22,
      "y": 59.92,
-     "pano": "living.f76ef52c.webp",
-     "preview": "living-preview.d567348c.webp",
-     "thumb": "living-thumb.414ffd31.webp"
+     "pano": "living.74f16e8a.webp",
+     "preview": "living-preview.4032d527.webp",
+     "thumb": "living-thumb.eb8c6847.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 170,
      "x": 58.44,
      "y": 36.25,
-     "pano": "kitchen_dining.e4c7ad7d.webp",
-     "preview": "kitchen_dining-preview.9c1e170a.webp",
-     "thumb": "kitchen_dining-thumb.d9e70648.webp"
+     "pano": "kitchen_dining.eb4fde4c.webp",
+     "preview": "kitchen_dining-preview.9c5517ea.webp",
+     "thumb": "kitchen_dining-thumb.938d7fb2.webp"
     },
     {
      "id": "corridor",
      "yaw": 125,
      "x": 23.09,
      "y": 13.39,
-     "pano": "corridor.a59e6527.webp",
-     "preview": "corridor-preview.b910d20e.webp",
-     "thumb": "corridor-thumb.faf6352f.webp"
+     "pano": "corridor.d5ece921.webp",
+     "preview": "corridor-preview.f34fea2c.webp",
+     "thumb": "corridor-thumb.733c2848.webp"
     },
     {
      "id": "bathroom",
@@ -1637,18 +1637,18 @@
      "yaw": 335,
      "x": 32.73,
      "y": 73.51,
-     "pano": "bedroom.f7636c9f.webp",
-     "preview": "bedroom-preview.ece42059.webp",
-     "thumb": "bedroom-thumb.f7f573b4.webp"
+     "pano": "bedroom.8f919f9f.webp",
+     "preview": "bedroom-preview.b75c5b73.webp",
+     "thumb": "bedroom-thumb.1be1a89f.webp"
     },
     {
      "id": "terrace",
      "yaw": 140,
      "x": 60.58,
      "y": 89.12,
-     "pano": "terrace.0f9b138a.webp",
-     "preview": "terrace-preview.22fbe1e0.webp",
-     "thumb": "terrace-thumb.83699d3f.webp"
+     "pano": "terrace.ecf6e6b6.webp",
+     "preview": "terrace-preview.fc4390d3.webp",
+     "thumb": "terrace-thumb.a4a11d46.webp"
     }
    ]
   },
@@ -1729,27 +1729,27 @@
      "yaw": 190,
      "x": 28.95,
      "y": 43.3,
-     "pano": "living.94c4fafa.webp",
-     "preview": "living-preview.bb717f45.webp",
-     "thumb": "living-thumb.659e13a9.webp"
+     "pano": "living.235a23b1.webp",
+     "preview": "living-preview.9d8a84e9.webp",
+     "thumb": "living-thumb.b04250ee.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 335,
      "x": 32.77,
      "y": 76.87,
-     "pano": "kitchen_dining.027cc0d8.webp",
-     "preview": "kitchen_dining-preview.d3834131.webp",
-     "thumb": "kitchen_dining-thumb.22d196c9.webp"
+     "pano": "kitchen_dining.0a5210d6.webp",
+     "preview": "kitchen_dining-preview.1118654a.webp",
+     "thumb": "kitchen_dining-thumb.7bcf4ba1.webp"
     },
     {
      "id": "corridor",
      "yaw": 90,
      "x": 57.39,
      "y": 68.32,
-     "pano": "corridor.4a2ae7a7.webp",
-     "preview": "corridor-preview.8834626a.webp",
-     "thumb": "corridor-thumb.4e74cbe1.webp"
+     "pano": "corridor.a378ec04.webp",
+     "preview": "corridor-preview.df686188.webp",
+     "thumb": "corridor-thumb.f4cdef7b.webp"
     },
     {
      "id": "bathroom",
@@ -1774,27 +1774,27 @@
      "yaw": 185,
      "x": 54.84,
      "y": 29.04,
-     "pano": "bedroom.13a59709.webp",
-     "preview": "bedroom-preview.cd517781.webp",
-     "thumb": "bedroom-thumb.02fd8295.webp"
+     "pano": "bedroom.19fe7f6b.webp",
+     "preview": "bedroom-preview.fb8838b3.webp",
+     "thumb": "bedroom-thumb.97c58430.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 0,
      "x": 73.94,
      "y": 46.52,
-     "pano": "bedroom_2.918d185e.webp",
-     "preview": "bedroom_2-preview.15515d24.webp",
-     "thumb": "bedroom_2-thumb.cba591a7.webp"
+     "pano": "bedroom_2.f8b1c20a.webp",
+     "preview": "bedroom_2-preview.5f60883a.webp",
+     "thumb": "bedroom_2-thumb.6537346f.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 15.37,
      "y": 12.95,
-     "pano": "terrace.95ab212e.webp",
-     "preview": "terrace-preview.5006dd6d.webp",
-     "thumb": "terrace-thumb.f14610df.webp"
+     "pano": "terrace.605c515f.webp",
+     "preview": "terrace-preview.e7eeb926.webp",
+     "thumb": "terrace-thumb.bbb6b9fb.webp"
     }
    ]
   },
@@ -1811,27 +1811,27 @@
      "yaw": 190,
      "x": 28.95,
      "y": 43.3,
-     "pano": "living.94c4fafa.webp",
-     "preview": "living-preview.bb717f45.webp",
-     "thumb": "living-thumb.659e13a9.webp"
+     "pano": "living.235a23b1.webp",
+     "preview": "living-preview.9d8a84e9.webp",
+     "thumb": "living-thumb.b04250ee.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 335,
      "x": 32.77,
      "y": 76.87,
-     "pano": "kitchen_dining.027cc0d8.webp",
-     "preview": "kitchen_dining-preview.d3834131.webp",
-     "thumb": "kitchen_dining-thumb.22d196c9.webp"
+     "pano": "kitchen_dining.0a5210d6.webp",
+     "preview": "kitchen_dining-preview.1118654a.webp",
+     "thumb": "kitchen_dining-thumb.7bcf4ba1.webp"
     },
     {
      "id": "corridor",
      "yaw": 90,
      "x": 57.39,
      "y": 68.32,
-     "pano": "corridor.4a2ae7a7.webp",
-     "preview": "corridor-preview.8834626a.webp",
-     "thumb": "corridor-thumb.4e74cbe1.webp"
+     "pano": "corridor.a378ec04.webp",
+     "preview": "corridor-preview.df686188.webp",
+     "thumb": "corridor-thumb.f4cdef7b.webp"
     },
     {
      "id": "bathroom",
@@ -1856,27 +1856,27 @@
      "yaw": 185,
      "x": 54.84,
      "y": 29.04,
-     "pano": "bedroom.13a59709.webp",
-     "preview": "bedroom-preview.cd517781.webp",
-     "thumb": "bedroom-thumb.02fd8295.webp"
+     "pano": "bedroom.19fe7f6b.webp",
+     "preview": "bedroom-preview.fb8838b3.webp",
+     "thumb": "bedroom-thumb.97c58430.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 0,
      "x": 73.94,
      "y": 46.52,
-     "pano": "bedroom_2.918d185e.webp",
-     "preview": "bedroom_2-preview.15515d24.webp",
-     "thumb": "bedroom_2-thumb.cba591a7.webp"
+     "pano": "bedroom_2.f8b1c20a.webp",
+     "preview": "bedroom_2-preview.5f60883a.webp",
+     "thumb": "bedroom_2-thumb.6537346f.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 15.37,
      "y": 12.95,
-     "pano": "terrace.95ab212e.webp",
-     "preview": "terrace-preview.5006dd6d.webp",
-     "thumb": "terrace-thumb.f14610df.webp"
+     "pano": "terrace.605c515f.webp",
+     "preview": "terrace-preview.e7eeb926.webp",
+     "thumb": "terrace-thumb.bbb6b9fb.webp"
     }
    ]
   },
@@ -1893,27 +1893,27 @@
      "yaw": 170,
      "x": 71.33,
      "y": 41.42,
-     "pano": "living.3eeed2d9.webp",
-     "preview": "living-preview.af878f57.webp",
-     "thumb": "living-thumb.389092f5.webp"
+     "pano": "living.91b72862.webp",
+     "preview": "living-preview.f84c5957.webp",
+     "thumb": "living-thumb.2a9ef8c4.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 345,
      "x": 80.34,
      "y": 81.91,
-     "pano": "kitchen_dining.9d780a4c.webp",
-     "preview": "kitchen_dining-preview.e7df6a97.webp",
-     "thumb": "kitchen_dining-thumb.11eff6b4.webp"
+     "pano": "kitchen_dining.a19280c4.webp",
+     "preview": "kitchen_dining-preview.1c37d8fa.webp",
+     "thumb": "kitchen_dining-thumb.6d4dbc24.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 32.55,
      "y": 63.57,
-     "pano": "corridor.1cdfeb21.webp",
-     "preview": "corridor-preview.4bb72e0f.webp",
-     "thumb": "corridor-thumb.d549f102.webp"
+     "pano": "corridor.87ea38d9.webp",
+     "preview": "corridor-preview.5d24bc83.webp",
+     "thumb": "corridor-thumb.4e6ceb3b.webp"
     },
     {
      "id": "bathroom",
@@ -1938,27 +1938,27 @@
      "yaw": 355,
      "x": 22.63,
      "y": 49.69,
-     "pano": "bedroom.27e63f40.webp",
-     "preview": "bedroom-preview.e5da7aee.webp",
-     "thumb": "bedroom-thumb.fabcad7c.webp"
+     "pano": "bedroom.1c83752b.webp",
+     "preview": "bedroom-preview.332bcb00.webp",
+     "thumb": "bedroom-thumb.c953463d.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 20,
      "x": 39.77,
      "y": 50.76,
-     "pano": "bedroom_2.26cdb168.webp",
-     "preview": "bedroom_2-preview.e6c083c4.webp",
-     "thumb": "bedroom_2-thumb.8a9c48d6.webp"
+     "pano": "bedroom_2.f80d1475.webp",
+     "preview": "bedroom_2-preview.9fda75e6.webp",
+     "thumb": "bedroom_2-thumb.f69b15b0.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 63.21,
      "y": 11.68,
-     "pano": "terrace.bd023241.webp",
-     "preview": "terrace-preview.5127e583.webp",
-     "thumb": "terrace-thumb.76cb7ac9.webp"
+     "pano": "terrace.a9474794.webp",
+     "preview": "terrace-preview.656ab8d3.webp",
+     "thumb": "terrace-thumb.2aff7c34.webp"
     }
    ]
   },
@@ -1975,27 +1975,27 @@
      "yaw": 170,
      "x": 71.33,
      "y": 41.42,
-     "pano": "living.3eeed2d9.webp",
-     "preview": "living-preview.af878f57.webp",
-     "thumb": "living-thumb.389092f5.webp"
+     "pano": "living.91b72862.webp",
+     "preview": "living-preview.f84c5957.webp",
+     "thumb": "living-thumb.2a9ef8c4.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 345,
      "x": 80.34,
      "y": 81.91,
-     "pano": "kitchen_dining.9d780a4c.webp",
-     "preview": "kitchen_dining-preview.e7df6a97.webp",
-     "thumb": "kitchen_dining-thumb.11eff6b4.webp"
+     "pano": "kitchen_dining.a19280c4.webp",
+     "preview": "kitchen_dining-preview.1c37d8fa.webp",
+     "thumb": "kitchen_dining-thumb.6d4dbc24.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 32.55,
      "y": 63.57,
-     "pano": "corridor.1cdfeb21.webp",
-     "preview": "corridor-preview.4bb72e0f.webp",
-     "thumb": "corridor-thumb.d549f102.webp"
+     "pano": "corridor.87ea38d9.webp",
+     "preview": "corridor-preview.5d24bc83.webp",
+     "thumb": "corridor-thumb.4e6ceb3b.webp"
     },
     {
      "id": "bathroom",
@@ -2020,27 +2020,27 @@
      "yaw": 355,
      "x": 22.63,
      "y": 49.69,
-     "pano": "bedroom.27e63f40.webp",
-     "preview": "bedroom-preview.e5da7aee.webp",
-     "thumb": "bedroom-thumb.fabcad7c.webp"
+     "pano": "bedroom.1c83752b.webp",
+     "preview": "bedroom-preview.332bcb00.webp",
+     "thumb": "bedroom-thumb.c953463d.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 20,
      "x": 39.77,
      "y": 50.76,
-     "pano": "bedroom_2.26cdb168.webp",
-     "preview": "bedroom_2-preview.e6c083c4.webp",
-     "thumb": "bedroom_2-thumb.8a9c48d6.webp"
+     "pano": "bedroom_2.f80d1475.webp",
+     "preview": "bedroom_2-preview.9fda75e6.webp",
+     "thumb": "bedroom_2-thumb.f69b15b0.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 63.21,
      "y": 11.68,
-     "pano": "terrace.bd023241.webp",
-     "preview": "terrace-preview.5127e583.webp",
-     "thumb": "terrace-thumb.76cb7ac9.webp"
+     "pano": "terrace.a9474794.webp",
+     "preview": "terrace-preview.656ab8d3.webp",
+     "thumb": "terrace-thumb.2aff7c34.webp"
     }
    ]
   },
@@ -2057,36 +2057,36 @@
      "yaw": 355,
      "x": 26.05,
      "y": 69.8,
-     "pano": "living.1e1be2a3.webp",
-     "preview": "living-preview.91240805.webp",
-     "thumb": "living-thumb.1d5b3bf6.webp"
+     "pano": "living.50cee3a3.webp",
+     "preview": "living-preview.88b0a663.webp",
+     "thumb": "living-thumb.0ce47326.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 215,
      "x": 38.12,
      "y": 29.41,
-     "pano": "kitchen_dining.2e91f582.webp",
-     "preview": "kitchen_dining-preview.da80bd3a.webp",
-     "thumb": "kitchen_dining-thumb.ba1e6a0b.webp"
+     "pano": "kitchen_dining.27b20050.webp",
+     "preview": "kitchen_dining-preview.90f57e93.webp",
+     "thumb": "kitchen_dining-thumb.127bba78.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 71.89,
      "y": 39.11,
-     "pano": "corridor.404bdf5a.webp",
-     "preview": "corridor-preview.fce0347a.webp",
-     "thumb": "corridor-thumb.c81e5caa.webp"
+     "pano": "corridor.f60befa5.webp",
+     "preview": "corridor-preview.0f3cb1f2.webp",
+     "thumb": "corridor-thumb.f10f7156.webp"
     },
     {
      "id": "bathroom",
      "yaw": 25,
      "x": 63.45,
      "y": 18.81,
-     "pano": "bathroom.c96121bc.webp",
-     "preview": "bathroom-preview.69dec858.webp",
-     "thumb": "bathroom-thumb.2d2917a4.webp"
+     "pano": "bathroom.b04e5aff.webp",
+     "preview": "bathroom-preview.a90e632f.webp",
+     "thumb": "bathroom-thumb.57737499.webp"
     },
     {
      "id": "wc",
@@ -2102,27 +2102,27 @@
      "yaw": 5,
      "x": 52.99,
      "y": 86.83,
-     "pano": "bedroom.1c8a0fe4.webp",
-     "preview": "bedroom-preview.cfaa795a.webp",
-     "thumb": "bedroom-thumb.8a35660a.webp"
+     "pano": "bedroom.cbbc8e59.webp",
+     "preview": "bedroom-preview.40d6092c.webp",
+     "thumb": "bedroom-thumb.7b94e15a.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 175,
      "x": 80.33,
      "y": 53.96,
-     "pano": "bedroom_2.00857b6d.webp",
-     "preview": "bedroom_2-preview.5b77f781.webp",
-     "thumb": "bedroom_2-thumb.69d1a15a.webp"
+     "pano": "bedroom_2.363a4d83.webp",
+     "preview": "bedroom_2-preview.8a82b11a.webp",
+     "thumb": "bedroom_2-thumb.d6682b56.webp"
     },
     {
      "id": "terrace",
      "yaw": 145,
      "x": 20.02,
      "y": 87.62,
-     "pano": "terrace.27c729ff.webp",
-     "preview": "terrace-preview.0d4295d5.webp",
-     "thumb": "terrace-thumb.6d166adf.webp"
+     "pano": "terrace.4bcce3ed.webp",
+     "preview": "terrace-preview.56803bd9.webp",
+     "thumb": "terrace-thumb.f734658f.webp"
     }
    ]
   },
@@ -2139,36 +2139,36 @@
      "yaw": 355,
      "x": 26.05,
      "y": 69.8,
-     "pano": "living.1e1be2a3.webp",
-     "preview": "living-preview.91240805.webp",
-     "thumb": "living-thumb.1d5b3bf6.webp"
+     "pano": "living.50cee3a3.webp",
+     "preview": "living-preview.88b0a663.webp",
+     "thumb": "living-thumb.0ce47326.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 215,
      "x": 38.12,
      "y": 29.41,
-     "pano": "kitchen_dining.2e91f582.webp",
-     "preview": "kitchen_dining-preview.da80bd3a.webp",
-     "thumb": "kitchen_dining-thumb.ba1e6a0b.webp"
+     "pano": "kitchen_dining.27b20050.webp",
+     "preview": "kitchen_dining-preview.90f57e93.webp",
+     "thumb": "kitchen_dining-thumb.127bba78.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 71.89,
      "y": 39.11,
-     "pano": "corridor.404bdf5a.webp",
-     "preview": "corridor-preview.fce0347a.webp",
-     "thumb": "corridor-thumb.c81e5caa.webp"
+     "pano": "corridor.f60befa5.webp",
+     "preview": "corridor-preview.0f3cb1f2.webp",
+     "thumb": "corridor-thumb.f10f7156.webp"
     },
     {
      "id": "bathroom",
      "yaw": 25,
      "x": 63.45,
      "y": 18.81,
-     "pano": "bathroom.c96121bc.webp",
-     "preview": "bathroom-preview.69dec858.webp",
-     "thumb": "bathroom-thumb.2d2917a4.webp"
+     "pano": "bathroom.b04e5aff.webp",
+     "preview": "bathroom-preview.a90e632f.webp",
+     "thumb": "bathroom-thumb.57737499.webp"
     },
     {
      "id": "wc",
@@ -2184,27 +2184,27 @@
      "yaw": 5,
      "x": 52.99,
      "y": 86.83,
-     "pano": "bedroom.1c8a0fe4.webp",
-     "preview": "bedroom-preview.cfaa795a.webp",
-     "thumb": "bedroom-thumb.8a35660a.webp"
+     "pano": "bedroom.cbbc8e59.webp",
+     "preview": "bedroom-preview.40d6092c.webp",
+     "thumb": "bedroom-thumb.7b94e15a.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 175,
      "x": 80.33,
      "y": 53.96,
-     "pano": "bedroom_2.00857b6d.webp",
-     "preview": "bedroom_2-preview.5b77f781.webp",
-     "thumb": "bedroom_2-thumb.69d1a15a.webp"
+     "pano": "bedroom_2.363a4d83.webp",
+     "preview": "bedroom_2-preview.8a82b11a.webp",
+     "thumb": "bedroom_2-thumb.d6682b56.webp"
     },
     {
      "id": "terrace",
      "yaw": 145,
      "x": 20.02,
      "y": 87.62,
-     "pano": "terrace.27c729ff.webp",
-     "preview": "terrace-preview.0d4295d5.webp",
-     "thumb": "terrace-thumb.6d166adf.webp"
+     "pano": "terrace.4bcce3ed.webp",
+     "preview": "terrace-preview.56803bd9.webp",
+     "thumb": "terrace-thumb.f734658f.webp"
     }
    ]
   },
@@ -2303,27 +2303,27 @@
      "yaw": 180,
      "x": 24.34,
      "y": 48.54,
-     "pano": "living.60216b1b.webp",
-     "preview": "living-preview.40cc44bf.webp",
-     "thumb": "living-thumb.b7bbd6e3.webp"
+     "pano": "living.a46878ed.webp",
+     "preview": "living-preview.3a945504.webp",
+     "thumb": "living-thumb.b6bd0e3f.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 310,
      "x": 35.52,
      "y": 76.75,
-     "pano": "kitchen_dining.dba9e365.webp",
-     "preview": "kitchen_dining-preview.9618b66b.webp",
-     "thumb": "kitchen_dining-thumb.415bc2b1.webp"
+     "pano": "kitchen_dining.e5850d8f.webp",
+     "preview": "kitchen_dining-preview.bb72e54d.webp",
+     "thumb": "kitchen_dining-thumb.7cdcd4d0.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 58.6,
      "y": 68.61,
-     "pano": "corridor.95886e2d.webp",
-     "preview": "corridor-preview.87765b9e.webp",
-     "thumb": "corridor-thumb.cfa8e5fa.webp"
+     "pano": "corridor.5c5afd9d.webp",
+     "preview": "corridor-preview.154e3a1a.webp",
+     "thumb": "corridor-thumb.21216dc7.webp"
     },
     {
      "id": "bathroom",
@@ -2348,36 +2348,36 @@
      "yaw": 90,
      "x": 76.78,
      "y": 33.29,
-     "pano": "bedroom.bbe9402b.webp",
-     "preview": "bedroom-preview.300a6bd1.webp",
-     "thumb": "bedroom-thumb.1c50f81e.webp"
+     "pano": "bedroom.ac2ac397.webp",
+     "preview": "bedroom-preview.bc1094f9.webp",
+     "thumb": "bedroom-thumb.8545c38a.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 5,
      "x": 41.82,
      "y": 49.93,
-     "pano": "bedroom_2.f022901f.webp",
-     "preview": "bedroom_2-preview.1ff3c337.webp",
-     "thumb": "bedroom_2-thumb.0b3099a1.webp"
+     "pano": "bedroom_2.8d448a0e.webp",
+     "preview": "bedroom_2-preview.62f9812e.webp",
+     "thumb": "bedroom_2-thumb.22e1bb40.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 5,
      "x": 60.7,
      "y": 50.86,
-     "pano": "bedroom_3.903ca6f6.webp",
-     "preview": "bedroom_3-preview.11842020.webp",
-     "thumb": "bedroom_3-thumb.68f9021d.webp"
+     "pano": "bedroom_3.9c260366.webp",
+     "preview": "bedroom_3-preview.ca8cf2d5.webp",
+     "thumb": "bedroom_3-thumb.98de4d81.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 12.45,
      "y": 12.02,
-     "pano": "terrace.f4a13d92.webp",
-     "preview": "terrace-preview.21bdf16f.webp",
-     "thumb": "terrace-thumb.de79cd66.webp"
+     "pano": "terrace.968e42fb.webp",
+     "preview": "terrace-preview.6d881813.webp",
+     "thumb": "terrace-thumb.98d5ecaf.webp"
     }
    ]
   },
@@ -2394,27 +2394,27 @@
      "yaw": 155,
      "x": 70.05,
      "y": 36.57,
-     "pano": "living.9e5a1d97.webp",
-     "preview": "living-preview.d58ea7dc.webp",
-     "thumb": "living-thumb.4822473d.webp"
+     "pano": "living.d475a6a6.webp",
+     "preview": "living-preview.ee3d17ad.webp",
+     "thumb": "living-thumb.107b159b.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 0,
      "x": 78.95,
      "y": 83.3,
-     "pano": "kitchen_dining.e6644e39.webp",
-     "preview": "kitchen_dining-preview.9f192bf6.webp",
-     "thumb": "kitchen_dining-thumb.050601e3.webp"
+     "pano": "kitchen_dining.b78c8795.webp",
+     "preview": "kitchen_dining-preview.a4aa6347.webp",
+     "thumb": "kitchen_dining-thumb.7230a1e1.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 43.37,
      "y": 63.86,
-     "pano": "corridor.b39161d1.webp",
-     "preview": "corridor-preview.a30550c0.webp",
-     "thumb": "corridor-thumb.f7238e57.webp"
+     "pano": "corridor.8a594d2d.webp",
+     "preview": "corridor-preview.f6ab0795.webp",
+     "thumb": "corridor-thumb.25df1a6e.webp"
     },
     {
      "id": "bathroom",
@@ -2439,45 +2439,45 @@
      "yaw": 5,
      "x": 14.46,
      "y": 52.29,
-     "pano": "bedroom.2162cdbd.webp",
-     "preview": "bedroom-preview.cdf9b2cf.webp",
-     "thumb": "bedroom-thumb.8888d472.webp"
+     "pano": "bedroom.f1ab06da.webp",
+     "preview": "bedroom-preview.3d867136.webp",
+     "thumb": "bedroom-thumb.4d975217.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 350,
      "x": 37.44,
      "y": 53.11,
-     "pano": "bedroom_2.7592cb94.webp",
-     "preview": "bedroom_2-preview.8a952637.webp",
-     "thumb": "bedroom_2-thumb.aa1be80d.webp"
+     "pano": "bedroom_2.cd9b5df6.webp",
+     "preview": "bedroom_2-preview.13695625.webp",
+     "thumb": "bedroom_2-thumb.82fc01da.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 5,
      "x": 52.63,
      "y": 52.29,
-     "pano": "bedroom_3.a6bd208a.webp",
-     "preview": "bedroom_3-preview.90acbe7e.webp",
-     "thumb": "bedroom_3-thumb.e7f17310.webp"
+     "pano": "bedroom_3.7d6d6796.webp",
+     "preview": "bedroom_3-preview.6f5a8bce.webp",
+     "thumb": "bedroom_3-thumb.dc8c93ba.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 12.97,
      "y": 17.72,
-     "pano": "terrace.626a5a21.webp",
-     "preview": "terrace-preview.f02a538a.webp",
-     "thumb": "terrace-thumb.73d2ec85.webp"
+     "pano": "terrace.cc701d34.webp",
+     "preview": "terrace-preview.db8e5251.webp",
+     "thumb": "terrace-thumb.09cddaa4.webp"
     },
     {
      "id": "terrace_2",
      "yaw": 0,
      "x": 78.21,
      "y": 10.94,
-     "pano": "terrace_2.5e4b4795.webp",
-     "preview": "terrace_2-preview.a5b68e9b.webp",
-     "thumb": "terrace_2-thumb.8557c83a.webp"
+     "pano": "terrace_2.0e38c590.webp",
+     "preview": "terrace_2-preview.4aa33e22.webp",
+     "thumb": "terrace_2-thumb.8b102135.webp"
     }
    ]
   },
@@ -2785,36 +2785,36 @@
      "yaw": 195,
      "x": 47.41,
      "y": 23.57,
-     "pano": "living.9d55aa96.webp",
-     "preview": "living-preview.228392ba.webp",
-     "thumb": "living-thumb.76520770.webp"
+     "pano": "living.e142918b.webp",
+     "preview": "living-preview.61a83812.webp",
+     "thumb": "living-thumb.9edcddaa.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 10,
      "x": 38.04,
      "y": 47.67,
-     "pano": "kitchen_dining.2154c589.webp",
-     "preview": "kitchen_dining-preview.faf4056a.webp",
-     "thumb": "kitchen_dining-thumb.048ec222.webp"
+     "pano": "kitchen_dining.eb8b8d65.webp",
+     "preview": "kitchen_dining-preview.53829c9c.webp",
+     "thumb": "kitchen_dining-thumb.92e22895.webp"
     },
     {
      "id": "entry",
      "yaw": 20,
      "x": 48.18,
      "y": 79.45,
-     "pano": "entry.6a5bee06.webp",
-     "preview": "entry-preview.03b14e2e.webp",
-     "thumb": "entry-thumb.0408bac1.webp"
+     "pano": "entry.267d7b44.webp",
+     "preview": "entry-preview.cf5b1644.webp",
+     "thumb": "entry-thumb.07eef93c.webp"
     },
     {
      "id": "bedroom",
      "yaw": 155,
      "x": 66.48,
      "y": 34.85,
-     "pano": "bedroom.7ffec115.webp",
-     "preview": "bedroom-preview.fe95914f.webp",
-     "thumb": "bedroom-thumb.a7dd5bc6.webp"
+     "pano": "bedroom.ffa3c8a4.webp",
+     "preview": "bedroom-preview.f2d0cf30.webp",
+     "thumb": "bedroom-thumb.248604e0.webp"
     },
     {
      "id": "bathroom",
@@ -2830,9 +2830,9 @@
      "yaw": 0,
      "x": 69.46,
      "y": 11.27,
-     "pano": "terrace.fcc0f7a2.webp",
-     "preview": "terrace-preview.3b1d9f39.webp",
-     "thumb": "terrace-thumb.4aea4dba.webp"
+     "pano": "terrace.dc5d3dd8.webp",
+     "preview": "terrace-preview.efd5cdea.webp",
+     "thumb": "terrace-thumb.026935c4.webp"
     }
    ]
   },
@@ -2849,36 +2849,36 @@
      "yaw": 195,
      "x": 47.41,
      "y": 23.57,
-     "pano": "living.9d55aa96.webp",
-     "preview": "living-preview.228392ba.webp",
-     "thumb": "living-thumb.76520770.webp"
+     "pano": "living.e142918b.webp",
+     "preview": "living-preview.61a83812.webp",
+     "thumb": "living-thumb.9edcddaa.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 10,
      "x": 38.04,
      "y": 47.67,
-     "pano": "kitchen_dining.2154c589.webp",
-     "preview": "kitchen_dining-preview.faf4056a.webp",
-     "thumb": "kitchen_dining-thumb.048ec222.webp"
+     "pano": "kitchen_dining.eb8b8d65.webp",
+     "preview": "kitchen_dining-preview.53829c9c.webp",
+     "thumb": "kitchen_dining-thumb.92e22895.webp"
     },
     {
      "id": "entry",
      "yaw": 20,
      "x": 48.18,
      "y": 79.45,
-     "pano": "entry.6a5bee06.webp",
-     "preview": "entry-preview.03b14e2e.webp",
-     "thumb": "entry-thumb.0408bac1.webp"
+     "pano": "entry.267d7b44.webp",
+     "preview": "entry-preview.cf5b1644.webp",
+     "thumb": "entry-thumb.07eef93c.webp"
     },
     {
      "id": "bedroom",
      "yaw": 155,
      "x": 66.48,
      "y": 34.85,
-     "pano": "bedroom.7ffec115.webp",
-     "preview": "bedroom-preview.fe95914f.webp",
-     "thumb": "bedroom-thumb.a7dd5bc6.webp"
+     "pano": "bedroom.ffa3c8a4.webp",
+     "preview": "bedroom-preview.f2d0cf30.webp",
+     "thumb": "bedroom-thumb.248604e0.webp"
     },
     {
      "id": "bathroom",
@@ -2894,9 +2894,9 @@
      "yaw": 0,
      "x": 69.46,
      "y": 11.27,
-     "pano": "terrace.fcc0f7a2.webp",
-     "preview": "terrace-preview.3b1d9f39.webp",
-     "thumb": "terrace-thumb.4aea4dba.webp"
+     "pano": "terrace.dc5d3dd8.webp",
+     "preview": "terrace-preview.efd5cdea.webp",
+     "thumb": "terrace-thumb.026935c4.webp"
     }
    ]
   },
@@ -2913,27 +2913,27 @@
      "yaw": 355,
      "x": 67.22,
      "y": 59.92,
-     "pano": "living.f76ef52c.webp",
-     "preview": "living-preview.d567348c.webp",
-     "thumb": "living-thumb.414ffd31.webp"
+     "pano": "living.74f16e8a.webp",
+     "preview": "living-preview.4032d527.webp",
+     "thumb": "living-thumb.eb8c6847.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 170,
      "x": 58.44,
      "y": 36.25,
-     "pano": "kitchen_dining.e4c7ad7d.webp",
-     "preview": "kitchen_dining-preview.9c1e170a.webp",
-     "thumb": "kitchen_dining-thumb.d9e70648.webp"
+     "pano": "kitchen_dining.eb4fde4c.webp",
+     "preview": "kitchen_dining-preview.9c5517ea.webp",
+     "thumb": "kitchen_dining-thumb.938d7fb2.webp"
     },
     {
      "id": "corridor",
      "yaw": 125,
      "x": 23.09,
      "y": 13.39,
-     "pano": "corridor.a59e6527.webp",
-     "preview": "corridor-preview.b910d20e.webp",
-     "thumb": "corridor-thumb.faf6352f.webp"
+     "pano": "corridor.d5ece921.webp",
+     "preview": "corridor-preview.f34fea2c.webp",
+     "thumb": "corridor-thumb.733c2848.webp"
     },
     {
      "id": "bathroom",
@@ -2949,18 +2949,18 @@
      "yaw": 335,
      "x": 32.73,
      "y": 73.51,
-     "pano": "bedroom.f7636c9f.webp",
-     "preview": "bedroom-preview.ece42059.webp",
-     "thumb": "bedroom-thumb.f7f573b4.webp"
+     "pano": "bedroom.8f919f9f.webp",
+     "preview": "bedroom-preview.b75c5b73.webp",
+     "thumb": "bedroom-thumb.1be1a89f.webp"
     },
     {
      "id": "terrace",
      "yaw": 140,
      "x": 60.58,
      "y": 89.12,
-     "pano": "terrace.0f9b138a.webp",
-     "preview": "terrace-preview.22fbe1e0.webp",
-     "thumb": "terrace-thumb.83699d3f.webp"
+     "pano": "terrace.ecf6e6b6.webp",
+     "preview": "terrace-preview.fc4390d3.webp",
+     "thumb": "terrace-thumb.a4a11d46.webp"
     }
    ]
   },
@@ -2977,27 +2977,27 @@
      "yaw": 355,
      "x": 67.22,
      "y": 59.92,
-     "pano": "living.f76ef52c.webp",
-     "preview": "living-preview.d567348c.webp",
-     "thumb": "living-thumb.414ffd31.webp"
+     "pano": "living.74f16e8a.webp",
+     "preview": "living-preview.4032d527.webp",
+     "thumb": "living-thumb.eb8c6847.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 170,
      "x": 58.44,
      "y": 36.25,
-     "pano": "kitchen_dining.e4c7ad7d.webp",
-     "preview": "kitchen_dining-preview.9c1e170a.webp",
-     "thumb": "kitchen_dining-thumb.d9e70648.webp"
+     "pano": "kitchen_dining.eb4fde4c.webp",
+     "preview": "kitchen_dining-preview.9c5517ea.webp",
+     "thumb": "kitchen_dining-thumb.938d7fb2.webp"
     },
     {
      "id": "corridor",
      "yaw": 125,
      "x": 23.09,
      "y": 13.39,
-     "pano": "corridor.a59e6527.webp",
-     "preview": "corridor-preview.b910d20e.webp",
-     "thumb": "corridor-thumb.faf6352f.webp"
+     "pano": "corridor.d5ece921.webp",
+     "preview": "corridor-preview.f34fea2c.webp",
+     "thumb": "corridor-thumb.733c2848.webp"
     },
     {
      "id": "bathroom",
@@ -3013,18 +3013,18 @@
      "yaw": 335,
      "x": 32.73,
      "y": 73.51,
-     "pano": "bedroom.f7636c9f.webp",
-     "preview": "bedroom-preview.ece42059.webp",
-     "thumb": "bedroom-thumb.f7f573b4.webp"
+     "pano": "bedroom.8f919f9f.webp",
+     "preview": "bedroom-preview.b75c5b73.webp",
+     "thumb": "bedroom-thumb.1be1a89f.webp"
     },
     {
      "id": "terrace",
      "yaw": 140,
      "x": 60.58,
      "y": 89.12,
-     "pano": "terrace.0f9b138a.webp",
-     "preview": "terrace-preview.22fbe1e0.webp",
-     "thumb": "terrace-thumb.83699d3f.webp"
+     "pano": "terrace.ecf6e6b6.webp",
+     "preview": "terrace-preview.fc4390d3.webp",
+     "thumb": "terrace-thumb.a4a11d46.webp"
     }
    ]
   },
@@ -3105,27 +3105,27 @@
      "yaw": 190,
      "x": 28.95,
      "y": 43.3,
-     "pano": "living.94c4fafa.webp",
-     "preview": "living-preview.bb717f45.webp",
-     "thumb": "living-thumb.659e13a9.webp"
+     "pano": "living.235a23b1.webp",
+     "preview": "living-preview.9d8a84e9.webp",
+     "thumb": "living-thumb.b04250ee.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 335,
      "x": 32.77,
      "y": 76.87,
-     "pano": "kitchen_dining.027cc0d8.webp",
-     "preview": "kitchen_dining-preview.d3834131.webp",
-     "thumb": "kitchen_dining-thumb.22d196c9.webp"
+     "pano": "kitchen_dining.0a5210d6.webp",
+     "preview": "kitchen_dining-preview.1118654a.webp",
+     "thumb": "kitchen_dining-thumb.7bcf4ba1.webp"
     },
     {
      "id": "corridor",
      "yaw": 90,
      "x": 57.39,
      "y": 68.32,
-     "pano": "corridor.4a2ae7a7.webp",
-     "preview": "corridor-preview.8834626a.webp",
-     "thumb": "corridor-thumb.4e74cbe1.webp"
+     "pano": "corridor.a378ec04.webp",
+     "preview": "corridor-preview.df686188.webp",
+     "thumb": "corridor-thumb.f4cdef7b.webp"
     },
     {
      "id": "bathroom",
@@ -3150,27 +3150,27 @@
      "yaw": 185,
      "x": 54.84,
      "y": 29.04,
-     "pano": "bedroom.13a59709.webp",
-     "preview": "bedroom-preview.cd517781.webp",
-     "thumb": "bedroom-thumb.02fd8295.webp"
+     "pano": "bedroom.19fe7f6b.webp",
+     "preview": "bedroom-preview.fb8838b3.webp",
+     "thumb": "bedroom-thumb.97c58430.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 0,
      "x": 73.94,
      "y": 46.52,
-     "pano": "bedroom_2.918d185e.webp",
-     "preview": "bedroom_2-preview.15515d24.webp",
-     "thumb": "bedroom_2-thumb.cba591a7.webp"
+     "pano": "bedroom_2.f8b1c20a.webp",
+     "preview": "bedroom_2-preview.5f60883a.webp",
+     "thumb": "bedroom_2-thumb.6537346f.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 15.37,
      "y": 12.95,
-     "pano": "terrace.95ab212e.webp",
-     "preview": "terrace-preview.5006dd6d.webp",
-     "thumb": "terrace-thumb.f14610df.webp"
+     "pano": "terrace.605c515f.webp",
+     "preview": "terrace-preview.e7eeb926.webp",
+     "thumb": "terrace-thumb.bbb6b9fb.webp"
     }
    ]
   },
@@ -3187,27 +3187,27 @@
      "yaw": 190,
      "x": 28.95,
      "y": 43.3,
-     "pano": "living.94c4fafa.webp",
-     "preview": "living-preview.bb717f45.webp",
-     "thumb": "living-thumb.659e13a9.webp"
+     "pano": "living.235a23b1.webp",
+     "preview": "living-preview.9d8a84e9.webp",
+     "thumb": "living-thumb.b04250ee.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 335,
      "x": 32.77,
      "y": 76.87,
-     "pano": "kitchen_dining.027cc0d8.webp",
-     "preview": "kitchen_dining-preview.d3834131.webp",
-     "thumb": "kitchen_dining-thumb.22d196c9.webp"
+     "pano": "kitchen_dining.0a5210d6.webp",
+     "preview": "kitchen_dining-preview.1118654a.webp",
+     "thumb": "kitchen_dining-thumb.7bcf4ba1.webp"
     },
     {
      "id": "corridor",
      "yaw": 90,
      "x": 57.39,
      "y": 68.32,
-     "pano": "corridor.4a2ae7a7.webp",
-     "preview": "corridor-preview.8834626a.webp",
-     "thumb": "corridor-thumb.4e74cbe1.webp"
+     "pano": "corridor.a378ec04.webp",
+     "preview": "corridor-preview.df686188.webp",
+     "thumb": "corridor-thumb.f4cdef7b.webp"
     },
     {
      "id": "bathroom",
@@ -3232,27 +3232,27 @@
      "yaw": 185,
      "x": 54.84,
      "y": 29.04,
-     "pano": "bedroom.13a59709.webp",
-     "preview": "bedroom-preview.cd517781.webp",
-     "thumb": "bedroom-thumb.02fd8295.webp"
+     "pano": "bedroom.19fe7f6b.webp",
+     "preview": "bedroom-preview.fb8838b3.webp",
+     "thumb": "bedroom-thumb.97c58430.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 0,
      "x": 73.94,
      "y": 46.52,
-     "pano": "bedroom_2.918d185e.webp",
-     "preview": "bedroom_2-preview.15515d24.webp",
-     "thumb": "bedroom_2-thumb.cba591a7.webp"
+     "pano": "bedroom_2.f8b1c20a.webp",
+     "preview": "bedroom_2-preview.5f60883a.webp",
+     "thumb": "bedroom_2-thumb.6537346f.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 15.37,
      "y": 12.95,
-     "pano": "terrace.95ab212e.webp",
-     "preview": "terrace-preview.5006dd6d.webp",
-     "thumb": "terrace-thumb.f14610df.webp"
+     "pano": "terrace.605c515f.webp",
+     "preview": "terrace-preview.e7eeb926.webp",
+     "thumb": "terrace-thumb.bbb6b9fb.webp"
     }
    ]
   },
@@ -3269,27 +3269,27 @@
      "yaw": 170,
      "x": 71.33,
      "y": 41.42,
-     "pano": "living.3eeed2d9.webp",
-     "preview": "living-preview.af878f57.webp",
-     "thumb": "living-thumb.389092f5.webp"
+     "pano": "living.91b72862.webp",
+     "preview": "living-preview.f84c5957.webp",
+     "thumb": "living-thumb.2a9ef8c4.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 345,
      "x": 80.34,
      "y": 81.91,
-     "pano": "kitchen_dining.9d780a4c.webp",
-     "preview": "kitchen_dining-preview.e7df6a97.webp",
-     "thumb": "kitchen_dining-thumb.11eff6b4.webp"
+     "pano": "kitchen_dining.a19280c4.webp",
+     "preview": "kitchen_dining-preview.1c37d8fa.webp",
+     "thumb": "kitchen_dining-thumb.6d4dbc24.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 32.55,
      "y": 63.57,
-     "pano": "corridor.1cdfeb21.webp",
-     "preview": "corridor-preview.4bb72e0f.webp",
-     "thumb": "corridor-thumb.d549f102.webp"
+     "pano": "corridor.87ea38d9.webp",
+     "preview": "corridor-preview.5d24bc83.webp",
+     "thumb": "corridor-thumb.4e6ceb3b.webp"
     },
     {
      "id": "bathroom",
@@ -3314,27 +3314,27 @@
      "yaw": 355,
      "x": 22.63,
      "y": 49.69,
-     "pano": "bedroom.27e63f40.webp",
-     "preview": "bedroom-preview.e5da7aee.webp",
-     "thumb": "bedroom-thumb.fabcad7c.webp"
+     "pano": "bedroom.1c83752b.webp",
+     "preview": "bedroom-preview.332bcb00.webp",
+     "thumb": "bedroom-thumb.c953463d.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 20,
      "x": 39.77,
      "y": 50.76,
-     "pano": "bedroom_2.26cdb168.webp",
-     "preview": "bedroom_2-preview.e6c083c4.webp",
-     "thumb": "bedroom_2-thumb.8a9c48d6.webp"
+     "pano": "bedroom_2.f80d1475.webp",
+     "preview": "bedroom_2-preview.9fda75e6.webp",
+     "thumb": "bedroom_2-thumb.f69b15b0.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 63.21,
      "y": 11.68,
-     "pano": "terrace.bd023241.webp",
-     "preview": "terrace-preview.5127e583.webp",
-     "thumb": "terrace-thumb.76cb7ac9.webp"
+     "pano": "terrace.a9474794.webp",
+     "preview": "terrace-preview.656ab8d3.webp",
+     "thumb": "terrace-thumb.2aff7c34.webp"
     }
    ]
   },
@@ -3351,27 +3351,27 @@
      "yaw": 170,
      "x": 71.33,
      "y": 41.42,
-     "pano": "living.3eeed2d9.webp",
-     "preview": "living-preview.af878f57.webp",
-     "thumb": "living-thumb.389092f5.webp"
+     "pano": "living.91b72862.webp",
+     "preview": "living-preview.f84c5957.webp",
+     "thumb": "living-thumb.2a9ef8c4.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 345,
      "x": 80.34,
      "y": 81.91,
-     "pano": "kitchen_dining.9d780a4c.webp",
-     "preview": "kitchen_dining-preview.e7df6a97.webp",
-     "thumb": "kitchen_dining-thumb.11eff6b4.webp"
+     "pano": "kitchen_dining.a19280c4.webp",
+     "preview": "kitchen_dining-preview.1c37d8fa.webp",
+     "thumb": "kitchen_dining-thumb.6d4dbc24.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 32.55,
      "y": 63.57,
-     "pano": "corridor.1cdfeb21.webp",
-     "preview": "corridor-preview.4bb72e0f.webp",
-     "thumb": "corridor-thumb.d549f102.webp"
+     "pano": "corridor.87ea38d9.webp",
+     "preview": "corridor-preview.5d24bc83.webp",
+     "thumb": "corridor-thumb.4e6ceb3b.webp"
     },
     {
      "id": "bathroom",
@@ -3396,27 +3396,27 @@
      "yaw": 355,
      "x": 22.63,
      "y": 49.69,
-     "pano": "bedroom.27e63f40.webp",
-     "preview": "bedroom-preview.e5da7aee.webp",
-     "thumb": "bedroom-thumb.fabcad7c.webp"
+     "pano": "bedroom.1c83752b.webp",
+     "preview": "bedroom-preview.332bcb00.webp",
+     "thumb": "bedroom-thumb.c953463d.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 20,
      "x": 39.77,
      "y": 50.76,
-     "pano": "bedroom_2.26cdb168.webp",
-     "preview": "bedroom_2-preview.e6c083c4.webp",
-     "thumb": "bedroom_2-thumb.8a9c48d6.webp"
+     "pano": "bedroom_2.f80d1475.webp",
+     "preview": "bedroom_2-preview.9fda75e6.webp",
+     "thumb": "bedroom_2-thumb.f69b15b0.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 63.21,
      "y": 11.68,
-     "pano": "terrace.bd023241.webp",
-     "preview": "terrace-preview.5127e583.webp",
-     "thumb": "terrace-thumb.76cb7ac9.webp"
+     "pano": "terrace.a9474794.webp",
+     "preview": "terrace-preview.656ab8d3.webp",
+     "thumb": "terrace-thumb.2aff7c34.webp"
     }
    ]
   },
@@ -3433,36 +3433,36 @@
      "yaw": 355,
      "x": 26.05,
      "y": 69.8,
-     "pano": "living.1e1be2a3.webp",
-     "preview": "living-preview.91240805.webp",
-     "thumb": "living-thumb.1d5b3bf6.webp"
+     "pano": "living.50cee3a3.webp",
+     "preview": "living-preview.88b0a663.webp",
+     "thumb": "living-thumb.0ce47326.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 215,
      "x": 38.12,
      "y": 29.41,
-     "pano": "kitchen_dining.2e91f582.webp",
-     "preview": "kitchen_dining-preview.da80bd3a.webp",
-     "thumb": "kitchen_dining-thumb.ba1e6a0b.webp"
+     "pano": "kitchen_dining.27b20050.webp",
+     "preview": "kitchen_dining-preview.90f57e93.webp",
+     "thumb": "kitchen_dining-thumb.127bba78.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 71.89,
      "y": 39.11,
-     "pano": "corridor.404bdf5a.webp",
-     "preview": "corridor-preview.fce0347a.webp",
-     "thumb": "corridor-thumb.c81e5caa.webp"
+     "pano": "corridor.f60befa5.webp",
+     "preview": "corridor-preview.0f3cb1f2.webp",
+     "thumb": "corridor-thumb.f10f7156.webp"
     },
     {
      "id": "bathroom",
      "yaw": 25,
      "x": 63.45,
      "y": 18.81,
-     "pano": "bathroom.c96121bc.webp",
-     "preview": "bathroom-preview.69dec858.webp",
-     "thumb": "bathroom-thumb.2d2917a4.webp"
+     "pano": "bathroom.b04e5aff.webp",
+     "preview": "bathroom-preview.a90e632f.webp",
+     "thumb": "bathroom-thumb.57737499.webp"
     },
     {
      "id": "wc",
@@ -3478,27 +3478,27 @@
      "yaw": 5,
      "x": 52.99,
      "y": 86.83,
-     "pano": "bedroom.1c8a0fe4.webp",
-     "preview": "bedroom-preview.cfaa795a.webp",
-     "thumb": "bedroom-thumb.8a35660a.webp"
+     "pano": "bedroom.cbbc8e59.webp",
+     "preview": "bedroom-preview.40d6092c.webp",
+     "thumb": "bedroom-thumb.7b94e15a.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 175,
      "x": 80.33,
      "y": 53.96,
-     "pano": "bedroom_2.00857b6d.webp",
-     "preview": "bedroom_2-preview.5b77f781.webp",
-     "thumb": "bedroom_2-thumb.69d1a15a.webp"
+     "pano": "bedroom_2.363a4d83.webp",
+     "preview": "bedroom_2-preview.8a82b11a.webp",
+     "thumb": "bedroom_2-thumb.d6682b56.webp"
     },
     {
      "id": "terrace",
      "yaw": 145,
      "x": 20.02,
      "y": 87.62,
-     "pano": "terrace.27c729ff.webp",
-     "preview": "terrace-preview.0d4295d5.webp",
-     "thumb": "terrace-thumb.6d166adf.webp"
+     "pano": "terrace.4bcce3ed.webp",
+     "preview": "terrace-preview.56803bd9.webp",
+     "thumb": "terrace-thumb.f734658f.webp"
     }
    ]
   },
@@ -3597,72 +3597,72 @@
      "yaw": 115,
      "x": 24.24,
      "y": 40.73,
-     "pano": "living.60d7b96f.webp",
-     "preview": "living-preview.83de189e.webp",
-     "thumb": "living-thumb.ee53cc7c.webp"
+     "pano": "living.38fdfe6a.webp",
+     "preview": "living-preview.eb989be2.webp",
+     "thumb": "living-thumb.03a32a3b.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 60,
      "x": 18.05,
      "y": 67.0,
-     "pano": "kitchen_dining.df69ded1.webp",
-     "preview": "kitchen_dining-preview.528c868d.webp",
-     "thumb": "kitchen_dining-thumb.106e26f1.webp"
+     "pano": "kitchen_dining.adfaf79e.webp",
+     "preview": "kitchen_dining-preview.0fd255df.webp",
+     "thumb": "kitchen_dining-thumb.d5e16790.webp"
     },
     {
      "id": "corridor",
      "yaw": 260,
      "x": 56.0,
      "y": 37.26,
-     "pano": "corridor.7a17d1c4.webp",
-     "preview": "corridor-preview.f09309ed.webp",
-     "thumb": "corridor-thumb.337f56ac.webp"
+     "pano": "corridor.45cb689e.webp",
+     "preview": "corridor-preview.b2024f08.webp",
+     "thumb": "corridor-thumb.3bbddbee.webp"
     },
     {
      "id": "bathroom",
      "yaw": 80,
      "x": 59.1,
      "y": 16.95,
-     "pano": "bathroom.a1d7cd6d.webp",
-     "preview": "bathroom-preview.b21253ba.webp",
-     "thumb": "bathroom-thumb.f90f611f.webp"
+     "pano": "bathroom.4dc2eeb9.webp",
+     "preview": "bathroom-preview.8dd369b7.webp",
+     "thumb": "bathroom-thumb.ab1e562c.webp"
     },
     {
      "id": "bedroom",
      "yaw": 75,
      "x": 47.87,
      "y": 85.83,
-     "pano": "bedroom.de185471.webp",
-     "preview": "bedroom-preview.8c175b4f.webp",
-     "thumb": "bedroom-thumb.5d17f8c5.webp"
+     "pano": "bedroom.746c7340.webp",
+     "preview": "bedroom-preview.1f8a7dac.webp",
+     "thumb": "bedroom-thumb.0487d9f2.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 25,
      "x": 77.3,
      "y": 86.32,
-     "pano": "bedroom_2.51b4e2ed.webp",
-     "preview": "bedroom_2-preview.1f47e720.webp",
-     "thumb": "bedroom_2-thumb.7133c1b8.webp"
+     "pano": "bedroom_2.687912b2.webp",
+     "preview": "bedroom_2-preview.fd8212cb.webp",
+     "thumb": "bedroom_2-thumb.293da5a6.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 100,
      "x": 24.24,
      "y": 14.47,
-     "pano": "bedroom_3.cb691a6c.webp",
-     "preview": "bedroom_3-preview.dd7f257b.webp",
-     "thumb": "bedroom_3-thumb.3363977b.webp"
+     "pano": "bedroom_3.2e552572.webp",
+     "preview": "bedroom_3-preview.102ae47f.webp",
+     "thumb": "bedroom_3-thumb.818d9e46.webp"
     },
     {
      "id": "terrace",
      "yaw": 145,
      "x": 18.82,
      "y": 87.81,
-     "pano": "terrace.2ff4b09e.webp",
-     "preview": "terrace-preview.db91af15.webp",
-     "thumb": "terrace-thumb.95fd450b.webp"
+     "pano": "terrace.2421250f.webp",
+     "preview": "terrace-preview.dbf50f6c.webp",
+     "thumb": "terrace-thumb.a642a822.webp"
     }
    ]
   },
@@ -3679,27 +3679,27 @@
      "yaw": 180,
      "x": 24.34,
      "y": 48.54,
-     "pano": "living.60216b1b.webp",
-     "preview": "living-preview.40cc44bf.webp",
-     "thumb": "living-thumb.b7bbd6e3.webp"
+     "pano": "living.a46878ed.webp",
+     "preview": "living-preview.3a945504.webp",
+     "thumb": "living-thumb.b6bd0e3f.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 310,
      "x": 35.52,
      "y": 76.75,
-     "pano": "kitchen_dining.dba9e365.webp",
-     "preview": "kitchen_dining-preview.9618b66b.webp",
-     "thumb": "kitchen_dining-thumb.415bc2b1.webp"
+     "pano": "kitchen_dining.e5850d8f.webp",
+     "preview": "kitchen_dining-preview.bb72e54d.webp",
+     "thumb": "kitchen_dining-thumb.7cdcd4d0.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 58.6,
      "y": 68.61,
-     "pano": "corridor.95886e2d.webp",
-     "preview": "corridor-preview.87765b9e.webp",
-     "thumb": "corridor-thumb.cfa8e5fa.webp"
+     "pano": "corridor.5c5afd9d.webp",
+     "preview": "corridor-preview.154e3a1a.webp",
+     "thumb": "corridor-thumb.21216dc7.webp"
     },
     {
      "id": "bathroom",
@@ -3724,36 +3724,36 @@
      "yaw": 90,
      "x": 76.78,
      "y": 33.29,
-     "pano": "bedroom.bbe9402b.webp",
-     "preview": "bedroom-preview.300a6bd1.webp",
-     "thumb": "bedroom-thumb.1c50f81e.webp"
+     "pano": "bedroom.ac2ac397.webp",
+     "preview": "bedroom-preview.bc1094f9.webp",
+     "thumb": "bedroom-thumb.8545c38a.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 5,
      "x": 41.82,
      "y": 49.93,
-     "pano": "bedroom_2.f022901f.webp",
-     "preview": "bedroom_2-preview.1ff3c337.webp",
-     "thumb": "bedroom_2-thumb.0b3099a1.webp"
+     "pano": "bedroom_2.8d448a0e.webp",
+     "preview": "bedroom_2-preview.62f9812e.webp",
+     "thumb": "bedroom_2-thumb.22e1bb40.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 5,
      "x": 60.7,
      "y": 50.86,
-     "pano": "bedroom_3.903ca6f6.webp",
-     "preview": "bedroom_3-preview.11842020.webp",
-     "thumb": "bedroom_3-thumb.68f9021d.webp"
+     "pano": "bedroom_3.9c260366.webp",
+     "preview": "bedroom_3-preview.ca8cf2d5.webp",
+     "thumb": "bedroom_3-thumb.98de4d81.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 12.45,
      "y": 12.02,
-     "pano": "terrace.f4a13d92.webp",
-     "preview": "terrace-preview.21bdf16f.webp",
-     "thumb": "terrace-thumb.de79cd66.webp"
+     "pano": "terrace.968e42fb.webp",
+     "preview": "terrace-preview.6d881813.webp",
+     "thumb": "terrace-thumb.98d5ecaf.webp"
     }
    ]
   },
@@ -3770,27 +3770,27 @@
      "yaw": 180,
      "x": 24.34,
      "y": 48.54,
-     "pano": "living.60216b1b.webp",
-     "preview": "living-preview.40cc44bf.webp",
-     "thumb": "living-thumb.b7bbd6e3.webp"
+     "pano": "living.a46878ed.webp",
+     "preview": "living-preview.3a945504.webp",
+     "thumb": "living-thumb.b6bd0e3f.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 310,
      "x": 35.52,
      "y": 76.75,
-     "pano": "kitchen_dining.dba9e365.webp",
-     "preview": "kitchen_dining-preview.9618b66b.webp",
-     "thumb": "kitchen_dining-thumb.415bc2b1.webp"
+     "pano": "kitchen_dining.e5850d8f.webp",
+     "preview": "kitchen_dining-preview.bb72e54d.webp",
+     "thumb": "kitchen_dining-thumb.7cdcd4d0.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 58.6,
      "y": 68.61,
-     "pano": "corridor.95886e2d.webp",
-     "preview": "corridor-preview.87765b9e.webp",
-     "thumb": "corridor-thumb.cfa8e5fa.webp"
+     "pano": "corridor.5c5afd9d.webp",
+     "preview": "corridor-preview.154e3a1a.webp",
+     "thumb": "corridor-thumb.21216dc7.webp"
     },
     {
      "id": "bathroom",
@@ -3815,36 +3815,36 @@
      "yaw": 90,
      "x": 76.78,
      "y": 33.29,
-     "pano": "bedroom.bbe9402b.webp",
-     "preview": "bedroom-preview.300a6bd1.webp",
-     "thumb": "bedroom-thumb.1c50f81e.webp"
+     "pano": "bedroom.ac2ac397.webp",
+     "preview": "bedroom-preview.bc1094f9.webp",
+     "thumb": "bedroom-thumb.8545c38a.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 5,
      "x": 41.82,
      "y": 49.93,
-     "pano": "bedroom_2.f022901f.webp",
-     "preview": "bedroom_2-preview.1ff3c337.webp",
-     "thumb": "bedroom_2-thumb.0b3099a1.webp"
+     "pano": "bedroom_2.8d448a0e.webp",
+     "preview": "bedroom_2-preview.62f9812e.webp",
+     "thumb": "bedroom_2-thumb.22e1bb40.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 5,
      "x": 60.7,
      "y": 50.86,
-     "pano": "bedroom_3.903ca6f6.webp",
-     "preview": "bedroom_3-preview.11842020.webp",
-     "thumb": "bedroom_3-thumb.68f9021d.webp"
+     "pano": "bedroom_3.9c260366.webp",
+     "preview": "bedroom_3-preview.ca8cf2d5.webp",
+     "thumb": "bedroom_3-thumb.98de4d81.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 12.45,
      "y": 12.02,
-     "pano": "terrace.f4a13d92.webp",
-     "preview": "terrace-preview.21bdf16f.webp",
-     "thumb": "terrace-thumb.de79cd66.webp"
+     "pano": "terrace.968e42fb.webp",
+     "preview": "terrace-preview.6d881813.webp",
+     "thumb": "terrace-thumb.98d5ecaf.webp"
     }
    ]
   },
@@ -3861,27 +3861,27 @@
      "yaw": 155,
      "x": 70.05,
      "y": 36.57,
-     "pano": "living.9e5a1d97.webp",
-     "preview": "living-preview.d58ea7dc.webp",
-     "thumb": "living-thumb.4822473d.webp"
+     "pano": "living.d475a6a6.webp",
+     "preview": "living-preview.ee3d17ad.webp",
+     "thumb": "living-thumb.107b159b.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 0,
      "x": 78.95,
      "y": 83.3,
-     "pano": "kitchen_dining.e6644e39.webp",
-     "preview": "kitchen_dining-preview.9f192bf6.webp",
-     "thumb": "kitchen_dining-thumb.050601e3.webp"
+     "pano": "kitchen_dining.b78c8795.webp",
+     "preview": "kitchen_dining-preview.a4aa6347.webp",
+     "thumb": "kitchen_dining-thumb.7230a1e1.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 43.37,
      "y": 63.86,
-     "pano": "corridor.b39161d1.webp",
-     "preview": "corridor-preview.a30550c0.webp",
-     "thumb": "corridor-thumb.f7238e57.webp"
+     "pano": "corridor.8a594d2d.webp",
+     "preview": "corridor-preview.f6ab0795.webp",
+     "thumb": "corridor-thumb.25df1a6e.webp"
     },
     {
      "id": "bathroom",
@@ -3906,45 +3906,45 @@
      "yaw": 5,
      "x": 14.46,
      "y": 52.29,
-     "pano": "bedroom.2162cdbd.webp",
-     "preview": "bedroom-preview.cdf9b2cf.webp",
-     "thumb": "bedroom-thumb.8888d472.webp"
+     "pano": "bedroom.f1ab06da.webp",
+     "preview": "bedroom-preview.3d867136.webp",
+     "thumb": "bedroom-thumb.4d975217.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 350,
      "x": 37.44,
      "y": 53.11,
-     "pano": "bedroom_2.7592cb94.webp",
-     "preview": "bedroom_2-preview.8a952637.webp",
-     "thumb": "bedroom_2-thumb.aa1be80d.webp"
+     "pano": "bedroom_2.cd9b5df6.webp",
+     "preview": "bedroom_2-preview.13695625.webp",
+     "thumb": "bedroom_2-thumb.82fc01da.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 5,
      "x": 52.63,
      "y": 52.29,
-     "pano": "bedroom_3.a6bd208a.webp",
-     "preview": "bedroom_3-preview.90acbe7e.webp",
-     "thumb": "bedroom_3-thumb.e7f17310.webp"
+     "pano": "bedroom_3.7d6d6796.webp",
+     "preview": "bedroom_3-preview.6f5a8bce.webp",
+     "thumb": "bedroom_3-thumb.dc8c93ba.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 12.97,
      "y": 17.72,
-     "pano": "terrace.626a5a21.webp",
-     "preview": "terrace-preview.f02a538a.webp",
-     "thumb": "terrace-thumb.73d2ec85.webp"
+     "pano": "terrace.cc701d34.webp",
+     "preview": "terrace-preview.db8e5251.webp",
+     "thumb": "terrace-thumb.09cddaa4.webp"
     },
     {
      "id": "terrace_2",
      "yaw": 0,
      "x": 78.21,
      "y": 10.94,
-     "pano": "terrace_2.5e4b4795.webp",
-     "preview": "terrace_2-preview.a5b68e9b.webp",
-     "thumb": "terrace_2-thumb.8557c83a.webp"
+     "pano": "terrace_2.0e38c590.webp",
+     "preview": "terrace_2-preview.4aa33e22.webp",
+     "thumb": "terrace_2-thumb.8b102135.webp"
     }
    ]
   },
@@ -3961,27 +3961,27 @@
      "yaw": 155,
      "x": 70.05,
      "y": 36.57,
-     "pano": "living.9e5a1d97.webp",
-     "preview": "living-preview.d58ea7dc.webp",
-     "thumb": "living-thumb.4822473d.webp"
+     "pano": "living.d475a6a6.webp",
+     "preview": "living-preview.ee3d17ad.webp",
+     "thumb": "living-thumb.107b159b.webp"
     },
     {
      "id": "kitchen_dining",
      "yaw": 0,
      "x": 78.95,
      "y": 83.3,
-     "pano": "kitchen_dining.e6644e39.webp",
-     "preview": "kitchen_dining-preview.9f192bf6.webp",
-     "thumb": "kitchen_dining-thumb.050601e3.webp"
+     "pano": "kitchen_dining.b78c8795.webp",
+     "preview": "kitchen_dining-preview.a4aa6347.webp",
+     "thumb": "kitchen_dining-thumb.7230a1e1.webp"
     },
     {
      "id": "corridor",
      "yaw": 270,
      "x": 43.37,
      "y": 63.86,
-     "pano": "corridor.b39161d1.webp",
-     "preview": "corridor-preview.a30550c0.webp",
-     "thumb": "corridor-thumb.f7238e57.webp"
+     "pano": "corridor.8a594d2d.webp",
+     "preview": "corridor-preview.f6ab0795.webp",
+     "thumb": "corridor-thumb.25df1a6e.webp"
     },
     {
      "id": "bathroom",
@@ -4006,45 +4006,45 @@
      "yaw": 5,
      "x": 14.46,
      "y": 52.29,
-     "pano": "bedroom.2162cdbd.webp",
-     "preview": "bedroom-preview.cdf9b2cf.webp",
-     "thumb": "bedroom-thumb.8888d472.webp"
+     "pano": "bedroom.f1ab06da.webp",
+     "preview": "bedroom-preview.3d867136.webp",
+     "thumb": "bedroom-thumb.4d975217.webp"
     },
     {
      "id": "bedroom_2",
      "yaw": 350,
      "x": 37.44,
      "y": 53.11,
-     "pano": "bedroom_2.7592cb94.webp",
-     "preview": "bedroom_2-preview.8a952637.webp",
-     "thumb": "bedroom_2-thumb.aa1be80d.webp"
+     "pano": "bedroom_2.cd9b5df6.webp",
+     "preview": "bedroom_2-preview.13695625.webp",
+     "thumb": "bedroom_2-thumb.82fc01da.webp"
     },
     {
      "id": "bedroom_3",
      "yaw": 5,
      "x": 52.63,
      "y": 52.29,
-     "pano": "bedroom_3.a6bd208a.webp",
-     "preview": "bedroom_3-preview.90acbe7e.webp",
-     "thumb": "bedroom_3-thumb.e7f17310.webp"
+     "pano": "bedroom_3.7d6d6796.webp",
+     "preview": "bedroom_3-preview.6f5a8bce.webp",
+     "thumb": "bedroom_3-thumb.dc8c93ba.webp"
     },
     {
      "id": "terrace",
      "yaw": 0,
      "x": 12.97,
      "y": 17.72,
-     "pano": "terrace.626a5a21.webp",
-     "preview": "terrace-preview.f02a538a.webp",
-     "thumb": "terrace-thumb.73d2ec85.webp"
+     "pano": "terrace.cc701d34.webp",
+     "preview": "terrace-preview.db8e5251.webp",
+     "thumb": "terrace-thumb.09cddaa4.webp"
     },
     {
      "id": "terrace_2",
      "yaw": 0,
      "x": 78.21,
      "y": 10.94,
-     "pano": "terrace_2.5e4b4795.webp",
-     "preview": "terrace_2-preview.a5b68e9b.webp",
-     "thumb": "terrace_2-thumb.8557c83a.webp"
+     "pano": "terrace_2.0e38c590.webp",
+     "preview": "terrace_2-preview.4aa33e22.webp",
+     "thumb": "terrace_2-thumb.8b102135.webp"
     }
    ]
   },
