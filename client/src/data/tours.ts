@@ -58,10 +58,3 @@ export const tourAsset = (tour: Tour, file: string): string => {
   const path = `tours/${tour.media ?? tour.id}/${file}`
   return import.meta.env.DEV ? `${import.meta.env.BASE_URL}${path}` : assetUrl(path)
 }
-
-/** Page that lists the tour's apartment block, e.g. /elsaresidence-bllokua. */
-export const tourListingPath = ({ apartment }: Tour): string => {
-  const block = apartment.group.match(/^Blloku ([A-Z])$/)
-  if (apartment.projectId === 'elsa' && block) return `/elsaresidence-blloku${block[1].toLowerCase()}`
-  return `/projektet/${apartment.projectId}`
-}

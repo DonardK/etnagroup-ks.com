@@ -173,11 +173,8 @@ def validate(src: Path, apartments: list[dict], specs: list[dict]) -> None:
 
 
 def write_sitemap(tours: list[dict]) -> None:
-    """Rewrite the /360/ <url> lines between the markers (same format as the other entries, LF endings)."""
-    entries = [
-        f"  <url><loc>{SITE_URL}/360/{t['id']}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>"
-        for t in tours
-    ]
+    """Empty the /360/ block between the markers (LF endings): tours open only from the 3D explorer and are noindex."""
+    entries: list[str] = []
     block = "\n".join([f"  {SITEMAP_START}", *entries, f"  {SITEMAP_END}"])
     text = SITEMAP.read_text(encoding="utf-8").replace("\r\n", "\n")
     pattern = re.compile(r"[ \t]*" + re.escape(SITEMAP_START) + r".*?" + re.escape(SITEMAP_END), re.S)

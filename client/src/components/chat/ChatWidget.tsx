@@ -16,7 +16,6 @@ import {
 import { apartmentSpecs } from '../../data/apartmentSpecs'
 import { getChatSessionId } from '../../utils/chat'
 import { pdfUrl } from '../../utils/assetUrl'
-import { getTourByPdfPath, tourPath } from '../../data/tours'
 import { useTouchDevice } from '../../hooks/useTouchDevice'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { localizeCity, localizeGroup } from '../../i18n/labels'
@@ -164,11 +163,9 @@ const hasResolvedAptLinks = (text: string, links?: Record<string, string>): bool
 const ApartmentButtons = ({
   groups,
   t,
-  onNavigate,
 }: {
   groups: ApartmentMatchGroup[]
   t: TranslationTree
-  onNavigate: () => void
 }) => (
   <div className="space-y-2 pl-1">
     {groups.map((g) => (
@@ -181,7 +178,6 @@ const ApartmentButtons = ({
         </div>
         <div className="flex flex-wrap gap-2">
           {g.apartments.map((apt) => {
-            const tour = getTourByPdfPath(apt.pdfPath)
             return (
               <span key={apt.pdfPath} className="inline-flex items-stretch gap-1">
                 <a
@@ -206,17 +202,6 @@ const ApartmentButtons = ({
                   {formatArea(apt.area)}
                   {apt.group ? ` · ${localizeGroup(apt.group, t)}` : ''}
                 </a>
-                {tour && (
-                  <Link
-                    to={tourPath(tour)}
-                    onClick={onNavigate}
-                    title={t.tour.cta}
-                    aria-label={`${t.tour.cta} — ${formatArea(apt.area)}`}
-                    className="inline-flex items-center rounded-lg border border-[#657432]/35 bg-white px-2 py-1.5 text-xs font-semibold text-[#657432] transition-all hover:bg-[#657432]/10 active:scale-[0.97]"
-                  >
-                    {t.tour.badge}
-                  </Link>
-                )}
               </span>
             )
           })}
@@ -411,7 +396,6 @@ export const ChatWidget = ({ isOpen, onOpenChange }: ChatWidgetProps) => {
                       <ApartmentButtons
                         groups={m.matches}
                         t={t}
-                        onNavigate={() => onOpenChange(false)}
                       />
                     )}
                 </div>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { tourListingPath, tourPath, type Tour } from '../../data/tours'
+import { tourPath, type Tour } from '../../data/tours'
+import { EXPLORER_PATH } from '../../explorer/teaser'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { localizeGroup } from '../../i18n/labels'
 import { pdfUrl } from '../../utils/assetUrl'
@@ -76,12 +77,12 @@ export const PanoramaTour = ({ tour, roomId }: PanoramaTourProps) => {
   )
 
   // Rooms are navigated with replace, so react-router's history index tells whether the visitor
-  // arrived from inside the site (-> go back) or opened the tour link directly (-> listing page).
+  // arrived from inside the site (-> go back) or opened the tour link directly (-> the 3D explorer, the tours' only entry).
   const cameFromSite = () => ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0
   const goBack = useCallback(() => {
     if (cameFromSite()) navigate(-1)
-    else navigate(tourListingPath(tour))
-  }, [navigate, tour])
+    else navigate(EXPLORER_PATH)
+  }, [navigate])
 
   const onBackClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -122,7 +123,7 @@ export const PanoramaTour = ({ tour, roomId }: PanoramaTourProps) => {
   }, [status])
 
   const showHint = status === 'ready' && !interacted && !hintExpired
-  const listingHref = tourListingPath(tour)
+  const listingHref = EXPLORER_PATH
 
   return (
     <div

@@ -324,10 +324,6 @@ const sq = {
   tour: {
     cta: 'Tur virtual 360°',
     badge: '360°',
-    sectionTitle: 'Ecni brenda banesave',
-    sectionSubtitle: (group: string) =>
-      `${group}: tur virtual 360° në çdo dhomë. Zgjidhni një banesë dhe lëvizni nga dhoma në dhomë.`,
-    roomsIn360: (n: number) => `${n} dhoma në 360°`,
     title: (name: string) => `Tur virtual 360° — ${name}`,
     back: 'Kthehu',
     floorPlan: 'Planimetria',
@@ -677,10 +673,6 @@ const en = {
   tour: {
     cta: '360° virtual tour',
     badge: '360°',
-    sectionTitle: 'Step inside the apartments',
-    sectionSubtitle: (group: string) =>
-      `A 360° virtual tour of every room in the ${group} apartments. Pick an apartment and move from room to room.`,
-    roomsIn360: (n: number) => `${n} rooms in 360°`,
     title: (name: string) => `360° virtual tour — ${name}`,
     back: 'Back',
     floorPlan: 'Floor plan',
@@ -1035,10 +1027,6 @@ const de = {
   tour: {
     cta: '360°-Rundgang',
     badge: '360°',
-    sectionTitle: 'Treten Sie ein',
-    sectionSubtitle: (group: string) =>
-      `Ein virtueller 360°-Rundgang durch jeden Raum der Wohnungen in ${group}. Wählen Sie eine Wohnung und gehen Sie von Raum zu Raum.`,
-    roomsIn360: (n: number) => `${n} Räume in 360°`,
     title: (name: string) => `360°-Rundgang — ${name}`,
     back: 'Zurück',
     floorPlan: 'Grundriss',
@@ -1331,9 +1319,6 @@ export type TranslationTree = {
   tour: {
     cta: string
     badge: string
-    sectionTitle: string
-    sectionSubtitle: (group: string) => string
-    roomsIn360: (n: number) => string
     title: (name: string) => string
     back: string
     floorPlan: string

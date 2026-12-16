@@ -76,9 +76,9 @@ export const SeoHead = () => {
         const label = `${tour.apartment.project} ${tour.name}`
         title = `${t.tour.title(label)} — Etna Group`
         description = t.tour.seoDescription(label)
-      } else {
-        robots = 'noindex'
       }
+      // Tours open only from the 3D explorer, so they stay out of search results.
+      robots = 'noindex'
     }
 
     // Tour rooms share one canonical URL: /360/<tourId> without the room segment.
