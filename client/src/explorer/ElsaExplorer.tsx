@@ -9,7 +9,8 @@ import { levelLabel } from './labels'
 import { Breadcrumb } from './ui/Breadcrumb'
 import { Compass } from './ui/Compass'
 import { FilterPanel } from './ui/FilterPanel'
-import { ChevronLeftIcon, CloseIcon, FilterIcon, MoonIcon, ResetIcon, SunIcon } from './ui/icons'
+import { ChevronLeftIcon, CloseIcon, FilterIcon, HelpIcon, MoonIcon, ResetIcon, SunIcon } from './ui/icons'
+import { Guide, guideUnseen } from './ui/Guide'
 import { ExplorerFallback, ExplorerLoader } from './ui/Loader'
 import { RoomMarkers } from './ui/RoomMarkers'
 import { Tooltip } from './ui/Tooltip'
@@ -68,6 +69,7 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
   const [filter, setFilter] = useState<UnitFilter>(() => initialFilter(search))
   const [panelOpen, setPanelOpen] = useState(() => !unitId && !window.matchMedia(COMPACT_QUERY).matches)
   const [toast, setToast] = useState<string | null>(null)
+  const [guideOpen, setGuideOpen] = useState(false)
   const [sheetOpen, setSheetOpen] = useState(false)
   const sheetDrag = useDragControls()
   const sheetDragged = useRef(false) // a drag that ends over the handle must not also count as a tap
@@ -246,6 +248,11 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
   const mode: Mode = balcony ? 'balcony' : selected ? 'unit' : 'overview'
   const hoverUnit = hoverId ? getUnit(hoverId) : undefined
   const ready = status === 'ready'
+
+  // First visit: open the short guide once the model is on screen.
+  useEffect(() => {
+    if (ready && guideUnseen()) setGuideOpen(true)
+  }, [ready])
   const toolbarRight = !compact && showCard ? CARD_W + GAP * 2 : GAP
 
   const panelBody = (
@@ -339,6 +346,15 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
               >
                 <FilterIcon />
                 {active && !showPanel && <span className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-[#657432] ring-2 ring-[#F8F2DD]" aria-hidden="true" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => setGuideOpen(true)}
+                aria-label={ex.guide.help}
+                title={ex.guide.help}
+                className="ex-glass ex-tool ex-focus pointer-events-auto"
+              >
+                <HelpIcon />
               </button>
             </div>
 
@@ -477,6 +493,8 @@ export const ElsaExplorer = ({ unitId }: { unitId?: string }) => {
             )}
           </>
         )}
+
+        <AnimatePresence>{ready && guideOpen && <Guide touch={phone || compact} onClose={() => setGuideOpen(false)} />}</AnimatePresence>
 
         <div
           role="status"

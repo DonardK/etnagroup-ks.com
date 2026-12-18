@@ -74,6 +74,16 @@ export type ExplorerStrings = {
     details: string
   }
   balconyHint: string
+  guide: {
+    title: string
+    steps: { title: string; body: (touch: boolean) => string }[]
+    skip: string
+    next: string
+    back: string
+    done: string
+    help: string
+    stepOf: (n: number, total: number) => string
+  }
 }
 
 const sq: ExplorerStrings = {
@@ -147,6 +157,39 @@ const sq: ExplorerStrings = {
     details: 'Detajet',
   },
   balconyHint: 'Tërhiqni për të parë përreth',
+  guide: {
+    title: 'Si ta përdorni modelin 3D',
+    steps: [
+      {
+        title: 'Rrotulloni kompleksin',
+        body: (touch) =>
+          touch
+            ? 'Rrotullojeni Elsa Residence me një gisht dhe zmadhoni me dy gishta.'
+            : 'Tërhiqni për ta rrotulluar Elsa Residence dhe zmadhoni me rrotën e miut.',
+      },
+      {
+        title: 'Zgjidhni një banesë',
+        body: (touch) =>
+          `${touch ? 'Prekni' : 'Klikoni'} çdo banesë në çdo kat të blloqeve A, B, C dhe D për të parë sipërfaqen, katin dhe planimetrinë PDF.`,
+      },
+      {
+        title: 'Shihni çdo dhomë në 360°',
+        body: (touch) =>
+          `Brenda banesës ${touch ? 'prekni' : 'klikoni'} një dhomë për të hapur turin virtual 360° dhe lëvizni nga dhoma në dhomë.`,
+      },
+      {
+        title: 'Gjeni banesën tuaj',
+        body: () =>
+          'Me butonin e filtrave zgjidhni dhomat e gjumit, sipërfaqen ose katin. Këtë udhëzues e hapni sërish me butonin me pikëpyetje.',
+      },
+    ],
+    skip: 'Kalo',
+    next: 'Tjetër',
+    back: 'Prapa',
+    done: 'Fillo eksplorimin',
+    help: 'Si funksionon',
+    stepOf: (n: number, total: number) => `Hapi ${n} nga ${total}`,
+  },
 }
 
 const en: ExplorerStrings = {
@@ -220,6 +263,39 @@ const en: ExplorerStrings = {
     details: 'Details',
   },
   balconyHint: 'Drag to look around',
+  guide: {
+    title: 'How to use the 3D model',
+    steps: [
+      {
+        title: 'Turn the buildings',
+        body: (touch) =>
+          touch
+            ? 'Drag with one finger to turn Elsa Residence and pinch with two to zoom.'
+            : 'Drag to turn Elsa Residence and scroll to zoom.',
+      },
+      {
+        title: 'Pick an apartment',
+        body: (touch) =>
+          `${touch ? 'Tap' : 'Click'} any apartment on any floor of blocks A, B, C and D to see its size, floor and PDF floor plan.`,
+      },
+      {
+        title: 'See every room in 360°',
+        body: (touch) =>
+          `Inside the apartment, ${touch ? 'tap' : 'click'} a room to open its 360° virtual tour, then move from room to room.`,
+      },
+      {
+        title: 'Find your apartment',
+        body: () =>
+          'Use the filter button to narrow by bedrooms, size or floor. Reopen this guide any time with the question-mark button.',
+      },
+    ],
+    skip: 'Skip',
+    next: 'Next',
+    back: 'Back',
+    done: 'Start exploring',
+    help: 'How it works',
+    stepOf: (n: number, total: number) => `Step ${n} of ${total}`,
+  },
 }
 
 const de: ExplorerStrings = {
@@ -293,6 +369,39 @@ const de: ExplorerStrings = {
     details: 'Details',
   },
   balconyHint: 'Ziehen, um sich umzusehen',
+  guide: {
+    title: 'So funktioniert das 3D-Modell',
+    steps: [
+      {
+        title: 'Gebäude drehen',
+        body: (touch) =>
+          touch
+            ? 'Mit einem Finger Elsa Residence drehen, mit zwei Fingern zoomen.'
+            : 'Ziehen, um Elsa Residence zu drehen, Mausrad zum Zoomen.',
+      },
+      {
+        title: 'Wohnung wählen',
+        body: (touch) =>
+          `${touch ? 'Tippen' : 'Klicken'} Sie auf eine beliebige Wohnung in jeder Etage der Blöcke A, B, C und D: Fläche, Etage und Grundriss als PDF.`,
+      },
+      {
+        title: 'Jeden Raum in 360° sehen',
+        body: (touch) =>
+          `In der Wohnung einen Raum ${touch ? 'antippen' : 'anklicken'}, um den 360°-Rundgang zu öffnen, und von Raum zu Raum gehen.`,
+      },
+      {
+        title: 'Ihre Wohnung finden',
+        body: () =>
+          'Mit dem Filter-Button nach Schlafzimmern, Fläche oder Etage filtern. Diese Anleitung öffnen Sie jederzeit über die Schaltfläche mit dem Fragezeichen.',
+      },
+    ],
+    skip: 'Überspringen',
+    next: 'Weiter',
+    back: 'Zurück',
+    done: 'Los geht’s',
+    help: 'So funktioniert es',
+    stepOf: (n: number, total: number) => `Schritt ${n} von ${total}`,
+  },
 }
 
 const explorerStrings: Record<Locale, ExplorerStrings> = { sq, en, de }
