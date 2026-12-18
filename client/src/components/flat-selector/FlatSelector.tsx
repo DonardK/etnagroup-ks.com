@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import {
   FILTER_CITIES,
   filterApartments,
@@ -10,6 +11,7 @@ import { useLanguage } from '../../i18n/LanguageContext'
 import { localizeCatalogApartment, localizeCity } from '../../i18n/labels'
 import { openChat } from '../../utils/chat'
 import { pdfUrl } from '../../utils/assetUrl'
+import { getTourByPdfPath, tourPath } from '../../data/tours'
 
 const BEDROOM_OPTIONS = [1, 2, 3, 4] as const
 
@@ -160,6 +162,7 @@ export const FlatSelector = () => {
               const beds = getBedroomCount(apt.pdfPath)
               const spec = beds !== null ? `${beds}+` : null
               const localized = localizeCatalogApartment(apt, t)
+              const tour = getTourByPdfPath(apt.pdfPath)
               return (
                 <motion.article
                   key={apt.pdfPath}
@@ -202,6 +205,24 @@ export const FlatSelector = () => {
                       </svg>
                       {t.home.viewPlan}
                     </a>
+                    {tour && (
+                      <Link
+                        to={tourPath(tour)}
+                        title={t.tour.cta}
+                        aria-label={t.tour.cta}
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#657432]/30 px-3.5 py-2.5 text-sm font-semibold text-[#657432] transition-colors hover:border-[#657432]/60 hover:bg-[#657432]/10"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={1.8}
+                            d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4-9-1.8-9-4z"
+                          />
+                        </svg>
+                        {t.tour.badge}
+                      </Link>
+                    )}
                   </div>
                 </motion.article>
               )

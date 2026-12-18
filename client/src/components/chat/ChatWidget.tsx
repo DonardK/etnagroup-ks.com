@@ -16,6 +16,7 @@ import {
 import { apartmentSpecs } from '../../data/apartmentSpecs'
 import { getChatSessionId } from '../../utils/chat'
 import { pdfUrl } from '../../utils/assetUrl'
+import { getTourByPdfPath, tourPath } from '../../data/tours'
 import { useTouchDevice } from '../../hooks/useTouchDevice'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { localizeCity, localizeGroup } from '../../i18n/labels'
@@ -50,6 +51,8 @@ const PLAN_ICON_PATH =
 interface ApartmentContext {
   context: string
   links: Record<string, string>
+  /** pN -> 360 tour path, only for apartments that have a tour. */
+  tours: Record<string, string>
 }
 
 /** Build a verified spec block (with [pN] ids) plus a pN -> PDF-url map for the matched apartments. */
@@ -58,12 +61,15 @@ const buildApartmentContext = (
 ): ApartmentContext | undefined => {
   const lines: string[] = []
   const links: Record<string, string> = {}
+  const tours: Record<string, string> = {}
   let n = 0
   for (const g of groups) {
     for (const apt of g.apartments) {
       n += 1
       const id = `p${n}`
       links[id] = encodeURI(pdfUrl(apt.pdfPath))
+      const tour = getTourByPdfPath(apt.pdfPath)
+      if (tour) tours[id] = tourPath(tour)
       const spec = apartmentSpecs[apt.pdfPath]
       const type = inferApartmentType(apt.pdfPath)
       const head = `[${id}] ${g.project} (${g.city})${apt.group ? `, ${apt.group}` : ''}, ${apt.area} m²`
@@ -79,7 +85,7 @@ const buildApartmentContext = (
     }
   }
   if (lines.length === 0) return undefined
-  return { context: lines.join('\n'), links }
+  return { context: lines.join('\n'), links, tours }
 }
 
 interface ChatMessage {
@@ -88,6 +94,7 @@ interface ChatMessage {
   ts: number
   matches?: ApartmentMatchGroup[]
   links?: Record<string, string>
+  tours?: Record<string, string>
 }
 
 /** Render a text segment with **bold** / __bold__ support. */
@@ -101,11 +108,19 @@ const renderInline = (segment: string, keyBase: string): ReactNode[] =>
     )
   })
 
-/** Render markdown bold + [text](href) links. apt:ID hrefs resolve to PDF buttons via the links map. */
+interface TourLinks {
+  paths?: Record<string, string>
+  label: string
+  cta: string
+  onNavigate: () => void
+}
+
+/** Render markdown bold + [text](href) links. apt:ID hrefs resolve to PDF buttons (plus a 360° button when the apartment has a tour). */
 const renderRichText = (
   text: string,
   links?: Record<string, string>,
   planLabel?: string,
+  tourLinks?: TourLinks,
 ): ReactNode => {
   const out: ReactNode[] = []
   const linkRe = /\[([^\]]+)\]\(([^)\s]+)\)/g
@@ -140,6 +155,21 @@ const renderRichText = (
           {displayLabel}
         </a>,
       )
+      const tourTo = href.startsWith('apt:') ? tourLinks?.paths?.[href.slice(4)] : undefined
+      if (tourLinks && tourTo) {
+        out.push(
+          <Link
+            key={`tour${k}`}
+            to={tourTo}
+            onClick={tourLinks.onNavigate}
+            title={tourLinks.cta}
+            aria-label={tourLinks.cta}
+            className="my-1 ml-1 inline-flex items-center rounded-lg border border-[#657432]/35 bg-white px-2 py-1 text-xs font-semibold text-[#657432] no-underline transition-all hover:bg-[#657432]/10 active:scale-[0.97]"
+          >
+            {tourLinks.label}
+          </Link>,
+        )
+      }
     } else {
       out.push(...renderInline(label, `lbl${k}`))
     }
@@ -163,9 +193,11 @@ const hasResolvedAptLinks = (text: string, links?: Record<string, string>): bool
 const ApartmentButtons = ({
   groups,
   t,
+  onNavigate,
 }: {
   groups: ApartmentMatchGroup[]
   t: TranslationTree
+  onNavigate: () => void
 }) => (
   <div className="space-y-2 pl-1">
     {groups.map((g) => (
@@ -178,6 +210,7 @@ const ApartmentButtons = ({
         </div>
         <div className="flex flex-wrap gap-2">
           {g.apartments.map((apt) => {
+            const tour = getTourByPdfPath(apt.pdfPath)
             return (
               <span key={apt.pdfPath} className="inline-flex items-stretch gap-1">
                 <a
@@ -201,7 +234,19 @@ const ApartmentButtons = ({
                   </svg>
                   {formatArea(apt.area)}
                   {apt.group ? ` · ${localizeGroup(apt.group, t)}` : ''}
+                  <span className="ml-0.5 rounded bg-[#F8F2DD]/20 px-1 text-[10px] font-semibold">PDF</span>
                 </a>
+                {tour && (
+                  <Link
+                    to={tourPath(tour)}
+                    onClick={onNavigate}
+                    title={t.tour.cta}
+                    aria-label={`${t.tour.cta} — ${formatArea(apt.area)}`}
+                    className="inline-flex items-center rounded-lg border border-[#657432]/35 bg-white px-2 py-1.5 text-xs font-semibold text-[#657432] transition-all hover:bg-[#657432]/10 active:scale-[0.97]"
+                  >
+                    {t.tour.badge}
+                  </Link>
+                )}
               </span>
             )
           })}
@@ -305,7 +350,7 @@ export const ChatWidget = ({ isOpen, onOpenChange }: ChatWidgetProps) => {
 
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', text: reply, ts: Date.now(), matches, links: ctx?.links },
+        { role: 'assistant', text: reply, ts: Date.now(), matches, links: ctx?.links, tours: ctx?.tours },
       ])
     } catch {
       setMessages((prev) => [
@@ -387,7 +432,12 @@ export const ChatWidget = ({ isOpen, onOpenChange }: ChatWidgetProps) => {
                           : 'rounded-bl-sm border border-[#657432]/15 bg-white text-[#3a3a2e]'
                       }`}
                     >
-                      {renderRichText(m.text, m.links, t.chat.viewPlan)}
+                      {renderRichText(m.text, m.links, t.chat.viewPlan, {
+                        paths: m.tours,
+                        label: t.tour.badge,
+                        cta: t.tour.cta,
+                        onNavigate: () => onOpenChange(false),
+                      })}
                     </div>
                   </div>
                   {m.matches &&
@@ -396,6 +446,7 @@ export const ChatWidget = ({ isOpen, onOpenChange }: ChatWidgetProps) => {
                       <ApartmentButtons
                         groups={m.matches}
                         t={t}
+                        onNavigate={() => onOpenChange(false)}
                       />
                     )}
                 </div>
