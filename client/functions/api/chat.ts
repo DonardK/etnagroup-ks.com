@@ -51,12 +51,13 @@ interface SessionMeta {
   userAgent?: string
 }
 
-/** Persist the latest user turn + assistant reply (non-blocking via waitUntil). */
-const persistChatTurn = async (
+const MESSAGE_SQL = `INSERT INTO chat_messages (session_id, role, content, created_at) VALUES (?, ?, ?, ?)`
+
+/** Save the visitor's question before the model runs, so it is kept even if the reply fails or the visitor leaves. */
+const logUserTurn = async (
   db: D1Database,
   sessionId: string,
   userText: string,
-  assistantText: string,
   meta: SessionMeta,
 ): Promise<void> => {
   const now = Date.now()
@@ -71,18 +72,16 @@ const persistChatTurn = async (
            user_agent = COALESCE(excluded.user_agent, chat_sessions.user_agent)`,
       )
       .bind(sessionId, now, now, meta.country ?? null, meta.userAgent ?? null),
-    db
-      .prepare(
-        `INSERT INTO chat_messages (session_id, role, content, created_at)
-         VALUES (?, 'user', ?, ?)`,
-      )
-      .bind(sessionId, userText, now),
-    db
-      .prepare(
-        `INSERT INTO chat_messages (session_id, role, content, created_at)
-         VALUES (?, 'assistant', ?, ?)`,
-      )
-      .bind(sessionId, assistantText, now + 1),
+    db.prepare(MESSAGE_SQL).bind(sessionId, 'user', userText, now),
+  ])
+}
+
+/** Save the reply (or the error text the visitor saw) once the user turn is stored. */
+const logAssistantTurn = async (db: D1Database, sessionId: string, text: string): Promise<void> => {
+  const now = Date.now()
+  await db.batch([
+    db.prepare(MESSAGE_SQL).bind(sessionId, 'assistant', text, now),
+    db.prepare('UPDATE chat_sessions SET updated_at = ? WHERE id = ?').bind(now, sessionId),
   ])
 }
 
@@ -420,6 +419,19 @@ const json = (data: unknown, status = 200): Response =>
 
 export const onRequestPost = async (context: PagesContext): Promise<Response> => {
   const { request, env, waitUntil } = context
+  // Set once the visitor's question is being saved; the reply is chained after it.
+  let userLogged: Promise<void> | null = null
+  let sessionForLog: string | null = null
+  const logReply = (text: string) => {
+    const db = env.CHAT_DB
+    if (!db || !userLogged || !sessionForLog) return
+    const sid = sessionForLog
+    waitUntil(
+      userLogged
+        .then(() => logAssistantTurn(db, sid, text))
+        .catch((err) => console.error('chat log persist error (assistant):', err)),
+    )
+  }
 
   try {
     if (!env.AI) {
@@ -495,6 +507,16 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
     }
 
     const recent = cleaned.slice(-MAX_HISTORY_MESSAGES)
+    const lastUser = [...recent].reverse().find((m) => m.role === 'user')
+    const db = env.CHAT_DB
+    if (db && sessionId && lastUser) {
+      sessionForLog = sessionId
+      userLogged = logUserTurn(db, sessionId, lastUser.content, {
+        country: request.headers.get('CF-IPCountry') ?? undefined,
+        userAgent: request.headers.get('User-Agent')?.slice(0, 512) ?? undefined,
+      })
+      waitUntil(userLogged.catch((err) => console.error('chat log persist error (user):', err)))
+    }
     const genLocale = generationLocale(locale)
     const systemContent = buildSystemPrompt(genLocale, apartmentContext, locale)
     const messages: ChatMessage[] = [
@@ -529,26 +551,15 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
             : 'Më vjen keq, nuk munda të gjeneroj një përgjigje. Ju lutem provoni përsëri.'
     }
 
-    const lastUser = [...recent].reverse().find((m) => m.role === 'user')
-    if (env.CHAT_DB && sessionId && lastUser) {
-      waitUntil(
-        persistChatTurn(env.CHAT_DB, sessionId, lastUser.content, reply, {
-          country: request.headers.get('CF-IPCountry') ?? undefined,
-          userAgent: request.headers.get('User-Agent')?.slice(0, 512) ?? undefined,
-        }).catch((err) => console.error('chat log persist error:', err)),
-      )
-    }
+    logReply(reply)
 
     return json({ reply })
   } catch (err) {
     // Surfaced in `wrangler pages deployment tail` / dashboard real-time logs.
     console.error('chat function error:', err)
-    return json(
-      {
-        error:
-          'The assistant is temporarily unavailable. Please try again shortly, or contact our sales office.',
-      },
-      500,
-    )
+    const error =
+      'The assistant is temporarily unavailable. Please try again shortly, or contact our sales office.'
+    logReply(`[error] ${error}`)
+    return json({ error }, 500)
   }
 }

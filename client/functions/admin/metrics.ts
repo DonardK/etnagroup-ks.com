@@ -338,7 +338,8 @@ const renderHtml = (data: Data, month: string, hasMonthData: boolean): string =>
     .map((m) => `<a href="/admin/metrics?month=${esc(m)}" class="${m === month ? 'on' : ''}">${esc(m)}</a>`)
     .join('')}<a href="#all">All months</a></div>
 <p><a class="btn" href="/admin/metrics?format=csv">Download CSV (all months)</a>
-<a class="btn alt" href="/admin/metrics?format=csv&amp;table=top&amp;month=${esc(month)}">CSV: top apartments &amp; rooms (${esc(month)})</a></p>
+<a class="btn alt" href="/admin/metrics?format=csv&amp;table=top&amp;month=${esc(month)}">CSV: top apartments &amp; rooms (${esc(month)})</a>
+<a class="btn alt" href="/admin/chats">AI chat logs</a></p>
 
 <h2>${esc(month)}${hasMonthData ? '' : ' — no data yet'}</h2>
 <div class="cards">
