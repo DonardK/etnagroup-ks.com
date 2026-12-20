@@ -68,6 +68,9 @@ export interface VeloraStrings {
     readonly collapsedSummary: (floor: number, shown: number, total: number) => string
     readonly expandSheet: string
     readonly collapseSheet: string
+    readonly detailsButton: string
+    readonly lessButton: string
+    readonly closeUnit: string
   }
   readonly tour: {
     readonly illustrativeLabel: string
@@ -181,6 +184,9 @@ export const VELORA_STRINGS: Readonly<Record<VeloraLocale, VeloraStrings>> = {
         shown === total ? `Floor ${floor} · ${total} residences` : `Floor ${floor} · ${shown}/${total}`,
       expandSheet: 'Open residences and filters',
       collapseSheet: 'Collapse panel',
+      detailsButton: 'Details',
+      lessButton: 'Show less',
+      closeUnit: 'Close residence',
     },
     tour: {
       illustrativeLabel: 'Illustrative interior – layout and furnishing are not from ATARA',

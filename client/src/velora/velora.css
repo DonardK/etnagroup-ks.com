@@ -226,12 +226,49 @@
 }
 
 .velora-demo .vl-sheet-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.55rem 0.9rem;
+  padding: 0.85rem 0.9rem 0.55rem;
   min-height: 58px;
+  touch-action: none; /* vertical swipe here expands/collapses the sheet instead of scrolling */
+}
+
+.velora-demo .vl-sheet-handle {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--vl-sand-strong);
+}
+
+.velora-demo .vl-sheet-summary {
+  cursor: pointer;
+  flex: 1;
+}
+
+.velora-demo .vl-sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.velora-demo .vl-sheet-x {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--vl-sand-strong);
+  background: transparent;
+  color: var(--vl-ink);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .velora-demo .vl-sheet-summary {

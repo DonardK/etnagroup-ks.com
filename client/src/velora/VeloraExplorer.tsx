@@ -85,9 +85,9 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
   const [hoverId, setHoverId] = useState<string | null>(null)
   const [filter, setFilter] = useState<VeloraFilter>(() => defaultVeloraFilter(bounds))
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(true)
-  const [sheetOpen, setSheetOpen] = useState<boolean>(
-    () => Boolean(getVeloraUnit(initialUnitId ?? returnUnitId)),
-  )
+  // phone: false = peek bar (3D stays visible), true = full sheet
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const swipeY = useRef<number | null>(null)
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
@@ -128,7 +128,7 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
   const selectUnit = useCallback((id: string) => {
     setSelectedId(id)
     setDesktopPanelOpen(true)
-    setSheetOpen(true)
+    setSheetOpen(false)
     trackClick('unit')
   }, [])
 
@@ -278,7 +278,7 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
   useEffect(() => {
     if (!engine) return
     if (compact) {
-      const sheetExpanded = sheetOpen || !!selectedUnit
+      const sheetExpanded = sheetOpen
       engine.setInsets({
         left: 0,
         right: 0,
@@ -293,7 +293,7 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
         bottom: 72,
       })
     }
-  }, [engine, compact, desktopPanelOpen, sheetOpen, selectedUnit, viewportH])
+  }, [engine, compact, desktopPanelOpen, sheetOpen, viewportH])
 
   // Auto-hide orbit hint after 9s.
   useEffect(() => {
@@ -306,11 +306,11 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return
-      if (selectedId) {
-        deselectUnit()
-        e.preventDefault()
-      } else if (compact && sheetOpen) {
+      if (compact && sheetOpen) {
         setSheetOpen(false)
+        e.preventDefault()
+      } else if (selectedId) {
+        deselectUnit()
         e.preventDefault()
       }
     }
@@ -321,7 +321,7 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
   const posterPath = phone ? veloraExplorerData.assets.posterSmall : veloraExplorerData.assets.poster
   const tourHref = `/demo/${slug}/velora/360`
   const showHint = ready && !interacted && !hintGone && !selectedUnit && !(compact && sheetOpen)
-  const mobileSheetExpanded = compact && (sheetOpen || !!selectedUnit)
+  const mobileSheetExpanded = compact && sheetOpen
 
   const handleResetView = () => {
     if (!engine) return
@@ -633,8 +633,21 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
           className="vl-sheet"
           aria-label={selectedUnit ? strings.unit.title(selectedUnit.id) : strings.filters.title}
         >
-          <div className="vl-sheet-bar">
-            <div className="vl-sheet-summary">
+          <div
+            className="vl-sheet-bar"
+            onTouchStart={(e) => {
+              swipeY.current = e.touches[0].clientY
+            }}
+            onTouchEnd={(e) => {
+              if (swipeY.current === null) return
+              const dy = e.changedTouches[0].clientY - swipeY.current
+              swipeY.current = null
+              if (dy < -30) setSheetOpen(true)
+              else if (dy > 30) setSheetOpen(false)
+            }}
+          >
+            <span className="vl-sheet-handle" aria-hidden="true" />
+            <div className="vl-sheet-summary" onClick={() => setSheetOpen((o) => !o)}>
               <span className="vl-sheet-summary-main">
                 {selectedUnit
                   ? strings.unit.title(selectedUnit.id)
@@ -642,33 +655,54 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
               </span>
               <span className="vl-sheet-summary-sub">
                 {selectedUnit
-                  ? `${selectedUnit.shortType} · ${strings.formatSqft(selectedUnit.area)}`
+                  ? `${selectedUnit.shortType} · ${strings.formatSqft(selectedUnit.area)} · ${strings.status[selectedUnit.status]}`
                   : strings.demoBadge}
               </span>
             </div>
 
-            {mobileSheetExpanded ? (
-              <button
-                type="button"
-                className="vl-btn-secondary"
-                onClick={() => {
-                  if (selectedUnit) deselectUnit()
-                  setSheetOpen(false)
-                }}
-                aria-label={strings.scene.collapseSheet}
-              >
-                {strings.filters.closeButton}
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="vl-btn-secondary"
-                onClick={() => setSheetOpen(true)}
-                aria-expanded={false}
-              >
-                {strings.filters.openButton}
-              </button>
-            )}
+            <div className="vl-sheet-actions">
+              {selectedUnit ? (
+                <>
+                  <button
+                    type="button"
+                    className="vl-btn-secondary"
+                    onClick={() => setSheetOpen((o) => !o)}
+                    aria-expanded={mobileSheetExpanded}
+                  >
+                    {mobileSheetExpanded ? strings.scene.lessButton : strings.scene.detailsButton}
+                  </button>
+                  <button
+                    type="button"
+                    className="vl-sheet-x"
+                    onClick={() => {
+                      deselectUnit()
+                      setSheetOpen(false)
+                    }}
+                    aria-label={strings.scene.closeUnit}
+                  >
+                    ×
+                  </button>
+                </>
+              ) : mobileSheetExpanded ? (
+                <button
+                  type="button"
+                  className="vl-btn-secondary"
+                  onClick={() => setSheetOpen(false)}
+                  aria-label={strings.scene.collapseSheet}
+                >
+                  {strings.filters.closeButton}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="vl-btn-secondary"
+                  onClick={() => setSheetOpen(true)}
+                  aria-expanded={false}
+                >
+                  {strings.filters.openButton}
+                </button>
+              )}
+            </div>
           </div>
 
           {mobileSheetExpanded ? (
