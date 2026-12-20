@@ -669,8 +669,9 @@ export class ExplorerEngine {
       const x1 = Math.max(...floor.map((u) => u.bbox[1][0]))
       const z0 = Math.min(...floor.map((u) => u.bbox[0][2]))
       const z1 = Math.max(...floor.map((u) => u.bbox[1][2]))
-      target.x = (x0 + x1) / 2
-      target.z = (z0 + z1) / 2
+      // a third of the way from the floor centre to the picked unit, so it does not end up at the screen edge
+      target.x = (x0 + x1) / 2 + (unit.center[0] - (x0 + x1) / 2) * 0.35
+      target.z = (z0 + z1) / 2 + (unit.center[2] - (z0 + z1) / 2) * 0.35
       dist = Math.max(x1 - x0, z1 - z0) * 1.35 * Math.min(1.9, this.aspectScale())
     }
     const el = MathUtils.degToRad(52)
