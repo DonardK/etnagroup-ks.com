@@ -39,11 +39,35 @@ const upsertLink = (rel: string, href: string) => {
   el.href = href
 }
 
+const removeSelectors = (selectors: readonly string[]) => {
+  for (const sel of selectors) {
+    document.querySelectorAll(sel).forEach((el) => el.remove())
+  }
+}
+
 export const SeoHead = () => {
   const { pathname } = useLocation()
   const { locale, t } = useLanguage()
 
   useEffect(() => {
+    // Private demo routes: noindex/noarchive, never leak slug into canonical/og:url or show Etna OG tags.
+    // The brand title is set by PrivatePreviewPage only after slug verification succeeds.
+    if (pathname === '/demo' || pathname.startsWith('/demo/')) {
+      // keep the brand title PrivatePreviewPage sets after slug verification across in-demo route changes
+      if (!document.title.startsWith('Velora')) document.title = 'Private preview'
+      upsertMeta('name', 'robots', 'noindex, nofollow, noarchive')
+      removeSelectors([
+        'link[rel="canonical"]',
+        'meta[property^="og:"]',
+        'meta[name^="twitter:"]',
+        'meta[name^="geo."]',
+        'meta[name="description"]',
+        'meta[name="keywords"]',
+        'meta[name="author"]',
+      ])
+      return
+    }
+
     let title: string = t.seo.defaultTitle
     let description: string = t.seo.defaultDescription
     let robots = 'index, follow, max-image-preview:large'

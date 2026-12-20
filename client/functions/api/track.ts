@@ -7,6 +7,8 @@
 
 import {
   CLICK_KINDS,
+  DEMO_CLICK_KINDS,
+  DEMO_PROJECT,
   classifyPath,
   countryOf,
   deviceOf,
@@ -16,6 +18,7 @@ import {
   isValidId,
   isValidPath,
   monthOf,
+  verifyDemoPathSlug,
   type D1Database,
 } from '../utils/metrics'
 
@@ -76,6 +79,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
     case 'view': {
       const path = event.path
       if (!isValidPath(path)) return noContent()
+      if (!(await verifyDemoPathSlug(path))) return noContent()
       let ref: string | null = null
       if (event.ref !== undefined && event.ref !== null && event.ref !== '') {
         if (typeof event.ref !== 'string' || !REF_RE.test(event.ref)) return noContent()
@@ -91,7 +95,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
              project = excluded.project, tour = excluded.tour, room = excluded.room
            WHERE pageviews.sid = excluded.sid`,
         )
-        .bind(pv, sid, now, month, path, info.pageType, info.project, info.tour, info.room, countryOf(request), deviceOf(ua), ref)
+        .bind(pv, sid, now, month, info.storedPath, info.pageType, info.project, info.tour, info.room, countryOf(request), deviceOf(ua), ref)
         .run()
       break
     }
@@ -99,6 +103,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
     case 'room': {
       const path = event.path
       if (!isValidPath(path)) return noContent()
+      if (!(await verifyDemoPathSlug(path))) return noContent()
       const info = classifyPath(path)
       if (info.pageType !== 'tour' || !info.tour || !info.room) return noContent()
       write = db
@@ -124,9 +129,11 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
     case 'click': {
       const kind = event.kind
       const path = event.path
-      if (typeof kind !== 'string' || !(CLICK_KINDS as readonly string[]).includes(kind)) return noContent()
-      if (!isValidPath(path)) return noContent()
+      if (typeof kind !== 'string' || !isValidPath(path)) return noContent()
+      if (!(await verifyDemoPathSlug(path))) return noContent()
       const info = classifyPath(path)
+      const allowedKinds: readonly string[] = info.project === DEMO_PROJECT ? DEMO_CLICK_KINDS : CLICK_KINDS
+      if (!allowedKinds.includes(kind)) return noContent()
       write = db
         .prepare(
           `INSERT INTO events (sid, pv, ts, month, type, page_type, kind, tour, room)

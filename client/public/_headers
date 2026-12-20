@@ -10,3 +10,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   # 360° viewer needs device orientation + fullscreen; the footer Google Maps iframe needs fullscreen.
   Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), accelerometer=(self), gyroscope=(self), fullscreen=*
+
+# Belt-and-suspenders privacy headers for /demo/* (functions/demo/[[path]].ts also enforces these).
+/demo/*
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store

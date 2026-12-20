@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "north": [
+    0,
+    -1
+  ],
+  "assets": {
+    "model": "explorer/velora/velora-day.571dd2f9.glb",
+    "environment": "explorer/elsa/sky-day.6048ce99.webp",
+    "poster": "explorer/velora/poster.13ace769.webp",
+    "posterSmall": "explorer/velora/poster-720.7f3d53e7.webp",
+    "interiors": {
+      "V_6": {
+        "url": "explorer/velora/int-V-6.c1be6d2d.glb",
+        "offset": [
+          0,
+          25.5,
+          0
+        ]
+      }
+    }
+  },
+  "camera": {
+    "target": [
+      -2,
+      16,
+      2
+    ],
+    "position": [
+      -88,
+      52,
+      92
+    ],
+    "minDistance": 25,
+    "maxDistance": 230,
+    "minPolarDeg": 10,
+    "maxPolarDeg": 84
+  },
+  "blocks": [
+    {
+      "id": "V",
+      "name": "Velora Residence",
+      "listing": "",
+      "levels": [
+        {
+          "lvl": 0,
+          "label": "G+P",
+          "y0": 0.0,
+          "y1": 9.0
+        },
+        {
+          "lvl": 1,
+          "label": "1",
+          "y0": 9.0,
+          "y1": 12.3
+        },
+        {
+          "lvl": 2,
+          "label": "2",
+          "y0": 12.3,
+          "y1": 15.6
+        },
+        {
+          "lvl": 3,
+          "label": "3",
+          "y0": 15.6,
+          "y1": 18.9
+        },
+        {
+          "lvl": 4,
+          "label": "4",
+          "y0": 18.9,
+          "y1": 22.2
+        },
+        {
+          "lvl": 5,
+          "label": "5",
+          "y0": 22.2,
+          "y1": 25.5
+        },
+        {
+          "lvl": 6,
+          "label": "6",
+          "y0": 25.5,
+          "y1": 28.8
+        },
+        {
+          "lvl": 7,
+          "label": "7",
+          "y0": 28.8,
+          "y1": 32.1
+        },
+        {
+          "lvl": 8,
+          "label": "8",
+          "y0": 32.1,
+          "y1": 35.4
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "601",
+      "block": "V",
+      "lvl": 6,
+      "type": "1BR-C",
+      "pdfPath": "",
+      "area": 1070,
+      "bedrooms": 1,
+      "tourId": null,
+      "mirrored": false,
+      "center": [
+        -5.206,
+        26.9,
+        -7.518
+      ],
+      "bbox": [
+        [
+          -9.887,
+          25.5,
+          -12.933
+        ],
+        [
+          1.757,
+          28.4,
+          -2.103
+        ]
+      ],
+      "balcony": {
+        "pos": [
+          0.807,
+          27.05,
+          -10.817
+        ],
+        "dir": [
+          0.877,
+          0,
+          -0.481
+        ]
+      },
+      "rooms": []
+    },
+    {
+      "id": "602",
+      "block": "V",
+      "lvl": 6,
+      "type": "2BR-D",
+      "pdfPath": "",
+      "area": 1285,
+      "bedrooms": 2,
+      "tourId": null,
+      "mirrored": false,
+      "center": [
+        -17.107,
+        26.9,
+        -5.791
+      ],
+      "bbox": [
+        [
+          -23.317,
+          25.5,
+          -12.933
+        ],
+        [
+          -11.673,
+          28.4,
+          -0.279
+        ]
+      ],
+      "balcony": {
+        "pos": [
+          -22.579,
+          27.05,
+          -7.382
+        ],
+        "dir": [
+          -0.96,
+          0,
+          -0.279
+        ]
+      },
+      "rooms": []
+    },
+    {
+      "id": "603",
+      "block": "V",
+      "lvl": 6,
+      "type": "2BR-A",
+      "pdfPath": "",
+      "area": 1235,
+      "bedrooms": 2,
+      "tourId": "velora-603",
+      "mirrored": false,
+      "center": [
+        -15.729,
+        26.9,
+        4.728
+      ],
+      "bbox": [
+        [
+          -23.24,
+          25.5,
+          -0.163
+        ],
+        [
+          -11.479,
+          28.4,
+          11.171
+        ]
+      ],
+      "balcony": {
+        "pos": [
+          -22.347,
+          27.05,
+          4.398
+        ],
+        "dir": [
+          -0.999,
+          0,
+          -0.05
+        ]
+      },
+      "rooms": []
+    },
+    {
+      "id": "604",
+      "block": "V",
+      "lvl": 6,
+      "type": "1BR-A",
+      "pdfPath": "",
+      "area": 855,
+      "bedrooms": 1,
+      "tourId": null,
+      "mirrored": false,
+      "center": [
+        -7.704,
+        26.9,
+        5.636
+      ],
+      "bbox": [
+        [
+          -11.09,
+          25.5,
+          -0.163
+        ],
+        [
+          -4.298,
+          28.4,
+          12.025
+        ]
+      ],
+      "balcony": {
+        "pos": [
+          -7.196,
+          27.05,
+          11.075
+        ],
+        "dir": [
+          0.093,
+          0,
+          0.996
+        ]
+      },
+      "rooms": []
+    },
+    {
+      "id": "605",
+      "block": "V",
+      "lvl": 6,
+      "type": "1BR-A1",
+      "pdfPath": "",
+      "area": 890,
+      "bedrooms": 1,
+      "tourId": null,
+      "mirrored": false,
+      "center": [
+        -0.582,
+        26.9,
+        5.582
+      ],
+      "bbox": [
+        [
+          -3.987,
+          25.5,
+          -0.163
+        ],
+        [
+          2.844,
+          28.4,
+          12.53
+        ]
+      ],
+      "balcony": {
+        "pos": [
+          -1.143,
+          27.05,
+          11.424
+        ],
+        "dir": [
+          -0.096,
+          0,
+          0.995
+        ]
+      },
+      "rooms": []
+    },
+    {
+      "id": "606",
+      "block": "V",
+      "lvl": 6,
+      "type": "1BR-B",
+      "pdfPath": "",
+      "area": 875,
+      "bedrooms": 1,
+      "tourId": null,
+      "mirrored": false,
+      "center": [
+        6.23,
+        26.9,
+        6.358
+      ],
+      "bbox": [
+        [
+          3.194,
+          25.5,
+          -0.163
+        ],
+        [
+          11.422,
+          28.4,
+          13.423
+        ]
+      ],
+      "balcony": {
+        "pos": [
+          9.54,
+          27.05,
+          12.957
+        ],
+        "dir": [
+          0.448,
+          0,
+          0.894
+        ]
+      },
+      "rooms": []
+    },
+    {
+      "id": "607",
+      "block": "V",
+      "lvl": 6,
+      "type": "2BR-B",
+      "pdfPath": "",
+      "area": 1575,
+      "bedrooms": 2,
+      "tourId": null,
+      "mirrored": false,
+      "center": [
+        16.012,
+        26.9,
+        7.794
+      ],
+      "bbox": [
+        [
+          8.356,
+          25.5,
+          -0.163
+        ],
+        [
+          22.291,
+          28.4,
+          13.888
+        ]
+      ],
+      "balcony": {
+        "pos": [
+          21.456,
+          27.05,
+          7.736
+        ],
+        "dir": [
+          1.0,
+          0,
+          -0.011
+        ]
+      },
+      "rooms": []
+    },
+    {
+      "id": "608",
+      "block": "V",
+      "lvl": 6,
+      "type": "2BR-C",
+      "pdfPath": "",
+      "area": 1425,
+      "bedrooms": 2,
+      "tourId": null,
+      "mirrored": false,
+      "center": [
+        15.663,
+        26.9,
+        -5.616
+      ],
+      "bbox": [
+        [
+          11.655,
+          25.5,
+          -12.933
+        ],
+        [
+          22.33,
+          28.4,
+          0.536
+        ]
+      ],
+      "balcony": {
+        "pos": [
+          21.478,
+          27.05,
+          -7.169
+        ],
+        "dir": [
+          0.966,
+          0,
+          -0.258
+        ]
+      },
+      "rooms": []
+    }
+  ],
+  "velora": {
+    "floor": 6,
+    "facing": {
+      "601": [
+        "N"
+      ],
+      "602": [
+        "N",
+        "W"
+      ],
+      "603": [
+        "S",
+        "W"
+      ],
+      "604": [
+        "S"
+      ],
+      "605": [
+        "S"
+      ],
+      "606": [
+        "S"
+      ],
+      "607": [
+        "E",
+        "S"
+      ],
+      "608": [
+        "N",
+        "E"
+      ]
+    }
+  },
+  "tour360": {
+    "unitId": "603",
+    "rooms": [
+      {
+        "id": "living",
+        "label": "Living & Kitchen",
+        "yaw": -129.0,
+        "pitch": -6,
+        "pano4k": "tours/velora-603/living.4e01d243.webp",
+        "pano6k": "tours/velora-603/living-6k.7762232e.webp",
+        "preview": "tours/velora-603/living-preview.b348516d.webp",
+        "hotspots": [
+          {
+            "targetRoomId": "terrace",
+            "yaw": -122.7,
+            "pitch": -5.8
+          },
+          {
+            "targetRoomId": "bedroom",
+            "yaw": 174.3,
+            "pitch": -5.6
+          }
+        ]
+      },
+      {
+        "id": "bedroom",
+        "label": "Main Bedroom",
+        "yaw": -139.1,
+        "pitch": -8,
+        "pano4k": "tours/velora-603/bedroom.edd1fd82.webp",
+        "pano6k": "tours/velora-603/bedroom-6k.a00af26f.webp",
+        "preview": "tours/velora-603/bedroom-preview.11c55d98.webp",
+        "hotspots": [
+          {
+            "targetRoomId": "living",
+            "yaw": 4.6,
+            "pitch": -15.1
+          }
+        ]
+      },
+      {
+        "id": "terrace",
+        "label": "Sea-View Terrace",
+        "yaw": -93.2,
+        "pitch": -12,
+        "pano4k": "tours/velora-603/terrace.84511638.webp",
+        "pano6k": "tours/velora-603/terrace-6k.f6483d60.webp",
+        "preview": "tours/velora-603/terrace-preview.24ce6a84.webp",
+        "hotspots": [
+          {
+            "targetRoomId": "living",
+            "yaw": 132.8,
+            "pitch": -18.8
+          }
+        ]
+      }
+    ]
+  }
+}
