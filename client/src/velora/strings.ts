@@ -71,6 +71,8 @@ export interface VeloraStrings {
     readonly detailsButton: string
     readonly lessButton: string
     readonly closeUnit: string
+    readonly pinTour: string
+    readonly switchHint: (floor: number) => string
   }
   readonly tour: {
     readonly illustrativeLabel: string
@@ -187,6 +189,8 @@ export const VELORA_STRINGS: Readonly<Record<VeloraLocale, VeloraStrings>> = {
       detailsButton: 'Details',
       lessButton: 'Show less',
       closeUnit: 'Close residence',
+      pinTour: '360° tour',
+      switchHint: (floor) => `Tap another residence on Floor ${floor} to switch`,
     },
     tour: {
       illustrativeLabel: 'Illustrative interior – layout and furnishing are not from ATARA',

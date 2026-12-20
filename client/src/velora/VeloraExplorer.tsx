@@ -22,6 +22,7 @@ import {
 import { strings } from './strings'
 import { VeloraFilterPanel } from './VeloraFilterPanel'
 import { VeloraUnitCard } from './VeloraUnitCard'
+import { VeloraUnitPins } from './VeloraUnitPins'
 import './velora.css'
 
 type SceneState =
@@ -175,6 +176,12 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
     trackClick('tour360')
   }, [selectedId])
 
+  // the 360 button pinned on the model can belong to a residence other than the open one
+  const handlePinTour = useCallback((unitId: string) => {
+    returnUnitId = unitId
+    trackClick('tour360')
+  }, [])
+
   const handleCtaClick = useCallback(() => {
     trackClick('cta')
   }, [])
@@ -215,6 +222,7 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
           overlayTheme: VELORA_OVERLAY_THEME,
           lockedFloorTint: VELORA_LOCKED_FLOOR_TINT,
           dimUnmatchedInOverview: true,
+          unitFrameFloor: true,
         },
       )
     } catch {
@@ -322,6 +330,7 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
   const tourHref = `/demo/${slug}/velora/360`
   const showHint = ready && !interacted && !hintGone && !selectedUnit && !(compact && sheetOpen)
   const mobileSheetExpanded = compact && sheetOpen
+  const floorUnits = useMemo(() => veloraUnits.filter((u) => u.lvl === veloraClickFloor), [])
 
   const handleResetView = () => {
     if (!engine) return
@@ -381,6 +390,17 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
             pointerPos.current = { x: e.clientX, y: e.clientY, isMouse: e.pointerType === 'mouse' }
           }}
         />
+
+        {engine && ready && selectedUnit && !mobileSheetExpanded && (
+          <VeloraUnitPins
+            engine={engine}
+            units={floorUnits}
+            selectedId={selectedUnit.id}
+            tourHref={tourHref}
+            onSelect={selectUnit}
+            onOpenTour={handlePinTour}
+          />
+        )}
 
         {/* Loading / error / context-lost / no-WebGL states */}
         {scene.status === 'loading' && (
@@ -490,6 +510,9 @@ export const VeloraExplorer = ({ slug, initialUnitId }: VeloraExplorerProps) => 
 
       {/* Initial orbit hint */}
       {showHint && !interiorBusy && <div className="vl-hint vl-card">{strings.scene.hint}</div>}
+      {ready && selectedUnit && !mobileSheetExpanded && (
+        <div className="vl-hint vl-card">{strings.scene.switchHint(veloraClickFloor)}</div>
+      )}
 
       {/* Desktop hover tooltip (mouse only, never required for interaction) */}
       {!compact && ready && hoverUnit && pointerPos.current.isMouse && (

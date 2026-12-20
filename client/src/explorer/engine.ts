@@ -88,6 +88,8 @@ export interface EngineOptions {
   lockedFloorTint?: string
   /** Opt-in: dims units excluded from `setMatches` during overview mode using the dim overlay material. */
   dimUnmatchedInOverview?: boolean
+  /** Opt-in: a picked unit frames its whole floor (seen from the unit's side) instead of the unit alone. */
+  unitFrameFloor?: boolean
 }
 
 export interface Insets {
@@ -205,6 +207,7 @@ export class ExplorerEngine {
   private touchTapGuard: boolean
   private lockedFloorTint: string | null
   private dimUnmatchedInOverview: boolean
+  private unitFrameFloor: boolean
   private unitColors: Readonly<Record<string, string>> | null
   private unitColorMats = new Map<string, MeshBasicMaterial>()
 
@@ -238,6 +241,7 @@ export class ExplorerEngine {
     this.touchTapGuard = opts.touchTapGuard ?? false
     this.lockedFloorTint = opts.lockedFloorTint ?? null
     this.dimUnmatchedInOverview = opts.dimUnmatchedInOverview ?? false
+    this.unitFrameFloor = opts.unitFrameFloor ?? false
     this.unitColors = opts.unitColors ?? null
 
     this.canvas = document.createElement('canvas')
@@ -657,7 +661,18 @@ export class ExplorerEngine {
     const dir = new Vector3(unit.center[0] - cx, 0, unit.center[2] - cz)
     if (dir.length() < 1) dir.set(this.camera.position.x - target.x, 0, this.camera.position.z - target.z)
     dir.normalize()
-    const dist = Math.max(30, size * 3.1) * Math.min(1.9, this.aspectScale())
+    let dist = Math.max(30, size * 3.1) * Math.min(1.9, this.aspectScale())
+    if (this.unitFrameFloor) {
+      // whole floor in view, camera on the picked unit's side
+      const floor = mates.filter((u) => u.lvl === unit.lvl)
+      const x0 = Math.min(...floor.map((u) => u.bbox[0][0]))
+      const x1 = Math.max(...floor.map((u) => u.bbox[1][0]))
+      const z0 = Math.min(...floor.map((u) => u.bbox[0][2]))
+      const z1 = Math.max(...floor.map((u) => u.bbox[1][2]))
+      target.x = (x0 + x1) / 2
+      target.z = (z0 + z1) / 2
+      dist = Math.max(x1 - x0, z1 - z0) * 1.35 * Math.min(1.9, this.aspectScale())
+    }
     const el = MathUtils.degToRad(52)
     const position = new Vector3(
       target.x + dir.x * Math.cos(el) * dist,
@@ -672,7 +687,7 @@ export class ExplorerEngine {
     const c1 = this.controls
     if (mode === 'unit') {
       c1.minDistance = 7
-      c1.maxDistance = 70
+      c1.maxDistance = this.unitFrameFloor ? 160 : 70
       c1.minPolarAngle = MathUtils.degToRad(12)
       c1.maxPolarAngle = MathUtils.degToRad(80)
       c1.enablePan = false
