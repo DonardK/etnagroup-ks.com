@@ -434,6 +434,9 @@ def sign():
     o.select_set(True)
     bpy.ops.object.convert(target="MESH")
     o = bpy.context.active_object
+    # bake position/rotation into the vertices and leave an identity transform, so no later step applies it twice
+    o.data.transform(o.matrix_basis)
+    o.matrix_basis.identity()
     o.data.materials.clear()
     o.data.materials.append(MAT["brass"])
     return o
@@ -524,8 +527,11 @@ sign_o = sign()
 rpalms = roof_palms()
 ground, trees, water = site()
 pk = picks()
+bpy.context.view_layer.update()
 for o in [pool_o, sign_o, rpalms]:
+    mw = o.matrix_world.copy()   # keep the world position: a bare parent assignment moved the sign ~40 m off the roof
     o.parent = roof_o
+    o.matrix_world = mw
 
 print("TRIS", {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in sc.objects if o.type == "MESH"})
 

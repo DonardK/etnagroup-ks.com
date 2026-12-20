@@ -5,13 +5,13 @@
     -1
   ],
   "assets": {
-    "model": "explorer/velora/velora-day.571dd2f9.glb",
+    "model": "explorer/velora/velora-day.8a69b6f2.glb",
     "environment": "explorer/elsa/sky-day.6048ce99.webp",
     "poster": "explorer/velora/poster.13ace769.webp",
     "posterSmall": "explorer/velora/poster-720.7f3d53e7.webp",
     "interiors": {
       "V_6": {
-        "url": "explorer/velora/int-V-6.c1be6d2d.glb",
+        "url": "explorer/velora/int-V-6.080ad9c9.glb",
         "offset": [
           0,
           25.5,
