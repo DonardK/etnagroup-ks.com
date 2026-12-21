@@ -4,7 +4,7 @@
 import { Color, DoubleSide, EquirectangularReflectionMapping, Group, Material, Mesh, MeshBasicMaterial, Object3D, SRGBColorSpace, Texture, TextureLoader, type MeshStandardMaterial } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-import { explorerAsset } from './assetPath'
+import { explorerAsset } from './data'
 
 type MatSet = Material | Material[]
 

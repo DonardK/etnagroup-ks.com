@@ -2,16 +2,7 @@
 // Protected by functions/admin/_middleware.ts (HTTP Basic Auth). All SQL lives in loadData() below.
 // See docs/metrics/README.md for how to read the numbers.
 
-import {
-  CLICK_KINDS,
-  DEMO_CLICK_KINDS,
-  DEMO_PROJECT,
-  DEMO_TOUR_ID,
-  tourLabel,
-  tourRoomLabel,
-  type D1Database,
-  type DemoClickKind,
-} from '../utils/metrics'
+import { CLICK_KINDS, tourLabel, tourRoomLabel, type D1Database } from '../utils/metrics'
 
 interface Env {
   METRICS_DB?: D1Database
@@ -68,54 +59,43 @@ type Row = Record<string, string | number | null>
 
 const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/
 
-const NOT_DEMO_PV = `COALESCE(project, '') <> '${DEMO_PROJECT}'`
-const NOT_DEMO_PV_P = `COALESCE(p.project, '') <> '${DEMO_PROJECT}'`
-const ETNA_CLICK_SQL = CLICK_KINDS.map((k) => `'${k}'`).join(', ')
-const NOT_DEMO_EV = `NOT EXISTS (SELECT 1 FROM pageviews dp WHERE dp.id = e.pv AND dp.project = '${DEMO_PROJECT}') AND COALESCE(e.tour, '') <> '${DEMO_TOUR_ID}'`
-
 // "after a tour" = the same session has a tour page view at or before the event.
-const AFTER_TOUR = `EXISTS (SELECT 1 FROM pageviews p WHERE p.sid = e.sid AND p.page_type = 'tour' AND ${NOT_DEMO_PV_P} AND p.ts <= e.ts)`
+const AFTER_TOUR = `EXISTS (SELECT 1 FROM pageviews p WHERE p.sid = e.sid AND p.page_type = 'tour' AND p.ts <= e.ts)`
 
 // Distinct (session, tour, room) triples: rooms seen on tour page loads plus in-tour room changes.
 const ROOMS_DISTINCT = `
-  SELECT month, sid, tour, room FROM pageviews WHERE ${NOT_DEMO_PV} AND page_type = 'tour' AND tour IS NOT NULL AND room IS NOT NULL
+  SELECT month, sid, tour, room FROM pageviews WHERE page_type = 'tour' AND tour IS NOT NULL AND room IS NOT NULL
   UNION
-  SELECT e.month, e.sid, e.tour, e.room FROM events e WHERE e.type = 'room' AND e.tour IS NOT NULL AND e.room IS NOT NULL AND ${NOT_DEMO_EV}`
+  SELECT month, sid, tour, room FROM events WHERE type = 'room' AND tour IS NOT NULL AND room IS NOT NULL`
 
 const ROOMS_ALL_FOR_MONTH = `
-  SELECT tour, room FROM pageviews WHERE month = ?1 AND ${NOT_DEMO_PV} AND page_type = 'tour' AND tour IS NOT NULL AND room IS NOT NULL
+  SELECT tour, room FROM pageviews WHERE month = ?1 AND page_type = 'tour' AND tour IS NOT NULL AND room IS NOT NULL
   UNION ALL
-  SELECT e.tour, e.room FROM events e WHERE e.month = ?1 AND e.type = 'room' AND e.tour IS NOT NULL AND e.room IS NOT NULL AND ${NOT_DEMO_EV}`
+  SELECT tour, room FROM events WHERE month = ?1 AND type = 'room' AND tour IS NOT NULL AND room IS NOT NULL`
 
 const loadData = async (db: D1Database, selectedMonth: string): Promise<Data> => {
   const [monthsR, viewsR, tourSessR, engR, roomsR, evR, topToursR, topRoomsR, countriesR, devicesR, topUnitsR] = await db.batch<Row>([
-    db.prepare(
-      `SELECT month FROM pageviews WHERE ${NOT_DEMO_PV}
-       UNION
-       SELECT e.month FROM events e WHERE ${NOT_DEMO_EV} AND (e.type <> 'click' OR e.kind IN (${ETNA_CLICK_SQL}))
-       ORDER BY month DESC`,
-    ),
+    db.prepare('SELECT month FROM pageviews UNION SELECT month FROM events ORDER BY month DESC'),
     db.prepare(
       `SELECT month, COUNT(*) AS total, COALESCE(SUM(page_type = 'tour'), 0) AS tour,
          COALESCE(SUM(page_type = 'explorer'), 0) AS explorer,
          COALESCE(SUM(page_type = 'explorer' AND path <> '/elsa-3d'), 0) AS explorer_unit,
          COUNT(DISTINCT sid) AS sessions
-       FROM pageviews WHERE ${NOT_DEMO_PV} GROUP BY month`,
+       FROM pageviews GROUP BY month`,
     ),
-    db.prepare(`SELECT month, COUNT(DISTINCT sid) AS n FROM pageviews WHERE ${NOT_DEMO_PV} AND page_type = 'tour' GROUP BY month`),
+    db.prepare(`SELECT month, COUNT(DISTINCT sid) AS n FROM pageviews WHERE page_type = 'tour' GROUP BY month`),
     db.prepare(
       `SELECT month, page_type, AVG(engaged_s) AS avg_s, COUNT(*) AS n FROM pageviews
-       WHERE ${NOT_DEMO_PV} AND engaged_s > 0 AND page_type IN ('tour', 'listing', 'explorer') GROUP BY month, page_type`,
+       WHERE engaged_s > 0 AND page_type IN ('tour', 'listing', 'explorer') GROUP BY month, page_type`,
     ),
     db.prepare(`SELECT month, COUNT(*) AS n FROM (${ROOMS_DISTINCT}) GROUP BY month`),
     db.prepare(
       `SELECT e.month AS month, e.type AS type, COALESCE(e.kind, '') AS kind, ${AFTER_TOUR} AS aft, COUNT(*) AS n
-       FROM events e WHERE e.type IN ('click', 'enquiry') AND ${NOT_DEMO_EV} AND (e.type <> 'click' OR e.kind IN (${ETNA_CLICK_SQL}))
-       GROUP BY e.month, e.type, kind, aft`,
+       FROM events e WHERE e.type IN ('click', 'enquiry') GROUP BY e.month, e.type, kind, aft`,
     ),
     db
       .prepare(
-        `SELECT tour AS k, COUNT(*) AS n FROM pageviews WHERE month = ?1 AND ${NOT_DEMO_PV} AND page_type = 'tour' AND tour IS NOT NULL
+        `SELECT tour AS k, COUNT(*) AS n FROM pageviews WHERE month = ?1 AND page_type = 'tour' AND tour IS NOT NULL
          GROUP BY tour ORDER BY n DESC, tour LIMIT 10`,
       )
       .bind(selectedMonth),
@@ -124,20 +104,20 @@ const loadData = async (db: D1Database, selectedMonth: string): Promise<Data> =>
       .bind(selectedMonth),
     db
       .prepare(
-        `SELECT country AS k, COUNT(DISTINCT sid) AS n FROM pageviews WHERE month = ?1 AND ${NOT_DEMO_PV}
+        `SELECT country AS k, COUNT(DISTINCT sid) AS n FROM pageviews WHERE month = ?1
          GROUP BY country ORDER BY n DESC, country IS NULL, country LIMIT 10`,
       )
       .bind(selectedMonth),
     db
       .prepare(
-        `SELECT device AS k, COUNT(DISTINCT sid) AS n FROM pageviews WHERE month = ?1 AND ${NOT_DEMO_PV}
+        `SELECT device AS k, COUNT(DISTINCT sid) AS n FROM pageviews WHERE month = ?1
          GROUP BY device ORDER BY n DESC, device`,
       )
       .bind(selectedMonth),
     // explorer page views keep the path of the last unit opened (/elsa-3d/<unitId>)
     db
       .prepare(
-        `SELECT path AS k, COUNT(*) AS n FROM pageviews WHERE month = ?1 AND ${NOT_DEMO_PV} AND page_type = 'explorer' AND path <> '/elsa-3d'
+        `SELECT path AS k, COUNT(*) AS n FROM pageviews WHERE month = ?1 AND page_type = 'explorer' AND path <> '/elsa-3d'
          GROUP BY path ORDER BY n DESC, path LIMIT 10`,
       )
       .bind(selectedMonth),
@@ -359,8 +339,7 @@ const renderHtml = (data: Data, month: string, hasMonthData: boolean): string =>
     .join('')}<a href="#all">All months</a></div>
 <p><a class="btn" href="/admin/metrics?format=csv">Download CSV (all months)</a>
 <a class="btn alt" href="/admin/metrics?format=csv&amp;table=top&amp;month=${esc(month)}">CSV: top apartments &amp; rooms (${esc(month)})</a>
-<a class="btn alt" href="/admin/chats">AI chat logs</a>
-<a class="btn alt" href="/admin/metrics?project=${esc(DEMO_PROJECT)}">Velora demo</a></p>
+<a class="btn alt" href="/admin/chats">AI chat logs</a></p>
 
 <h2>${esc(month)}${hasMonthData ? '' : ' — no data yet'}</h2>
 <div class="cards">
@@ -426,222 +405,6 @@ ${allRows.length
 </main></body></html>`
 }
 
-// --- Velora demo metrics (?project=velora-demo) -------------------------------------------------
-
-interface DemoVisit {
-  sid: string
-  firstTs: number
-  country: string
-  device: string
-  durationS: number
-  units: number
-  filters: number
-  tour360: number
-  cta: number
-  locked: number
-  rooms: number
-}
-
-interface DemoData {
-  visits: DemoVisit[]
-  totalVisits: number
-  totalPageviews: number
-  totalDurationS: number
-  avgDurationS: number | null
-  tourVisits: number
-  totals: Record<DemoClickKind, { count: number; visits: number }>
-}
-
-const fmtZone = (ms: number, timeZone: string): string =>
-  new Intl.DateTimeFormat('en-GB', {
-    timeZone,
-    year: 'numeric',
-    month: 'short',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(new Date(ms))
-
-const emptyDemoTotals = (): Record<DemoClickKind, { count: number; visits: number }> => {
-  const out = {} as Record<DemoClickKind, { count: number; visits: number }>
-  for (const kind of DEMO_CLICK_KINDS) out[kind] = { count: 0, visits: 0 }
-  return out
-}
-
-const loadDemoData = async (db: D1Database): Promise<DemoData> => {
-  // Separate pageviews and events queries avoid join fan-out inflating SUM(engaged_s).
-  const [sessionsR, evBySidR, totalsR, totalsEvR] = await db.batch<Row>([
-    db
-      .prepare(
-        `SELECT sid, MIN(ts) AS first_ts, MAX(country) AS country, MAX(device) AS device,
-           COALESCE(SUM(engaged_s), 0) AS duration_s,
-           COALESCE(SUM(page_type = 'tour'), 0) AS tour_pvs
-         FROM pageviews WHERE project = ?1
-         GROUP BY sid ORDER BY first_ts DESC LIMIT 200`,
-      )
-      .bind(DEMO_PROJECT),
-    db
-      .prepare(
-        `SELECT p.sid AS sid, e.kind AS kind, COUNT(*) AS n
-         FROM events e JOIN pageviews p ON p.id = e.pv
-         WHERE p.project = ?1 AND e.type = 'click'
-         GROUP BY p.sid, e.kind`,
-      )
-      .bind(DEMO_PROJECT),
-    db
-      .prepare(
-        `SELECT COUNT(DISTINCT sid) AS visits, COUNT(*) AS pageviews,
-           COALESCE(SUM(engaged_s), 0) AS total_s,
-           COUNT(DISTINCT CASE WHEN page_type = 'tour' THEN sid END) AS tour_visits
-         FROM pageviews WHERE project = ?1`,
-      )
-      .bind(DEMO_PROJECT),
-    db
-      .prepare(
-        `SELECT e.kind AS kind, COUNT(*) AS n, COUNT(DISTINCT p.sid) AS visits
-         FROM events e JOIN pageviews p ON p.id = e.pv
-         WHERE p.project = ?1 AND e.type = 'click'
-         GROUP BY e.kind`,
-      )
-      .bind(DEMO_PROJECT),
-  ])
-
-  const countsBySid = new Map<string, Record<string, number>>()
-  for (const r of evBySidR.results) {
-    const sid = String(r.sid)
-    let bucket = countsBySid.get(sid)
-    if (!bucket) {
-      bucket = {}
-      countsBySid.set(sid, bucket)
-    }
-    bucket[String(r.kind)] = Number(r.n ?? 0)
-  }
-
-  const visits: DemoVisit[] = sessionsR.results.map((r) => {
-    const sid = String(r.sid)
-    const c = countsBySid.get(sid) ?? {}
-    const tourPvs = Number(r.tour_pvs ?? 0)
-    return {
-      sid,
-      firstTs: Number(r.first_ts ?? 0),
-      country: r.country ? String(r.country) : 'Unknown',
-      device: r.device ? String(r.device) : 'Unknown',
-      durationS: Number(r.duration_s ?? 0),
-      units: c.unit ?? 0,
-      filters: c.filter ?? 0,
-      tour360: Math.max(c.tour360 ?? 0, tourPvs),
-      cta: c.cta ?? 0,
-      locked: c.locked ?? 0,
-      rooms: c.room ?? 0,
-    }
-  })
-
-  const totals = emptyDemoTotals()
-  for (const r of totalsEvR.results) {
-    const kind = String(r.kind) as DemoClickKind
-    if ((DEMO_CLICK_KINDS as readonly string[]).includes(kind)) {
-      totals[kind] = { count: Number(r.n ?? 0), visits: Number(r.visits ?? 0) }
-    }
-  }
-
-  const summary = totalsR.results[0]
-  const totalVisits = Number(summary?.visits ?? 0)
-  const totalPageviews = Number(summary?.pageviews ?? 0)
-  const totalDurationS = Number(summary?.total_s ?? 0)
-  const tourVisits = Number(summary?.tour_visits ?? 0)
-
-  return {
-    visits,
-    totalVisits,
-    totalPageviews,
-    totalDurationS,
-    avgDurationS: totalVisits ? totalDurationS / totalVisits : null,
-    tourVisits,
-    totals,
-  }
-}
-
-const demoCsv = (data: DemoData): string => {
-  const header = [
-    'belgrade_time', 'dubai_time', 'country', 'device', 'duration_s',
-    'units_tapped', 'filters', 'tour360_opened', 'cta_clicked', 'locked_taps', 'room_switches',
-  ]
-  const lines = [csvLine(header)]
-  for (const v of data.visits) {
-    lines.push(
-      csvLine([
-        fmtZone(v.firstTs, 'Europe/Belgrade'),
-        fmtZone(v.firstTs, 'Asia/Dubai'),
-        v.country,
-        v.device,
-        v.durationS,
-        v.units,
-        v.filters,
-        v.tour360,
-        v.cta,
-        v.locked,
-        v.rooms,
-      ]),
-    )
-  }
-  return lines.join('\r\n') + '\r\n'
-}
-
-const renderDemoHtml = (data: DemoData): string => {
-  const tourOpenedTotal = Math.max(data.totals.tour360.count, data.tourVisits)
-  const visitRows = data.visits.map((v) => [
-    fmtZone(v.firstTs, 'Europe/Belgrade'),
-    fmtZone(v.firstTs, 'Asia/Dubai'),
-    v.country,
-    v.device,
-    mmss(v.durationS),
-    String(v.units),
-    String(v.filters),
-    String(v.tour360),
-    String(v.cta),
-  ])
-
-  const breakdownRows = DEMO_CLICK_KINDS.map((k) => [
-    k,
-    String(data.totals[k].count),
-    String(data.totals[k].visits),
-  ])
-
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Velora demo metrics</title><style>${CSS}</style></head>
-<body><main>
-<h1>Velora Residence — private demo metrics</h1>
-<p class="muted">Excluded from Etna Group totals. Grouped per browser visit (session id). Times shown in Europe/Belgrade and Asia/Dubai.</p>
-<p><a class="btn alt" href="/admin/metrics">← Etna metrics</a>
-<a class="btn" href="/admin/metrics?project=${esc(DEMO_PROJECT)}&amp;format=csv">Download CSV</a></p>
-
-<h2>Totals</h2>
-<div class="cards">
-<div class="card"><b>${data.totalVisits}</b><span>visits (sessions)</span></div>
-<div class="card"><b>${mmss(data.avgDurationS)}</b><span>avg duration</span></div>
-<div class="card"><b>${data.totals.unit.count}</b><span>units tapped (${data.totals.unit.visits} visits)</span></div>
-<div class="card"><b>${data.totals.filter.count}</b><span>filters used (${data.totals.filter.visits} visits)</span></div>
-<div class="card"><b>${tourOpenedTotal}</b><span>360° opened (${Math.max(data.totals.tour360.visits, data.tourVisits)} visits)</span></div>
-<div class="card"><b>${data.totals.cta.count}</b><span>CTA clicked (${data.totals.cta.visits} visits)</span></div>
-</div>
-
-<h2>Visits (newest first)</h2>
-${visitRows.length
-    ? table(
-        ['Belgrade time', 'Dubai time', 'Country', 'Device', 'Duration', 'Units tapped', 'Filters', '360° opened', 'CTA clicked'],
-        visitRows,
-        4,
-      )
-    : '<p class="muted">No visits recorded yet.</p>'}
-${data.totalVisits > 200 ? '<p class="muted">Showing the 200 most recent visits; totals above cover all visits.</p>' : ''}
-
-<h2>All demo events</h2>
-${table(['Event kind', 'Total events', 'Visits with event'], breakdownRows)}
-</main></body></html>`
-}
-
 // --- Handler ------------------------------------------------------------------------------------
 
 export const onRequestGet = async (context: PagesContext): Promise<Response> => {
@@ -649,25 +412,6 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   if (!db) return new Response('METRICS_DB binding is not configured', { status: 503 })
 
   const url = new URL(context.request.url)
-  const format = url.searchParams.get('format')
-  const date = new Date().toISOString().slice(0, 10)
-
-  if (url.searchParams.get('project') === DEMO_PROJECT) {
-    let demo: DemoData
-    try {
-      demo = await loadDemoData(db)
-    } catch (err) {
-      console.error('admin demo metrics query error:', err)
-      return new Response('Could not read metrics (has the METRICS_DB migration been applied?)', { status: 500 })
-    }
-    if (format === 'csv') {
-      return csvResponse(demoCsv(demo), `velora-demo-metrics-${date}.csv`)
-    }
-    return new Response(renderDemoHtml(demo), {
-      headers: { 'content-type': 'text/html; charset=utf-8' },
-    })
-  }
-
   const requested = url.searchParams.get('month') ?? ''
   const month = MONTH_RE.test(requested) ? requested : new Date().toISOString().slice(0, 7)
 
@@ -679,6 +423,8 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     return new Response('Could not read metrics (has the METRICS_DB migration been applied?)', { status: 500 })
   }
 
+  const format = url.searchParams.get('format')
+  const date = new Date().toISOString().slice(0, 10)
   if (format === 'csv') {
     if (url.searchParams.get('table') === 'top') {
       return csvResponse(topCsv(data, month), `etna-metrics-top-${month}.csv`)

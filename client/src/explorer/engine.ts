@@ -53,43 +53,6 @@ export interface EngineEvents {
   onInteract(): void
   onBusy(kind: BusyKind, busy: boolean): void
   onError(message: string): void
-  /** Opt-in: called when a non-clickable exterior floor shell is tapped (requires singleBlockOcclusion). */
-  onLockedPick?(lvl: number): void
-  /** Opt-in: called when the browser fires webglcontextlost so the caller can present a reload/remount UI. */
-  onContextLost?(): void
-}
-
-export interface OverlayTheme {
-  accent?: string
-  accentLight?: string
-  hoverEdge?: string
-  dim?: string
-}
-
-export interface EngineOptions {
-  reducedMotion: boolean
-  phone: boolean
-  /**
-   * Opt-in single-tower picking: uses other floors and roof of the same block as raycast occluders
-   * (excluding the hit unit's own floor shell), tests unit pick prisms FrontSide in overview, and
-   * invokes `events.onLockedPick(lvl)` when a locked exterior floor is tapped.
-   */
-  singleBlockOcclusion?: boolean
-  /** Opt-in per-unit overlay fill colors (unitId -> CSS color) used for matched units in overview. */
-  unitColors?: Readonly<Record<string, string>>
-  /** Opt-in overlay palette overrides (defaults match Elsa's olive/cream palette). */
-  overlayTheme?: OverlayTheme
-  /**
-   * Opt-in touch gesture guard: suppresses tap picks whenever >1 pointer was active (pinch-to-zoom)
-   * and increases touch tap movement slop from 6 px to 10 px (mouse remains 6 px).
-   */
-  touchTapGuard?: boolean
-  /** Opt-in tint color multiplied onto non-clickable exterior floors and roof (e.g. greying locked floors). */
-  lockedFloorTint?: string
-  /** Opt-in: dims units excluded from `setMatches` during overview mode using the dim overlay material. */
-  dimUnmatchedInOverview?: boolean
-  /** Opt-in: a picked unit frames its whole floor (seen from the unit's side) instead of the unit alone. */
-  unitFrameFloor?: boolean
 }
 
 export interface Insets {
@@ -203,13 +166,6 @@ export class ExplorerEngine {
   private hoverId: string | null = null
   private previewId: string | null = null
   private matches: ReadonlySet<string> | null = null
-  private singleBlockOcclusion: boolean
-  private touchTapGuard: boolean
-  private lockedFloorTint: string | null
-  private dimUnmatchedInOverview: boolean
-  private unitFrameFloor: boolean
-  private unitColors: Readonly<Record<string, string>> | null
-  private unitColorMats = new Map<string, MeshBasicMaterial>()
 
   private interacted = false
   private idleSince = performance.now()
@@ -225,24 +181,16 @@ export class ExplorerEngine {
   private baseHeading = 0
   private dragging: { x: number; y: number } | null = null
   private down: { x: number; y: number; t: number; id: number } | null = null
-  private activePointers = new Set<number>()
-  private multiTouch = false
   private lastMove = 0
 
   constructor(
     private host: HTMLElement,
     private data: ExplorerData,
     private events: EngineEvents,
-    opts: EngineOptions,
+    opts: { reducedMotion: boolean; phone: boolean },
   ) {
     this.reduced = opts.reducedMotion
     this.phone = opts.phone
-    this.singleBlockOcclusion = opts.singleBlockOcclusion ?? false
-    this.touchTapGuard = opts.touchTapGuard ?? false
-    this.lockedFloorTint = opts.lockedFloorTint ?? null
-    this.dimUnmatchedInOverview = opts.dimUnmatchedInOverview ?? false
-    this.unitFrameFloor = opts.unitFrameFloor ?? false
-    this.unitColors = opts.unitColors ?? null
 
     this.canvas = document.createElement('canvas')
     this.canvas.className = 'etna-explorer-canvas'
@@ -279,19 +227,15 @@ export class ExplorerEngine {
     this.controls.addEventListener('start', this.onControlStart)
     this.controls.addEventListener('change', this.invalidate)
 
-    const accent = opts.overlayTheme?.accent ?? ACCENT
-    const accentLight = opts.overlayTheme?.accentLight ?? ACCENT_LIGHT
-    const hoverEdge = opts.overlayTheme?.hoverEdge ?? '#f8f2dd'
-    const dim = opts.overlayTheme?.dim ?? '#1b2012'
     this.mats = {
-      match: this.overlayMaterial(accent, 0.5, false),
-      hover: this.overlayMaterial(accentLight, 0.6, false),
-      hoverDeep: this.overlayMaterial(accentLight, 0.4, true),
-      sel: this.overlayMaterial(accent, 0.16, true),
-      dim: this.overlayMaterial(dim, 0.52, true),
+      match: this.overlayMaterial(ACCENT, 0.5, false),
+      hover: this.overlayMaterial(ACCENT_LIGHT, 0.6, false),
+      hoverDeep: this.overlayMaterial(ACCENT_LIGHT, 0.4, true),
+      sel: this.overlayMaterial(ACCENT, 0.16, true),
+      dim: this.overlayMaterial('#1b2012', 0.52, true),
     }
-    this.selEdges = this.edgeLines(accent, true)
-    this.hoverEdges = this.edgeLines(hoverEdge, false)
+    this.selEdges = this.edgeLines(ACCENT, true)
+    this.hoverEdges = this.edgeLines('#f8f2dd', false)
     this.overlayGroup.renderOrder = 20
     this.scene.add(this.overlayGroup, this.selEdges, this.hoverEdges)
 
@@ -307,13 +251,9 @@ export class ExplorerEngine {
     this.canvas.addEventListener('pointerleave', this.onPointerLeave)
     this.canvas.addEventListener('pointerdown', this.onPointerDown)
     window.addEventListener('pointerup', this.onPointerUp)
-    if (this.touchTapGuard) {
-      window.addEventListener('pointercancel', this.onPointerCancel)
-      window.addEventListener('blur', this.onWindowBlur)
-    }
     window.addEventListener('keydown', this.onKeyDown)
     this.canvas.addEventListener('webglcontextlost', this.onContextLost)
-    this.canvas.addEventListener('webglcontextrestored', this.onContextRestored)
+    this.canvas.addEventListener('webglcontextrestored', this.invalidate)
     document.addEventListener('visibilitychange', this.onVisibility)
 
     this.resizeObserver = new ResizeObserver(() => this.resize())
@@ -329,7 +269,6 @@ export class ExplorerEngine {
     if (this.disposed) return
     this.asset = asset
     resetModel(asset)
-    if (this.lockedFloorTint) this.applyLockedFloorTint(asset, this.lockedFloorTint)
     this.scene.add(asset.root)
     this.buildOverlays(asset)
     this.applySky(false)
@@ -354,12 +293,6 @@ export class ExplorerEngine {
   /** Units that match the active filter glow in the overview; null = no filter. */
   setMatches(ids: ReadonlySet<string> | null) {
     this.matches = ids
-    this.refreshOverlays()
-  }
-
-  /** Opt-in: updates per-unit overview overlay fill colors (unitId -> CSS color). */
-  setUnitColors(colors: Readonly<Record<string, string>> | null) {
-    this.unitColors = colors
     this.refreshOverlays()
   }
 
@@ -484,25 +417,16 @@ export class ExplorerEngine {
     this.canvas.removeEventListener('pointerleave', this.onPointerLeave)
     this.canvas.removeEventListener('pointerdown', this.onPointerDown)
     window.removeEventListener('pointerup', this.onPointerUp)
-    if (this.touchTapGuard) {
-      window.removeEventListener('pointercancel', this.onPointerCancel)
-      window.removeEventListener('blur', this.onWindowBlur)
-    }
     window.removeEventListener('keydown', this.onKeyDown)
     this.canvas.removeEventListener('webglcontextlost', this.onContextLost)
-    this.canvas.removeEventListener('webglcontextrestored', this.onContextRestored)
+    this.canvas.removeEventListener('webglcontextrestored', this.invalidate)
     document.removeEventListener('visibilitychange', this.onVisibility)
     if (this.asset) {
-      if (this.lockedFloorTint) this.applyLockedFloorTint(this.asset, null)
       resetModel(this.asset)
       this.scene.remove(this.asset.root)
     }
     if (this.interior) this.scene.remove(this.interior.group)
     Object.values(this.mats).forEach((m) => m.dispose())
-    this.unitColorMats.forEach((m) => m.dispose())
-    this.unitColorMats.clear()
-    ;(this.selEdges.material as LineBasicMaterial).dispose()
-    ;(this.hoverEdges.material as LineBasicMaterial).dispose()
     this.edgeCache.forEach((g) => g.dispose())
     this.pmrem.dispose()
     this.skyDay.dispose()
@@ -591,32 +515,12 @@ export class ExplorerEngine {
       cancelAnimationFrame(this.raf)
       this.raf = 0
       this.lastTime = 0
-      if (this.touchTapGuard) {
-        this.activePointers.clear()
-        this.multiTouch = false
-      }
     } else {
       this.invalidate()
     }
   }
 
-  private onContextLost = (e: Event) => {
-    e.preventDefault()
-    this.events.onContextLost?.()
-  }
-
-  private onContextRestored = () => {
-    if (this.events.onContextLost) {
-      this.envMaps.forEach((tex) => tex.dispose())
-      this.envMaps.clear()
-      this.pmrem.dispose()
-      this.pmrem = new PMREMGenerator(this.renderer)
-      if (this.skies.day) this.envMaps.set(this.skies.day, this.pmrem.fromEquirectangular(this.skies.day.texture).texture)
-      if (this.skies.night) this.envMaps.set(this.skies.night, this.pmrem.fromEquirectangular(this.skies.night.texture).texture)
-      this.applySky(this.night)
-    }
-    this.invalidate()
-  }
+  private onContextLost = (e: Event) => e.preventDefault()
 
   // ----------------------------------------------------------------------------------------------
   // Camera
@@ -661,19 +565,7 @@ export class ExplorerEngine {
     const dir = new Vector3(unit.center[0] - cx, 0, unit.center[2] - cz)
     if (dir.length() < 1) dir.set(this.camera.position.x - target.x, 0, this.camera.position.z - target.z)
     dir.normalize()
-    let dist = Math.max(30, size * 3.1) * Math.min(1.9, this.aspectScale())
-    if (this.unitFrameFloor) {
-      // whole floor in view, camera on the picked unit's side
-      const floor = mates.filter((u) => u.lvl === unit.lvl)
-      const x0 = Math.min(...floor.map((u) => u.bbox[0][0]))
-      const x1 = Math.max(...floor.map((u) => u.bbox[1][0]))
-      const z0 = Math.min(...floor.map((u) => u.bbox[0][2]))
-      const z1 = Math.max(...floor.map((u) => u.bbox[1][2]))
-      // a third of the way from the floor centre to the picked unit, so it does not end up at the screen edge
-      target.x = (x0 + x1) / 2 + (unit.center[0] - (x0 + x1) / 2) * 0.35
-      target.z = (z0 + z1) / 2 + (unit.center[2] - (z0 + z1) / 2) * 0.35
-      dist = Math.max(x1 - x0, z1 - z0) * 1.35 * Math.min(1.9, this.aspectScale())
-    }
+    const dist = Math.max(30, size * 3.1) * Math.min(1.9, this.aspectScale())
     const el = MathUtils.degToRad(52)
     const position = new Vector3(
       target.x + dir.x * Math.cos(el) * dist,
@@ -688,7 +580,7 @@ export class ExplorerEngine {
     const c1 = this.controls
     if (mode === 'unit') {
       c1.minDistance = 7
-      c1.maxDistance = this.unitFrameFloor ? 160 : 70
+      c1.maxDistance = 70
       c1.minPolarAngle = MathUtils.degToRad(12)
       c1.maxPolarAngle = MathUtils.degToRad(80)
       c1.enablePan = false
@@ -1012,40 +904,6 @@ export class ExplorerEngine {
     lines.visible = true
   }
 
-  private applyLockedFloorTint(asset: ModelAsset, tint: string | null) {
-    const activeFloors = new Set(this.data.units.map((u) => `${u.block}_${u.lvl}`))
-    const tintColor = tint ? new Color(tint) : null
-    for (const f of asset.fadables) {
-      if (f.kind === 'ext' && activeFloors.has(`${f.block}_${f.lvl}`)) continue
-      f.root.traverse((o) => {
-        const mesh = o as Mesh
-        if (!mesh.isMesh) return
-        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
-        for (const m of mats) {
-          const colored = m as { color?: Color; userData: Record<string, unknown> }
-          if (!colored.color) continue
-          if (tintColor) {
-            if (!colored.userData.baseColor) colored.userData.baseColor = colored.color.clone()
-            colored.color.copy(colored.userData.baseColor as Color).multiply(tintColor)
-          } else if (colored.userData.baseColor) {
-            colored.color.copy(colored.userData.baseColor as Color)
-          }
-        }
-      })
-    }
-  }
-
-  private unitMatchMaterial(id: string): MeshBasicMaterial {
-    const color = this.unitColors?.[id]
-    if (!color) return this.mats.match
-    let mat = this.unitColorMats.get(color)
-    if (!mat) {
-      mat = this.overlayMaterial(color, 0.5, false)
-      this.unitColorMats.set(color, mat)
-    }
-    return mat
-  }
-
   private refreshOverlays() {
     const unit = this.unit
     const hover = this.hoverId ?? this.previewId
@@ -1065,9 +923,7 @@ export class ExplorerEngine {
         mat = this.mats.hover
         hoverEdges = id
       } else if (this.matches?.has(id)) {
-        mat = this.unitMatchMaterial(id)
-      } else if (this.dimUnmatchedInOverview && this.matches !== null) {
-        mat = this.mats.dim
+        mat = this.mats.match
       }
       mesh.visible = !!mat
       if (mat) mesh.material = mat
@@ -1098,34 +954,17 @@ export class ExplorerEngine {
   }
 
   /**
-   * Exterior shells (facade, roof) that hide unit volumes behind them.
-   * By default (Elsa), the hit unit's own block is skipped because its pick volume sits just inside
-   * its facade. When `singleBlockOcclusion` is enabled (single-tower models), other floors and the
-   * roof of the same block also occlude — only the hit unit's own floor shell is skipped.
+   * Exterior shells (facade, roof) of every block except `exceptBlock` that are currently shown.
+   * They hide unit volumes behind them; the unit's own block is skipped, because its pick volume sits
+   * just inside its own facade and balconies, so that shell must stay "transparent" to picking.
    */
-  private occluders(exceptBlock: string, exceptLvl?: number): Object3D[] {
+  private occluders(exceptBlock: string): Object3D[] {
     if (!this.asset) return []
     const out: Object3D[] = []
     for (const f of this.asset.fadables) {
-      if (!f.root.visible || f.cur < 0.5) continue
-      if (f.block !== exceptBlock) {
-        out.push(f.root)
-      } else if (this.singleBlockOcclusion && (f.kind === 'roof' || f.lvl !== exceptLvl)) {
-        out.push(f.root)
-      }
+      if (f.block !== exceptBlock && f.root.visible && f.cur >= 0.5) out.push(f.root)
     }
     return out
-  }
-
-  private setPickSide(roots: Object3D[], side: typeof FrontSide | typeof DoubleSide) {
-    for (const root of roots) {
-      root.traverse((o) => {
-        const mesh = o as Mesh
-        if (!mesh.isMesh) return
-        if (Array.isArray(mesh.material)) mesh.material.forEach((m) => (m.side = side))
-        else mesh.material.side = side
-      })
-    }
   }
 
   /** Only the nearest thing under the pointer counts: a unit hidden behind another building is not picked. */
@@ -1135,50 +974,16 @@ export class ExplorerEngine {
     this.raycaster.setFromCamera(ndc, this.camera)
     // Pick volumes are cheap (low poly). The facades are not, so they are tested only when a unit was hit,
     // and only up to that hit's distance.
-    const candidates = this.pickCandidates()
-    const frontOnly = this.singleBlockOcclusion && this.mode === 'overview'
-    if (frontOnly) this.setPickSide(candidates, FrontSide)
-    let hit
-    try {
-      hit = this.raycaster.intersectObjects(candidates, true).find((h) => h.object.userData.unitId !== undefined)
-    } finally {
-      if (frontOnly) this.setPickSide(candidates, DoubleSide)
-    }
+    const hit = this.raycaster.intersectObjects(this.pickCandidates(), true).find((h) => h.object.userData.unitId !== undefined)
     if (!hit) return null
     const id = hit.object.userData.unitId as string
-    const unit = this.data.units.find((u) => u.id === id)
-    if (!unit) return id
+    const block = this.data.units.find((u) => u.id === id)?.block
+    if (block === undefined) return id
     const far = this.raycaster.far
     this.raycaster.far = hit.distance - 0.05
-    const blocked = this.raycaster.intersectObjects(this.occluders(unit.block, unit.lvl), true).length > 0
+    const blocked = this.raycaster.intersectObjects(this.occluders(block), true).length > 0
     this.raycaster.far = far
     return blocked ? null : id
-  }
-
-  /** Opt-in: returns the level number of a visible non-clickable exterior floor shell under the pointer. */
-  private pickLockedFloorAt(clientX: number, clientY: number): number | null {
-    if (!this.asset || !this.singleBlockOcclusion || this.mode === 'balcony') return null
-    const rect = this.canvas.getBoundingClientRect()
-    const ndc = new Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -(((clientY - rect.top) / rect.height) * 2 - 1))
-    this.raycaster.setFromCamera(ndc, this.camera)
-    const activeFloors = new Set(this.data.units.map((u) => `${u.block}_${u.lvl}`))
-    const targets: Object3D[] = []
-    const rootToFadable = new Map<Object3D, Fadable>()
-    for (const f of this.asset.fadables) {
-      if (!f.root.visible || f.cur < 0.5) continue
-      targets.push(f.root)
-      rootToFadable.set(f.root, f)
-    }
-    if (!targets.length) return null
-    const hit = this.raycaster.intersectObjects(targets, true)[0]
-    if (!hit) return null
-    for (let o: Object3D | null = hit.object; o; o = o.parent) {
-      const f = rootToFadable.get(o)
-      if (!f) continue
-      if (f.kind !== 'ext') return null
-      return activeFloors.has(`${f.block}_${f.lvl}`) ? null : f.lvl
-    }
-    return null
   }
 
   private setHover(id: string | null) {
@@ -1207,17 +1012,7 @@ export class ExplorerEngine {
   private onPointerLeave = () => this.setHover(null)
 
   private onPointerDown = (e: PointerEvent) => {
-    if (this.touchTapGuard) {
-      this.activePointers.add(e.pointerId)
-      if (this.activePointers.size > 1) {
-        this.multiTouch = true
-        this.down = null
-      } else if (!this.multiTouch) {
-        this.down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }
-      }
-    } else {
-      this.down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }
-    }
+    this.down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }
     if (this.mode === 'balcony' && e.button === 0) {
       this.dragging = { x: e.clientX, y: e.clientY }
       this.canvas.setPointerCapture(e.pointerId)
@@ -1225,43 +1020,15 @@ export class ExplorerEngine {
     }
   }
 
-  private onPointerCancel = (e: PointerEvent) => {
-    this.activePointers.delete(e.pointerId)
-    if (this.activePointers.size === 0) this.multiTouch = false
-    this.dragging = null
-    this.down = null
-  }
-
-  private onWindowBlur = () => {
-    this.activePointers.clear()
-    this.multiTouch = false
-    this.dragging = null
-    this.down = null
-  }
-
   private onPointerUp = (e: PointerEvent) => {
     this.dragging = null
-    let wasMulti = false
-    if (this.touchTapGuard) {
-      this.activePointers.delete(e.pointerId)
-      wasMulti = this.multiTouch
-      if (this.activePointers.size === 0) this.multiTouch = false
-    }
     const d = this.down
     this.down = null
-    if (wasMulti || !d || d.id !== e.pointerId || this.mode === 'balcony' || this.flight) return
+    if (!d || d.id !== e.pointerId || this.mode === 'balcony' || this.flight) return
     if (e.target !== this.canvas || e.button !== 0) return
-    const slop = this.touchTapGuard && e.pointerType === 'touch' ? 10 : 6
-    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > slop || performance.now() - d.t > 600) return
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 600) return
     const id = this.pickAt(e.clientX, e.clientY)
-    if (id) {
-      this.events.onPick(id)
-      return
-    }
-    if (this.singleBlockOcclusion && this.events.onLockedPick) {
-      const lvl = this.pickLockedFloorAt(e.clientX, e.clientY)
-      if (lvl !== null) this.events.onLockedPick(lvl)
-    }
+    if (id) this.events.onPick(id)
   }
 
   private onKeyDown = (e: KeyboardEvent) => {

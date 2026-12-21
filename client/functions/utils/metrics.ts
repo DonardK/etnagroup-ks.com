@@ -37,34 +37,6 @@ export const isValidPath = (v: unknown): v is string =>
 export const CLICK_KINDS = ['contact', 'phone', 'whatsapp', 'email', 'pdf'] as const
 export type ClickKind = (typeof CLICK_KINDS)[number]
 
-export const DEMO_PROJECT = 'velora-demo' as const
-export const DEMO_TOUR_ID = 'velora-603' as const
-export const DEMO_CLICK_KINDS = ['unit', 'filter', 'tour360', 'cta', 'locked', 'room'] as const
-export type DemoClickKind = (typeof DEMO_CLICK_KINDS)[number]
-
-const VELORA_SLUG_SHA256 = '22917cc55ce7e6439bbb07dc162227608f390d16776d2f84e9f9258b9f6d66bb'
-const VELORA_EXPECTED_DIGEST = (() => {
-  const out = new Uint8Array(VELORA_SLUG_SHA256.length / 2)
-  for (let i = 0; i < out.length; i++) out[i] = parseInt(VELORA_SLUG_SHA256.slice(i * 2, i * 2 + 2), 16)
-  return out
-})()
-
-/**
- * Verifies the secret slug on /demo/* paths in constant time before accepting tracking events.
- * Always returns true for non-/demo/ paths so regular site tracking incurs zero overhead.
- */
-export const verifyDemoPathSlug = async (rawPath: string): Promise<boolean> => {
-  const lower = rawPath.toLowerCase()
-  if (lower !== '/demo' && !lower.startsWith('/demo/')) return true
-  const slug = rawPath.split('/')[2] ?? ''
-  if (!slug || slug.length > 128) return false
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(slug)))
-  if (digest.length !== VELORA_EXPECTED_DIGEST.length) return false
-  let diff = 0
-  for (let i = 0; i < digest.length; i++) diff |= digest[i] ^ VELORA_EXPECTED_DIGEST[i]
-  return diff === 0
-}
-
 const BOT_UA_RE =
   /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|preview|facebookexternalhit|python|curl|wget|httpclient/i
 
@@ -108,8 +80,6 @@ export interface PathInfo {
   project: string | null
   tour: string | null
   room: string | null
-  /** Normalized path persisted in D1 (strips secret demo slugs). */
-  storedPath: string
 }
 
 interface TourRoom {
@@ -135,54 +105,36 @@ const LISTING_RES: Array<[RegExp, string]> = [
   [/^\/joniresidence-kati-[1-6]$/, 'joni'],
 ]
 
-const DEMO_EXPLORER_RE = /^\/demo\/[^/]+\/velora$/i
-const DEMO_TOUR_RE = /^\/demo\/[^/]+\/velora\/360(?:\/([^/]+))?$/i
-const DEMO_ROOMS = new Set(['living', 'bedroom', 'terrace'])
-
 export const classifyPath = (rawPath: string): PathInfo => {
   const path = rawPath.length > 1 && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath
   const lower = path.toLowerCase()
 
-  if (lower === '/') return { pageType: 'home', project: null, tour: null, room: null, storedPath: rawPath }
-
-  // Private Velora demo: tag project = 'velora-demo' and normalize storedPath so the slug never enters D1.
-  if (DEMO_EXPLORER_RE.test(path)) {
-    return { pageType: 'explorer', project: DEMO_PROJECT, tour: null, room: null, storedPath: '/demo/velora' }
-  }
-  const demoTour = DEMO_TOUR_RE.exec(path)
-  if (demoTour) {
-    const candidate = demoTour[1]?.toLowerCase()
-    const room = candidate && DEMO_ROOMS.has(candidate) ? candidate : null
-    return { pageType: 'tour', project: DEMO_PROJECT, tour: DEMO_TOUR_ID, room, storedPath: '/demo/velora/360' }
-  }
-  if (lower === '/demo' || lower.startsWith('/demo/')) {
-    return { pageType: 'other', project: null, tour: null, room: null, storedPath: '/demo' }
-  }
+  if (lower === '/') return { pageType: 'home', project: null, tour: null, room: null }
 
   if (lower === '/360' || lower.startsWith('/360/')) {
     const [, , tourId, roomId] = path.split('/') // ['', '360', tour, room]
     const tour = tourId ? TOUR_BY_ID.get(tourId) : undefined
-    if (!tour) return { pageType: 'tour', project: null, tour: null, room: null, storedPath: rawPath }
+    if (!tour) return { pageType: 'tour', project: null, tour: null, room: null }
     const room = roomId && tour.rooms.some((r) => r.id === roomId) ? roomId : null
     const project = PROJECTS.includes(tour.id.split('-')[0]) ? tour.id.split('-')[0] : null
-    return { pageType: 'tour', project, tour: tour.id, room, storedPath: rawPath }
+    return { pageType: 'tour', project, tour: tour.id, room }
   }
 
   for (const [re, project] of LISTING_RES) {
-    if (re.test(lower)) return { pageType: 'listing', project, tour: null, room: null, storedPath: rawPath }
+    if (re.test(lower)) return { pageType: 'listing', project, tour: null, room: null }
   }
 
   // 3D explorer: /elsa-3d and /elsa-3d/<unitId>. One visit is one page view; its path is the last unit opened.
   if (lower === '/elsa-3d' || lower.startsWith('/elsa-3d/')) {
-    return { pageType: 'explorer', project: 'elsa', tour: null, room: null, storedPath: rawPath }
+    return { pageType: 'explorer', project: 'elsa', tour: null, room: null }
   }
 
   const proj = /^\/projektet\/([^/]+)$/.exec(lower)
   if (proj) {
-    return { pageType: 'project', project: PROJECTS.includes(proj[1]) ? proj[1] : null, tour: null, room: null, storedPath: rawPath }
+    return { pageType: 'project', project: PROJECTS.includes(proj[1]) ? proj[1] : null, tour: null, room: null }
   }
 
-  return { pageType: 'other', project: null, tour: null, room: null, storedPath: rawPath }
+  return { pageType: 'other', project: null, tour: null, room: null }
 }
 
 // --- Labels -------------------------------------------------------------------------------------

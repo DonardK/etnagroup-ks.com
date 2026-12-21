@@ -27,9 +27,9 @@
     <meta name="geo.region" content="XK" />
     <meta name="geo.placename" content="Kosovo" />
     <script>
-      // 360° tour panoramas and private demo assets are fetched with CORS + credentials:omit, which uses a
-      // separate connection pool from plain <img>/<video> — warm it only where it is needed.
-      if (location.pathname.indexOf('/360/') === 0 || location.pathname.indexOf('/demo/') === 0) {
+      // 360° tour panoramas are fetched with CORS + credentials:omit, which uses a separate connection
+      // pool from plain <img>/<video> — warm it only where it is needed (direct /360 entries, e.g. QR scans).
+      if (location.pathname.indexOf('/360/') === 0) {
         var pc = document.createElement('link');
         pc.rel = 'preconnect';
         pc.href = 'https://media.etnagroup-ks.com';

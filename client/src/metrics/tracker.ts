@@ -31,19 +31,8 @@ export const init = (sid: string, uid: () => string) => {
   const isExplorer = (p: string) => p === '/elsa-3d' || p.startsWith('/elsa-3d/')
   const parse = (p: string) => {
     const m = /^\/360\/([^/]+)(?:\/([^/]+))?/.exec(p)
-    if (m) {
-      tour = m[1]
-      room = m[2] ?? ''
-      return
-    }
-    const dm = /^\/demo\/[^/]+\/velora\/360(?:\/([^/]+))?\/?$/i.exec(p)
-    if (dm) {
-      tour = 'velora-603'
-      room = dm[1] ?? ''
-      return
-    }
-    tour = ''
-    room = ''
+    tour = m ? m[1] : ''
+    room = m?.[2] ?? ''
   }
   const view = () => send({ t: 'view', sid, pv, path, ref })
 
@@ -60,9 +49,7 @@ export const init = (sid: string, uid: () => string) => {
   document.addEventListener(
     'click',
     (e) => {
-      const anchor = (e.target as Element).closest?.('a')
-      if (!anchor || anchor.hasAttribute('data-track-skip')) return
-      const h = anchor.getAttribute('href')
+      const h = (e.target as Element).closest?.('a')?.getAttribute('href')
       if (!h) return
       const l = h.toLowerCase()
       let u: URL | undefined
@@ -87,7 +74,7 @@ export const init = (sid: string, uid: () => string) => {
     true,
   )
 
-  const route = (p: string, replace: boolean) => {
+  return (p: string, replace: boolean) => {
     if (p === path) return
     const prev = tour
     const prevPath = path
@@ -119,10 +106,4 @@ export const init = (sid: string, uid: () => string) => {
       view()
     }
   }
-
-  const click = (kind: string, clickPath?: string) => {
-    if (kind && pv) send({ t: 'click', sid, pv, kind, path: clickPath ?? location.pathname })
-  }
-
-  return { route, click }
 }

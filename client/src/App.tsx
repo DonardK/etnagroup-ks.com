@@ -24,18 +24,14 @@ const QrCodePage = lazy(() => import('./pages/QrCodePage').then((m) => ({ defaul
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })))
 const TourPage = lazy(() => import('./pages/TourPage'))
 const ElsaExplorerPage = lazy(() => import('./pages/ElsaExplorerPage'))
-const PrivatePreviewPage = lazy(() => import('./pages/PrivatePreviewPage'))
 
 const HIDDEN_LAYOUT_PATHS = ['/qr-code']
 const isExplorerPath = (pathname: string) => pathname === '/elsa-3d' || pathname.startsWith('/elsa-3d/')
-const isDemoPath = (pathname: string) => pathname === '/demo' || pathname.startsWith('/demo/')
-const isImmersivePath = (pathname: string) =>
-  pathname === '/360' || pathname.startsWith('/360/') || isExplorerPath(pathname) || isDemoPath(pathname)
+const isImmersivePath = (pathname: string) => pathname === '/360' || pathname.startsWith('/360/') || isExplorerPath(pathname)
 
 const PageFallback = () => <div className="min-h-screen bg-[#F8F2DD]" aria-hidden="true" />
 const TourFallback = () => <div className="fixed inset-0 bg-[#23271a]" aria-hidden="true" />
 const ExplorerFallback = () => <div className="fixed inset-0 bg-[#dfe7e8]" aria-hidden="true" />
-const PreviewFallback = () => <div className="fixed inset-0 bg-[#f6f3ee]" aria-hidden="true" />
 
 const tourElement = (
   <Suspense fallback={<TourFallback />}>
@@ -49,13 +45,9 @@ function ScrollToTop() {
   // Picking a unit in the 3D explorer (/elsa-3d/<unitId>) is not a page change either.
   const page = isExplorerPath(pathname)
     ? '/elsa-3d'
-    : isDemoPath(pathname)
-      ? pathname.includes('/360')
-        ? '/demo/360'
-        : '/demo'
-      : isImmersivePath(pathname)
-        ? pathname.split('/').slice(0, 3).join('/')
-        : pathname
+    : isImmersivePath(pathname)
+      ? pathname.split('/').slice(0, 3).join('/')
+      : pathname
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [page])
@@ -110,14 +102,6 @@ function App() {
             />
             <Route path="/360/:tourId/:roomId?" element={tourElement} />
             <Route path="/360/*" element={tourElement} />
-            <Route
-              path="/demo/:slug/velora/*"
-              element={
-                <Suspense fallback={<PreviewFallback />}>
-                  <PrivatePreviewPage />
-                </Suspense>
-              }
-            />
           </Routes>
         </Suspense>
       </div>
