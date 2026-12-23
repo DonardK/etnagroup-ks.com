@@ -1,6 +1,5 @@
 import { Fragment } from 'react'
 import { useExplorerLanguage } from '../strings'
-import { getBlock } from '../data'
 import { levelLabel } from '../labels'
 import type { ExplorerUnit } from '../types'
 import { ChevronRightIcon } from './icons'
@@ -23,7 +22,7 @@ export const Breadcrumb = ({ unit, balcony, onOverview, onBlock, onFloor, onUnit
   ]
   if (unit) {
     items.push(
-      { key: 'block', label: getBlock(unit.block)?.name ?? t.group.block(unit.block), onClick: () => onBlock(unit.block), current: false },
+      { key: 'block', label: t.group.block(unit.block), onClick: () => onBlock(unit.block), current: false },
       { key: 'floor', label: levelLabel(unit.lvl, t), onClick: () => onFloor(unit.block, unit.lvl), current: false },
       { key: 'unit', label: unit.id, onClick: onUnit, current: !balcony },
     )

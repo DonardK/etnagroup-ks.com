@@ -7,8 +7,6 @@ const unitsById = new Map(explorerData.units.map((u) => [u.id, u]))
 
 export const getUnit = (id: string | undefined): ExplorerUnit | undefined => (id ? unitsById.get(id) : undefined)
 
-export const getBlock = (id: string) => explorerData.blocks.find((b) => b.id === id)
-
 export { explorerAsset } from './assetPath'
 
 export const SHARE_BASE = 'https://etnagroup-ks.com/elsa-3d'

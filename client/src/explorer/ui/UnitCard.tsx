@@ -4,7 +4,7 @@ import { getTour, getTourByPdfPath, tourPath } from '../../data/tours'
 import { inferApartmentType } from '../../data/apartmentCatalog'
 import { useExplorerLanguage } from '../strings'
 import { pdfUrl } from '../../utils/assetUrl'
-import { WHATSAPP_NUMBER, getBlock } from '../data'
+import { WHATSAPP_NUMBER } from '../data'
 import { formatArea, levelLabel } from '../labels'
 import type { ExplorerUnit } from '../types'
 import { BalconyIcon, ChatIcon, ChevronLeftIcon, CloseIcon, PdfIcon, Rotate360Icon, ShareIcon, WhatsAppIcon } from './icons'
@@ -27,7 +27,6 @@ export const UnitCard = ({ unit, onClose, onBalcony, onShare, sheet }: Props) =>
   const { t } = useExplorerLanguage()
   const ex = t.explorer
   const tour = getTour(unit.tourId ?? undefined) ?? getTourByPdfPath(unit.pdfPath)
-  const block = getBlock(unit.block)
   const whatsapp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     ex.actions.whatsappMessage(unit.id, String(unit.area)),
   )}`
@@ -59,7 +58,7 @@ export const UnitCard = ({ unit, onClose, onBalcony, onShare, sheet }: Props) =>
       <div className={`flex items-start justify-between gap-3 px-5 pb-3 ${sheet ? 'pt-1' : 'pt-4'}`}>
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#657432]/80">
-            {block?.name ?? t.group.block(unit.block)} · {levelLabel(unit.lvl, t)}
+            {t.group.block(unit.block)} · {levelLabel(unit.lvl, t)}
           </p>
           <h2 id="ex-unit-title" className={`font-bold leading-tight tracking-tight ${peek ? 'text-xl' : 'text-2xl'}`}>
             <span className="sr-only">{ex.unitLabel} </span>
